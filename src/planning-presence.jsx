@@ -579,12 +579,12 @@ function HalfDayCell({ color, label, isMatin, size, fontSize, pad }) {
   var w = "calc(100% - " + (pad * 2) + "px)";
   var r = size === 24 ? 4 : 3;
   var m = "0 " + pad + "px";
-  var topBg = isMatin ? color : "#fff";
-  var botBg = isMatin ? "#fff" : color;
+  var topBg = isMatin ? color : "#141e35";
+  var botBg = isMatin ? "#141e35" : color;
   var topColor = isMatin ? "#fff" : color;
   var botColor = isMatin ? color : "#fff";
   return (
-    <div style={{ width: w, height: size, margin: m, borderRadius: r, overflow: "hidden", background: "#fff", border: "1px solid " + color }}>
+    <div style={{ width: w, height: size, margin: m, borderRadius: r, overflow: "hidden", background: "#141e35", border: "1px solid " + color }}>
       <div style={{ height: "50%", background: topBg, display: "flex", alignItems: "center", justifyContent: "center" }}>
         <span style={{ fontSize: fontSize, fontWeight: 800, color: topColor, lineHeight: 1 }}>½</span>
       </div>
@@ -602,11 +602,11 @@ function mixHex(hex, other, t) {
 }
 function buildTeamPalette(base) {
   return {
-    row: mixHex(base, "#ffffff", 0.93),
-    wk: mixHex(base, "#ffffff", 0.83),
-    header: mixHex(base, "#ffffff", 0.78),
+    row: mixHex(base, "#141e35", 0.90),      // ligne d'agent : 10 % de la couleur d'équipe
+    wk: mixHex(base, "#0e1526", 0.87),  // week-end : plus profond
+    header: mixHex(base, "#141e35", 0.72),   // bandeau d'équipe : 28 % de la couleur
     border: base,
-    text: mixHex(base, "#000000", 0.45),
+    text: mixHex(base, "#ffffff", 0.62),
     accent: base,
   };
 }
@@ -1104,7 +1104,7 @@ function LoginPage({ onLogin }) {
 }
 
 // Couleur du panneau des contrôles : l'onglet actif doit être strictement de la même couleur pour s'y fondre
-const TAB_PANEL_BG = "#fafbfe";
+const TAB_PANEL_BG = "#141e35";
 
 // ─── ICÔNE ASTREINTE : clé à molette croisant un cadran (remplace la clochette) ───
 // Silhouette de la clé : pictogramme « build » de Material Design (licence Apache 2.0).
@@ -3008,7 +3008,7 @@ function PlanningApp({ currentUser, onLogout }) {
     ? astreinteTeams : astreinteTeams.filter(t => t.key === astreinteFilter);
   const astreinteRowStyle = name => {
     const p = teamPalette(name);
-    return { color: p.accent, bg: p.row, border: mixHex(p.accent, "#ffffff", 0.5), textColor: p.text, header: p.header, headerBorder: mixHex(p.accent, "#ffffff", 0.55) };
+    return { color: p.accent, bg: p.row, border: mixHex(p.accent, "#141e35", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
   };
   const pendingRequests = useMemo(() => requests.filter(r => r.status === "pending"), [requests]);
   const myRequests = useMemo(() => requests.filter(r => r.agentId === currentUser.id), [requests, currentUser.id]);
@@ -3795,16 +3795,16 @@ function PlanningApp({ currentUser, onLogout }) {
             {/* ── Controls bar ── */}
             <div style={{
               background: TAB_PANEL_BG,
-              border: "1px solid rgba(0,0,0,0.07)",
+              border: "1px solid rgba(255,255,255,0.08)",
               borderRadius: 16, padding: "14px 18px", marginBottom: 14,
-              boxShadow: "0 2px 16px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.05)",
+              boxShadow: "0 14px 44px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.05) inset",
             }}>
               {/* ========== ONGLETS (intercalaires) ========== */}
-              <div role="tablist" style={{ display: 'flex', alignItems: 'flex-end', gap: 3, margin: '-14px -18px 18px', padding: '12px 18px 0', background: 'linear-gradient(180deg,#eceff7 0%,#e4e9f4 100%)', borderRadius: '15px 15px 0 0', borderBottom: '1px solid rgba(15,23,42,0.09)', position: 'relative' }}>
+              <div role="tablist" style={{ display: 'flex', alignItems: 'flex-end', gap: 3, margin: '-14px -18px 18px', padding: '12px 18px 0', background: 'linear-gradient(180deg,#0e1628 0%,#0b1222 100%)', borderRadius: '15px 15px 0 0', borderBottom: '1px solid rgba(255,255,255,0.08)', position: 'relative' }}>
                 {[
-                  { mode: 'all', label: 'Planning', color: '#6366f1', color2: '#818cf8', dark: '#3730a3',
+                  { mode: 'all', label: 'Planning', color: '#a5b4fc', color2: '#818cf8', dark: '#c4cffd',
                     icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg> },
-                  { mode: 'astreinte', label: 'Astreintes', color: '#f59e0b', color2: '#fbbf24', dark: '#92400e', icon: <AstreinteIcon size={16} /> },
+                  { mode: 'astreinte', label: 'Astreintes', color: '#f59e0b', color2: '#fbbf24', dark: '#fcd979', icon: <AstreinteIcon size={16} /> },
                 ].map(tab => {
                   const isActive = filterMode === tab.mode;
                   const isHover = !isActive && hoverTab === tab.mode;
@@ -3830,10 +3830,10 @@ function PlanningApp({ currentUser, onLogout }) {
                           ...(isActive ? {
                             padding: '14px 26px', border: 'none', borderRadius: '14px 14px 0 0',
                             background: TAB_PANEL_BG, color: tab.dark, fontSize: 13.5, fontWeight: 700,
-                            boxShadow: '0 -8px 18px -10px rgba(15,23,42,0.28)',
+                            boxShadow: '0 -10px 22px -12px rgba(0,0,0,0.75)',
                           } : {
-                            padding: '9px 22px', border: '1px solid rgba(15,23,42,0.06)', borderBottom: 'none', borderRadius: '12px 12px 0 0',
-                            background: isHover ? 'rgba(255,255,255,0.88)' : 'linear-gradient(180deg,rgba(255,255,255,0.55),rgba(255,255,255,0.28))',
+                            padding: '9px 22px', border: '1px solid rgba(255,255,255,0.07)', borderBottom: 'none', borderRadius: '12px 12px 0 0',
+                            background: isHover ? 'rgba(255,255,255,0.10)' : 'linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.025))',
                             color: isHover ? tab.dark : '#7b859d', fontSize: 13, fontWeight: 600,
                             boxShadow: isHover ? `inset 0 2px 0 ${tab.color}88` : 'none',
                           }),
@@ -3845,7 +3845,7 @@ function PlanningApp({ currentUser, onLogout }) {
                           transition: 'all 0.25s ease',
                           ...(isActive
                             ? { background: `linear-gradient(135deg,${tab.color},${tab.color2})`, color: '#fff', boxShadow: `0 3px 10px ${tab.color}55, inset 0 1px 0 rgba(255,255,255,0.35)` }
-                            : isHover ? { background: `${tab.color}22`, color: tab.color } : { background: 'rgba(15,23,42,0.06)', color: '#8f99b0' }),
+                            : isHover ? { background: `${tab.color}22`, color: tab.color } : { background: 'rgba(255,255,255,0.07)', color: '#8493b0' }),
                         }}>{tab.icon}</span>
                         <span>{tab.label}</span>
                       </button>
@@ -3856,24 +3856,24 @@ function PlanningApp({ currentUser, onLogout }) {
               {/* Ligne 1 */}
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 {/* Toggle Mois/Semaine */}
-                <div style={{ display: "flex", background: "#f0f2f8", borderRadius: 10, padding: 3, gap: 2 }}>
+                <div style={{ display: "flex", background: "#10192d", borderRadius: 10, padding: 3, gap: 2 }}>
                   {[{ v: "month", l: "Mois" }, { v: "week", l: "Semaine" }].map(({ v, l }) => (
-                    <button key={v} onClick={() => setPlanView(v)} style={{ padding: "5px 13px", borderRadius: 8, border: "none", background: planView === v ? "#fff" : "transparent", color: planView === v ? "#374151" : "#9ca3af", cursor: "pointer", fontSize: 12, fontWeight: planView === v ? 700 : 500, boxShadow: planView === v ? "0 1px 6px rgba(0,0,0,0.1)" : "none", transition: "all 0.18s" }}>{l}</button>
+                    <button key={v} onClick={() => setPlanView(v)} style={{ padding: "5px 13px", borderRadius: 8, border: "none", background: planView === v ? "#1b2744" : "transparent", color: planView === v ? "#c7d0e2" : "#7f8cab", cursor: "pointer", fontSize: 12, fontWeight: planView === v ? 700 : 500, boxShadow: planView === v ? "0 1px 6px rgba(0,0,0,0.1)" : "none", transition: "all 0.18s" }}>{l}</button>
                   ))}
                 </div>
                 {/* Navigation date */}
                 <div style={{ display: "flex", alignItems: "center", gap: 2, position: "relative" }}>
-                  <button onClick={() => { if (planView === "month") { if (month === 0) { setMonth(11); setYear(y => y - 1); } else setMonth(m => m - 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() - 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"; e.currentTarget.style.background = filterMode === "presence" ? "#f0fdfa" : filterMode === "astreinte" ? "#fffbeb" : "#eef2ff"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#f8fafc"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "#e2e8f0"; }}>‹</button>
-                  <button onClick={() => setShowMonthPicker(p => !p)} style={{ background: "#fff", border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`, cursor: "pointer", padding: "5px 12px", fontSize: 13, fontWeight: 700, color: filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#4338ca", minWidth: planView === "month" ? 130 : 180, textAlign: "center", borderRadius: 8, transition: "all 0.15s", boxShadow: filterMode === "presence" ? "0 1px 6px rgba(13,148,136,0.2)" : filterMode === "astreinte" ? "0 1px 6px rgba(245,158,11,0.2)" : "0 1px 6px rgba(99,102,241,0.2)" }}
-                    onMouseEnter={e => { e.currentTarget.style.background = filterMode === "presence" ? "#f0fdfa" : filterMode === "astreinte" ? "#fffbeb" : "#eef2ff"; }} onMouseLeave={e => { e.currentTarget.style.background = "#fff"; }}>
+                  <button onClick={() => { if (planView === "month") { if (month === 0) { setMonth(11); setYear(y => y - 1); } else setMonth(m => m - 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() - 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#10192d", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(99,102,241,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#10192d"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)"; }}>‹</button>
+                  <button onClick={() => setShowMonthPicker(p => !p)} style={{ background: "#1b2744", border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`, cursor: "pointer", padding: "5px 12px", fontSize: 13, fontWeight: 700, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "#a5b4fc", minWidth: planView === "month" ? 130 : 180, textAlign: "center", borderRadius: 8, transition: "all 0.15s", boxShadow: filterMode === "presence" ? "0 1px 6px rgba(13,148,136,0.2)" : filterMode === "astreinte" ? "0 1px 6px rgba(245,158,11,0.2)" : "0 1px 6px rgba(99,102,241,0.2)" }}
+                    onMouseEnter={e => { e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(99,102,241,0.18)"; }} onMouseLeave={e => { e.currentTarget.style.background = "#1b2744"; }}>
                     {planView === "month" ? `${MONTHS_FR[month]} ${year}` : weekLabel()} <span style={{ fontSize: 9, color: "#94a3b8" }}>▾</span>
                   </button>
-                  <button onClick={() => { if (planView === "month") { if (month === 11) { setMonth(0); setYear(y => y + 1); } else setMonth(m => m + 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() + 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"; e.currentTarget.style.background = filterMode === "presence" ? "#f0fdfa" : filterMode === "astreinte" ? "#fffbeb" : "#eef2ff"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#f8fafc"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "#e2e8f0"; }}>›</button>
+                  <button onClick={() => { if (planView === "month") { if (month === 11) { setMonth(0); setYear(y => y + 1); } else setMonth(m => m + 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() + 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#10192d", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(99,102,241,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#10192d"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)"; }}>›</button>
                   {showMonthPicker && (
                     <div style={{ position: "absolute", top: "calc(100% + 6px)", left: "50%", transform: "translateX(-50%)", ...POPUP_SURFACE, borderRadius: 14, zIndex: 9999, padding: 12, width: 250, animation: "slideIn 0.18s cubic-bezier(0.34,1.56,0.64,1)" }}>
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10, paddingBottom: 8, borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
                         <button onClick={() => setYear(y => y - 1)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 16, color: "#94a3b8", padding: "0 6px" }}>‹</button>
-                        <span style={{ fontWeight: 700, fontSize: 13, color: "#f1f5f9" }}>{year}</span>
+                        <span style={{ fontWeight: 700, fontSize: 13, color: "#10192d" }}>{year}</span>
                         <button onClick={() => setYear(y => y + 1)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 16, color: "#94a3b8", padding: "0 6px" }}>›</button>
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 4 }}>
@@ -3884,7 +3884,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             <button key={m_idx} onClick={() => { setMonth(m_idx); setShowMonthPicker(false); }} style={{
                               padding: "7px 4px", borderRadius: 8, border: "none",
                               background: isCurrent ? "linear-gradient(135deg,#6366f1,#818cf8)" : isNow ? "rgba(99,102,241,0.2)" : "transparent",
-                              color: isCurrent ? "#fff" : isNow ? "#a5b4fc" : "#cbd5e1",
+                              color: isCurrent ? "#fff" : isNow ? "#a5b4fc" : "#4a5878",
                               cursor: "pointer", fontSize: 11, fontWeight: isCurrent || isNow ? 700 : 400,
                               transition: "background 0.1s"
                             }}
@@ -3898,7 +3898,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     </div>
                   )}
                 </div>
-                <button onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth()); setWeekAnchor(new Date(now.getFullYear(), now.getMonth(), now.getDate())); }} style={{ padding: "2px 10px", borderRadius: 7, border: `1.5px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`, background: filterMode === "presence" ? "#f0fdfa" : filterMode === "astreinte" ? "#fffbeb" : "#eef2ff", cursor: "pointer", fontSize: 11, fontWeight: 600, color: filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#6366f1", transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"; e.currentTarget.style.background = c; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { const bg = filterMode === "presence" ? "#f0fdfa" : filterMode === "astreinte" ? "#fffbeb" : "#eef2ff"; const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#6366f1"; e.currentTarget.style.background = bg; e.currentTarget.style.color = c; }}>Aujourd'hui</button>
+                <button onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth()); setWeekAnchor(new Date(now.getFullYear(), now.getMonth(), now.getDate())); }} style={{ padding: "2px 10px", borderRadius: 7, border: `1.5px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`, background: filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(99,102,241,0.18)", cursor: "pointer", fontSize: 11, fontWeight: 600, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "#a5b4fc", transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"; e.currentTarget.style.background = c; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { const bg = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(99,102,241,0.18)"; const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#6366f1"; e.currentTarget.style.background = bg; e.currentTarget.style.color = c; }}>Aujourd'hui</button>
 
                 {/* Filtres équipe - masqués en mode astreinte */}
                 {filterMode !== "astreinte" && filterMode === "all" && (
@@ -3914,40 +3914,53 @@ function PlanningApp({ currentUser, onLogout }) {
                   </button>
                 )}
               </div>
-              {filterMode === "astreinte" && <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 8, paddingTop: 8, borderTop: "1px solid #f1f5f9", flexWrap: "wrap" }}>
+              {filterMode === "astreinte" && <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 8, paddingTop: 8, borderTop: "1px solid rgba(255,255,255,0.09)", flexWrap: "wrap" }}>
                 <span style={{ fontSize: 11, fontWeight: 600, color: "#64748b" }}>Filtrer :</span>
-                {[{ key: "all", label: "Tous" }, ...astreinteTeams.map(t => ({ key: t.key, label: t.name }))].map(f => (
-                  <button key={f.key} onClick={() => setAstreinteFilter(f.key)} style={{ padding: "3px 10px", borderRadius: 6, border: "1px solid", fontSize: 11, cursor: "pointer", fontWeight: astreinteFilter === f.key ? 700 : 400, background: astreinteFilter === f.key ? "#1e293b" : "#fff", color: astreinteFilter === f.key ? "#fff" : "#64748b", borderColor: astreinteFilter === f.key ? "#1e293b" : "#e2e8f0", transition: "all 0.15s" }}>{f.label}</button>
-                ))}
+                {[{ key: "all", label: "Tous" }, ...astreinteTeams.map(t => ({ key: t.key, label: t.name, color: teamPalette(t.name).accent }))].map(f => {
+                  const on = astreinteFilter === f.key;
+                  const acc = f.color || "#f59e0b";
+                  return (
+                    <button key={f.key} onClick={() => setAstreinteFilter(f.key)} style={{
+                      padding: "4px 12px", borderRadius: 99, border: "1.5px solid", fontSize: 11, cursor: "pointer", fontWeight: on ? 700 : 500,
+                      background: on ? `linear-gradient(135deg,${acc},${mixHex(acc, "#1b2744", 0.22)})` : "rgba(255,255,255,0.04)",
+                      color: on ? "#fff" : "#9aa6bd", borderColor: on ? acc : "rgba(255,255,255,0.10)",
+                      boxShadow: on ? `0 4px 14px ${acc}55` : "none", transition: "all 0.18s cubic-bezier(0.34,1.56,0.64,1)",
+                    }}>{f.label}</button>
+                  );
+                })}
               </div>}
-              {filterMode !== "astreinte" && <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 8, paddingTop: 8, borderTop: "1px solid #f1f5f9", flexWrap: "wrap" }}>
+              {filterMode !== "astreinte" && <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 8, paddingTop: 8, borderTop: "1px solid rgba(255,255,255,0.09)", flexWrap: "wrap" }}>
                 {filterMode === "presence" && !(isManager || isCoordinator || agents.find(a => a.id === currentUser.id)?.can_book_presence_sites) && (
                   <span style={{ fontSize: 11, color: "#94a3b8" }}>🔒 Consultation uniquement</span>
                 )}
-                {(filterMode === "presence" || filterMode === "all") && <span style={{ fontSize: 10, fontWeight: 700, color: "#9ca3af", textTransform: "uppercase", letterSpacing: "0.8px" }}>Filtrer</span>}
+                {(filterMode === "presence" || filterMode === "all") && <span style={{ fontSize: 10, fontWeight: 700, color: "#7f8cab", textTransform: "uppercase", letterSpacing: "0.8px" }}>Filtrer</span>}
                 <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
-                  {allTeams.map(t => (
-                    <button key={t} onClick={() => setFilterTeam(t)} style={{
-                      padding: "5px 13px", borderRadius: 99, border: "1.5px solid",
-                      fontSize: 12, cursor: "pointer", fontWeight: filterTeam === t ? 700 : 500,
-                      background: filterTeam === t ? "#1e293b" : "#fff",
-                      color: filterTeam === t ? "#fff" : "#6b7280",
-                      borderColor: filterTeam === t ? "#1e293b" : "#e5e7eb",
-                      boxShadow: filterTeam === t ? "0 2px 8px rgba(0,0,0,0.18)" : "none",
-                      transition: "all 0.18s cubic-bezier(0.34,1.56,0.64,1)",
-                    }}
-                      onMouseEnter={e => { if (filterTeam !== t) { e.currentTarget.style.borderColor = "#374151"; e.currentTarget.style.color = "#374151"; } }}
-                      onMouseLeave={e => { if (filterTeam !== t) { e.currentTarget.style.borderColor = "#e5e7eb"; e.currentTarget.style.color = "#6b7280"; } }}
-                    >{t}</button>
-                  ))}
+                  {allTeams.map(t => {
+                    const on = filterTeam === t;
+                    const acc = t === "Tous" ? "#6366f1" : teamPalette(t).accent;
+                    return (
+                      <button key={t} onClick={() => setFilterTeam(t)} style={{
+                        padding: "5px 14px", borderRadius: 99, border: "1.5px solid",
+                        fontSize: 12, cursor: "pointer", fontWeight: on ? 700 : 500,
+                        background: on ? `linear-gradient(135deg,${acc},${mixHex(acc, "#1b2744", 0.22)})` : "rgba(255,255,255,0.04)",
+                        color: on ? "#fff" : "#9aa6bd",
+                        borderColor: on ? acc : "rgba(255,255,255,0.10)",
+                        boxShadow: on ? `0 4px 14px ${acc}55` : "none",
+                        transition: "all 0.18s cubic-bezier(0.34,1.56,0.64,1)",
+                      }}
+                        onMouseEnter={e => { if (!on) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.24)"; e.currentTarget.style.background = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#e6ebf5"; } }}
+                        onMouseLeave={e => { if (!on) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.10)"; e.currentTarget.style.background = "rgba(255,255,255,0.04)"; e.currentTarget.style.color = "#9aa6bd"; } }}
+                      >{t}</button>
+                    );
+                  })}
                   {!isAdmin && (
                     <button onClick={() => setFilterTeam(`agent-${currentUser.id}`)} style={{
                       padding: "5px 13px", borderRadius: 99, border: "1.5px solid",
                       fontSize: 12, cursor: "pointer",
                       fontWeight: filterTeam === `agent-${currentUser.id}` ? 700 : 500,
-                      background: filterTeam === `agent-${currentUser.id}` ? "linear-gradient(135deg,#6366f1,#818cf8)" : "#fff",
-                      color: filterTeam === `agent-${currentUser.id}` ? "#fff" : "#6b7280",
-                      borderColor: filterTeam === `agent-${currentUser.id}` ? "#6366f1" : "#e5e7eb",
+                      background: filterTeam === `agent-${currentUser.id}` ? "linear-gradient(135deg,#6366f1,#818cf8)" : "rgba(255,255,255,0.04)",
+                      color: filterTeam === `agent-${currentUser.id}` ? "#fff" : "#9aa6bd",
+                      borderColor: filterTeam === `agent-${currentUser.id}` ? "#6366f1" : "rgba(255,255,255,0.09)",
                       boxShadow: filterTeam === `agent-${currentUser.id}` ? "0 2px 10px rgba(99,102,241,0.35)" : "none",
                       transition: "all 0.18s cubic-bezier(0.34,1.56,0.64,1)",
                     }}>👤 Moi</button>
@@ -3969,21 +3982,21 @@ function PlanningApp({ currentUser, onLogout }) {
               });
               if (absentAgents.length === 0) return null;
               return (
-                <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(135deg,#fff5f5,#fff)", border: "1px solid #fecaca", borderRadius: 12, padding: "8px 14px", marginBottom: 12, boxShadow: "0 2px 8px rgba(239,68,68,0.08)", flexWrap: "wrap" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(135deg,rgba(239,68,68,0.16),rgba(239,68,68,0.05))", border: "1px solid rgba(239,68,68,0.38)", borderRadius: 12, padding: "8px 14px", marginBottom: 12, boxShadow: "0 2px 8px rgba(239,68,68,0.08)", flexWrap: "wrap" }}>
                   <span style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
                     <span style={{ fontSize: 14 }}>🚫</span>
-                    <span style={{ fontSize: 11, fontWeight: 800, color: "#dc2626", whiteSpace: "nowrap", letterSpacing: "0.2px" }}>Absents aujourd'hui</span>
+                    <span style={{ fontSize: 11, fontWeight: 800, color: "#f87171", whiteSpace: "nowrap", letterSpacing: "0.2px" }}>Absents aujourd'hui</span>
                     <span style={{ background: "#ef4444", color: "#fff", fontSize: 10, fontWeight: 800, padding: "1px 7px", borderRadius: 99, boxShadow: "0 2px 6px rgba(239,68,68,0.3)" }}>{absentAgents.length}</span>
                   </span>
-                  <div style={{ width: 1, height: 16, background: "#fecaca", flexShrink: 0 }} />
+                  <div style={{ width: 1, height: 16, background: "rgba(239,68,68,0.14)", flexShrink: 0 }} />
                   {absentAgents.map(a => {
                     const l = (leaves[a.id] || {})[todayKey];
                     const leaveArr = Array.isArray(l) ? l : (l ? [l] : []);
                     const leave = leaveArr.find(x => x.status !== "rejected");
                     return (
-                      <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 5, background: "#fff", border: "1px solid #fecaca", borderRadius: 99, padding: "3px 10px 3px 4px", boxShadow: "0 1px 3px rgba(239,68,68,0.1)" }}>
+                      <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 5, background: "#1b2744", border: "1px solid rgba(239,68,68,0.38)", borderRadius: 99, padding: "3px 10px 3px 4px", boxShadow: "0 1px 3px rgba(239,68,68,0.1)" }}>
                         <div style={{ width: 20, height: 20, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 7, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: "#374151" }}>{a.name.split(" ")[0]}</span>
+                        <span style={{ fontSize: 11, fontWeight: 700, color: "#c7d0e2" }}>{a.name.split(" ")[0]}</span>
                         {leave?.label && <span style={{ fontSize: 10, color: leave.color || "#64748b", fontWeight: 600, background: (leave.color || "#64748b") + "15", padding: "0 5px", borderRadius: 99 }}>{leaveAbbr(leave.label)}</span>}
                       </div>
                     );
@@ -3996,8 +4009,8 @@ function PlanningApp({ currentUser, onLogout }) {
             {planView === "week" && filterMode === "astreinte" && (() => {
               function AstreinteWeekRow({ teamName, rowId, rowLabel, fridayOnly, color, bg, border, textColor, teamAgentsList }) {
                 return (
-                  <tr style={{ borderBottom: "1px solid #f1f5f9", height: 52, animation: "cascadeIn 0.5s ease-out forwards", opacity: 0 }}>
-                    <td style={{ padding: "4px 12px", background: "#fff", fontSize: 11, fontWeight: 600, color: textColor, whiteSpace: "nowrap", minWidth: 160 }}>
+                  <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.09)", height: 52, animation: "cascadeIn 0.5s ease-out forwards", opacity: 0 }}>
+                    <td style={{ padding: "4px 12px", background: "#141e35", fontSize: 11, fontWeight: 600, color: textColor, whiteSpace: "nowrap", minWidth: 160 }}>
                       <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: color, marginRight: 6 }} />
                       {rowLabel}
                     </td>
@@ -4072,8 +4085,8 @@ function PlanningApp({ currentUser, onLogout }) {
                           className={canClick ? "cell-hover" : ""}
                           style={{
                             textAlign: "center", cursor: canClick ? "pointer" : "default",
-                            background: inErase ? "#fee2e2" : inSel ? "#fde68a" : isFer ? "#f1f5f9" : isToday ? teamPalette(astreinteTeamName(teamName)).header : wk ? "#fafafa" : "#fff",
-                            borderLeft: "1px solid #f8fafc", height: 52, verticalAlign: "middle",
+                            background: inErase ? "rgba(239,68,68,0.14)" : inSel ? "rgba(245,158,11,0.30)" : isFer ? "#10192d" : isToday ? teamPalette(astreinteTeamName(teamName)).header : wk ? "#10192d" : "#141e35",
+                            borderLeft: "1px solid rgba(255,255,255,0.09)", height: 52, verticalAlign: "middle",
                             outline: inErase ? "2px solid #ef4444" : inSel ? "2px solid #f59e0b" : "none", outlineOffset: "-2px",
                             opacity: (!eligible && !wk && !isFer) ? 0.25 : 1
                           }}>
@@ -4102,17 +4115,17 @@ function PlanningApp({ currentUser, onLogout }) {
               }
 
               return (
-                <div style={{ background: "#fff", borderRadius: 14, overflow: "hidden", border: "2px solid #f59e0b", boxShadow: "0 2px 24px rgba(245,158,11,0.15)" }}>
+                <div style={{ background: "#141e35", borderRadius: 14, overflow: "hidden", border: "2px solid #f59e0b", boxShadow: "0 2px 24px rgba(245,158,11,0.15)" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse" }}>
-                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#fff" }}>
+                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#0f1729" }}>
                       <tr>
-                        <th style={{ width: 160, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#d97706", fontWeight: 800, borderBottom: "2px solid #fde68a", background: "linear-gradient(135deg,#fef9ec,#fffbeb)", textTransform: "uppercase", letterSpacing: "1px" }}><AstreinteIcon size={12} /> ÉQUIPE / RÔLE</th>
+                        <th style={{ width: 160, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#fbbf24", fontWeight: 800, borderBottom: "2px solid rgba(245,158,11,0.42)", background: "linear-gradient(135deg,rgba(245,158,11,0.12),rgba(245,158,11,0.12))", textTransform: "uppercase", letterSpacing: "1px" }}><AstreinteIcon size={12} /> ÉQUIPE / RÔLE</th>
                         {weekDays.map((d, i) => {
                           const k = dKey(d), wk = d.getDay() === 0 || d.getDay() === 6, isToday = k === dKey(now), isFriday = d.getDay() === 5;
                           return (
-                            <th key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "#fef3c7" : isToday ? "#fffbeb" : wk ? "#fafafa" : "#f8fafc", color: isFriday && !wk ? "#d97706" : isToday ? "#f59e0b" : wk ? "#d1d5db" : "#94a3b8", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "#f1f5f9"}`, borderLeft: "1px solid #f8fafc", minWidth: 80 }}>
+                            <th key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(245,158,11,0.12)" : wk ? "#10192d" : "#10192d", color: isFriday && !wk ? "#fbbf24" : isToday ? "#f59e0b" : wk ? "#4a5878" : "#94a3b8", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "rgba(255,255,255,0.09)"}`, borderLeft: "1px solid rgba(255,255,255,0.09)", minWidth: 80 }}>
                               <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[i]}</div>
-                              <div style={{ fontSize: 22, fontWeight: 800, color: isFriday && !wk ? "#d97706" : isToday ? "#f59e0b" : wk ? "#e2e8f0" : "#1e293b", marginTop: 2 }}>{d.getDate()}</div>
+                              <div style={{ fontSize: 22, fontWeight: 800, color: isFriday && !wk ? "#fbbf24" : isToday ? "#f59e0b" : wk ? "#43506f" : "#e6ebf5", marginTop: 2 }}>{d.getDate()}</div>
                               <div style={{ fontSize: 10, color: "#64748b" }}>{MONTHS_FR[d.getMonth()].slice(0, 3)}</div>
                               {isFriday && !wk && <div style={{ fontSize: 9, color: "#f59e0b", fontWeight: 700, marginTop: 2 }}><AstreinteIcon size={11} /> Astreinte</div>}
                             </th>
@@ -4147,7 +4160,7 @@ function PlanningApp({ currentUser, onLogout }) {
             {planView === "month" && filterMode === "astreinte" && (
               <React.Fragment>
                 <div style={{
-                  background: "#fff", borderRadius: 14,
+                  background: "#141e35", borderRadius: 14,
                   border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`,
                   overflow: "auto",
                   boxShadow: filterMode === "presence" ? "0 4px 24px rgba(13,148,136,0.12)" : filterMode === "astreinte" ? "0 4px 24px rgba(245,158,11,0.12)" : "0 4px 24px rgba(99,102,241,0.12)"
@@ -4156,19 +4169,19 @@ function PlanningApp({ currentUser, onLogout }) {
                     <colgroup><col style={{ width: 200 }} />{Array.from({ length: daysInMonth }, (_, i) => <col key={i} />)}</colgroup>
                     <thead>
                       <tr>
-                        <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#d97706", fontWeight: 800, borderBottom: "2px solid #fde68a", background: "linear-gradient(135deg,#fef9ec,#fffbeb)", textTransform: "uppercase", letterSpacing: "1px" }}><AstreinteIcon size={12} /> ÉQUIPE / RÔLE</th>
+                        <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#fbbf24", fontWeight: 800, borderBottom: "2px solid rgba(245,158,11,0.42)", background: "linear-gradient(135deg,rgba(245,158,11,0.12),rgba(245,158,11,0.12))", textTransform: "uppercase", letterSpacing: "1px" }}><AstreinteIcon size={12} /> ÉQUIPE / RÔLE</th>
                         {Array.from({ length: daysInMonth }, (_, i) => {
                           const day = i + 1, k = dateKey(year, month, day), wk = isWeekend(year, month, day), isToday = todayDay === day;
                           const isFriday = new Date(year, month, day).getDay() === 5;
                           return <th key={i} style={{
                             padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600,
-                            background: isFriday && !wk ? "#fef3c7" : isToday ? "#e0e7ff" : wk ? "#fafafa" : "#f8fafc",
-                            color: isFriday && !wk ? "#d97706" : isToday ? "#6366f1" : wk ? "#d1d5db" : "#94a3b8",
-                            borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#6366f1" : "#f1f5f9"}`,
-                            borderLeft: "1px solid #f8fafc", minWidth: 26
+                            background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(99,102,241,0.18)" : wk ? "#10192d" : "#10192d",
+                            color: isFriday && !wk ? "#fbbf24" : isToday ? "#a5b4fc" : wk ? "#4a5878" : "#94a3b8",
+                            borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#6366f1" : "rgba(255,255,255,0.09)"}`,
+                            borderLeft: "1px solid rgba(255,255,255,0.09)", minWidth: 26
                           }}>
                             <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[(i + firstDay) % 7].slice(0, 1)}</div>
-                            <div style={{ fontSize: 11, fontWeight: 800, color: isToday ? "#fff" : isFriday && !wk ? "#d97706" : wk ? "#d1d5db" : "#475569", marginTop: 2, width: isToday ? 18 : "auto", height: isToday ? 18 : "auto", borderRadius: isToday ? "50%" : 0, background: isToday ? "#6366f1" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", margin: isToday ? "2px auto 0" : "2px 0 0", boxShadow: isToday ? "0 2px 8px rgba(99,102,241,0.5)" : "none" }}>{day}</div>
+                            <div style={{ fontSize: 11, fontWeight: 800, color: isToday ? "#fff" : isFriday && !wk ? "#fbbf24" : wk ? "#4a5878" : "#9aa6bd", marginTop: 2, width: isToday ? 18 : "auto", height: isToday ? 18 : "auto", borderRadius: isToday ? "50%" : 0, background: isToday ? "#6366f1" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", margin: isToday ? "2px auto 0" : "2px 0 0", boxShadow: isToday ? "0 2px 8px rgba(99,102,241,0.5)" : "none" }}>{day}</div>
                           </th>;
                         })}
                       </tr>
@@ -4178,8 +4191,8 @@ function PlanningApp({ currentUser, onLogout }) {
                       {(() => {
                         function AstreinteRow({ teamName, rowId, rowLabel, fridayOnly, color, bg, border, textColor, teamAgentsList }) {
                           return (
-                            <tr style={{ borderBottom: "1px solid #f1f5f9", height: 48 }}>
-                              <td style={{ padding: "4px 10px", background: "#fff", fontSize: 11, fontWeight: 600, color: textColor, whiteSpace: "nowrap" }}>
+                            <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.09)", height: 48 }}>
+                              <td style={{ padding: "4px 10px", background: "#141e35", fontSize: 11, fontWeight: 600, color: textColor, whiteSpace: "nowrap" }}>
                                 <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: color, marginRight: 6 }} />
                                 {rowLabel}
                               </td>
@@ -4267,8 +4280,8 @@ function PlanningApp({ currentUser, onLogout }) {
                                   className={canClick ? "cell-hover" : ""}
                                   style={{
                                     padding: "2px 1px", textAlign: "center", cursor: canClick ? "pointer" : "default",
-                                    background: inErase ? "#fee2e2" : inSel ? "#fde68a" : wk ? "#fafafa" : isFer ? "#f1f5f9" : (() => { const isToday = dateKey(year, month, day) === dateKey(now.getFullYear(), now.getMonth(), now.getDate()); return isToday ? teamPalette(astreinteTeamName(teamName)).header : "#fff"; })(),
-                                    border: "1px solid #f1f5f9",
+                                    background: inErase ? "rgba(239,68,68,0.14)" : inSel ? "rgba(245,158,11,0.30)" : wk ? "#10192d" : isFer ? "#10192d" : (() => { const isToday = dateKey(year, month, day) === dateKey(now.getFullYear(), now.getMonth(), now.getDate()); return isToday ? teamPalette(astreinteTeamName(teamName)).header : "#141e35"; })(),
+                                    border: "1px solid rgba(255,255,255,0.09)",
                                     height: 48, verticalAlign: "middle",
                                     outline: inErase ? "2px solid #ef4444" : inSel ? "2px solid #f59e0b" : "none", outlineOffset: "-2px",
                                     transition: "all 0.3s ease",
@@ -4345,12 +4358,12 @@ function PlanningApp({ currentUser, onLogout }) {
                   });
                   return (
                     <div style={{ marginTop: 8 }}>
-                      <button onClick={() => setShowBilanAstreinte(p => !p)} style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "10px 16px", background: "#fff", border: "2px solid #f59e0b", borderRadius: 10, cursor: "pointer", fontSize: 12, fontWeight: 700, color: "#92400e", boxShadow: "0 1px 6px rgba(245,158,11,0.15)" }}>
+                      <button onClick={() => setShowBilanAstreinte(p => !p)} style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "10px 16px", background: "#141e35", border: "2px solid #f59e0b", borderRadius: 10, cursor: "pointer", fontSize: 12, fontWeight: 700, color: "#fbbf24", boxShadow: "0 1px 6px rgba(245,158,11,0.15)" }}>
                         <span>📊 Bilan annuel des astreintes {year}</span>
                         <span style={{ marginLeft: "auto", fontSize: 14, transition: "transform 0.2s", display: "inline-block", transform: showBilanAstreinte ? "rotate(180deg)" : "none" }}>▾</span>
                       </button>
                       {showBilanAstreinte && (
-                        <div style={{ background: "#fff", border: "2px solid #f59e0b", borderTop: "none", borderRadius: "0 0 10px 10px", overflow: "hidden", boxShadow: "0 4px 16px rgba(245,158,11,0.1)" }}>
+                        <div style={{ background: "#141e35", border: "2px solid #f59e0b", borderTop: "none", borderRadius: "0 0 10px 10px", overflow: "hidden", boxShadow: "0 4px 16px rgba(245,158,11,0.1)" }}>
                           {astreinteShownTeams.map(({ key: teamName, name: bilanTeamName, label: bilanTeamLabel }) => {
                             const { agents: tAgents, rows, rowLabels, agentCounts } = bilanByTeam[teamName];
                             const bst = astreinteRowStyle(bilanTeamName);
@@ -4358,7 +4371,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             const teamBg = bst.bg;
                             return (
                               <div key={teamName}>
-                                <div style={{ padding: "8px 16px", background: teamBg, borderTop: "1px solid #f1f5f9", fontSize: 11, fontWeight: 700, color: teamColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                                <div style={{ padding: "8px 16px", background: teamBg, borderTop: "1px solid rgba(255,255,255,0.09)", fontSize: 11, fontWeight: 700, color: teamColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
                                   <AstreinteIcon size={13} /> {bilanTeamName}
                                 </div>
                                 <div style={{ overflowX: "auto" }}>
@@ -4368,13 +4381,13 @@ function PlanningApp({ currentUser, onLogout }) {
                                       {rows.map(r => <col key={`col-${r}`} style={{ width: `${20 / rows.length}%` }} />)}
                                       {rows.length > 1 && <col style={{ width: "20%" }} />}
                                     </colgroup>
-                                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#fff" }}>
-                                      <tr style={{ background: "#fafafa" }}>
-                                        <th style={{ padding: "8px 16px", textAlign: "left", fontWeight: 600, color: "#64748b", fontSize: 11, borderBottom: "1px solid #f1f5f9", whiteSpace: "nowrap", position: "sticky", left: 0, zIndex: 21, background: "#fafafa" }}>Agent</th>
+                                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#0f1729" }}>
+                                      <tr style={{ background: "#10192d" }}>
+                                        <th style={{ padding: "8px 16px", textAlign: "left", fontWeight: 600, color: "#64748b", fontSize: 11, borderBottom: "1px solid rgba(255,255,255,0.09)", whiteSpace: "nowrap", position: "sticky", left: 0, zIndex: 21, background: "#10192d" }}>Agent</th>
                                         {rows.map(r => (
-                                          <th key={r} style={{ padding: "8px 12px", textAlign: "center", fontWeight: 600, color: "#64748b", fontSize: 11, borderBottom: "1px solid #f1f5f9", whiteSpace: "nowrap" }}>{rowLabels[r]}</th>
+                                          <th key={r} style={{ padding: "8px 12px", textAlign: "center", fontWeight: 600, color: "#64748b", fontSize: 11, borderBottom: "1px solid rgba(255,255,255,0.09)", whiteSpace: "nowrap" }}>{rowLabels[r]}</th>
                                         ))}
-                                        {rows.length > 1 && <th style={{ padding: "8px 12px", textAlign: "center", fontWeight: 700, color: "#1e293b", fontSize: 11, borderBottom: "1px solid #f1f5f9" }}>Total</th>}
+                                        {rows.length > 1 && <th style={{ padding: "8px 12px", textAlign: "center", fontWeight: 700, color: "#e6ebf5", fontSize: 11, borderBottom: "1px solid rgba(255,255,255,0.09)" }}>Total</th>}
                                       </tr>
                                     </thead>
                                     <tbody>
@@ -4389,12 +4402,12 @@ function PlanningApp({ currentUser, onLogout }) {
                                           const total = rows.reduce((s, r) => s + (agentCounts[agent.id]?.[r] || 0), 0);
                                           const maxTotal = Math.max(...tAgents.map(a => rows.reduce((s, r) => s + (agentCounts[a.id]?.[r] || 0), 0)), 1);
                                           return (
-                                            <tr key={agent.id} style={{ borderBottom: "1px solid #f8fafc", transition: "all 0.15s" }}
-                                              onMouseEnter={e => { e.currentTarget.style.background = "#fafafa"; Array.from(e.currentTarget.querySelectorAll("td")).forEach((td, idx) => { if (idx === 0) td.style.background = "#fafafa"; }); }}
+                                            <tr key={agent.id} style={{ borderBottom: "1px solid rgba(255,255,255,0.09)", transition: "all 0.15s" }}
+                                              onMouseEnter={e => { e.currentTarget.style.background = "#10192d"; Array.from(e.currentTarget.querySelectorAll("td")).forEach((td, idx) => { if (idx === 0) td.style.background = "#10192d"; }); }}
                                               onMouseLeave={e => { e.currentTarget.style.background = "transparent"; Array.from(e.currentTarget.querySelectorAll("td")).forEach((td, idx) => { if (idx === 0) td.style.background = "transparent"; }); }}>
                                               <td style={{ padding: "8px 16px", display: "flex", alignItems: "center", gap: 8, background: "transparent" }}>
                                                 <div style={{ width: 26, height: 26, borderRadius: "50%", background: teamGradient(agent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>{agent.avatar}</div>
-                                                <span style={{ fontWeight: 600, color: "#1e293b" }}>{agent.name}</span>
+                                                <span style={{ fontWeight: 600, color: "#e6ebf5" }}>{agent.name}</span>
                                               </td>
                                               {rows.map(r => {
                                                 const count = agentCounts[agent.id]?.[r] || 0;
@@ -4402,7 +4415,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                                   <td key={r} style={{ padding: "8px 12px", textAlign: "center" }}>
                                                     {count > 0
                                                       ? <span style={{ display: "inline-block", background: teamBg, color: teamColor, borderRadius: 6, padding: "2px 10px", fontWeight: 700, fontSize: 12, border: `1px solid ${teamColor}30` }}>{count}</span>
-                                                      : <span style={{ color: "#d1d5db", fontSize: 12 }}>—</span>
+                                                      : <span style={{ color: "#4a5878", fontSize: 12 }}>—</span>
                                                     }
                                                   </td>
                                                 );
@@ -4410,7 +4423,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                               {rows.length > 1 && (
                                                 <td style={{ padding: "8px 12px", textAlign: "center" }}>
                                                   <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "center" }}>
-                                                    <div style={{ flex: 1, maxWidth: 60, height: 6, background: "#f1f5f9", borderRadius: 3, overflow: "hidden" }}>
+                                                    <div style={{ flex: 1, maxWidth: 60, height: 6, background: "#10192d", borderRadius: 3, overflow: "hidden" }}>
                                                       <div style={{ height: "100%", background: teamColor, borderRadius: 3, width: `${Math.round((total / maxTotal) * 100)}%`, transition: "width 0.3s" }} />
                                                     </div>
                                                     <span style={{ fontWeight: 700, color: teamColor, minWidth: 20, textAlign: "right" }}>{total}</span>
@@ -4435,21 +4448,21 @@ function PlanningApp({ currentUser, onLogout }) {
             )}
             {planView === "month" && filterMode !== "astreinte" && (
               <div style={{
-                background: "#fff", borderRadius: 14, overflow: "hidden",
+                background: "#141e35", borderRadius: 14, overflow: "hidden",
                 border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`,
                 boxShadow: filterMode === "presence" ? "0 2px 24px rgba(13,148,136,0.15)" : filterMode === "astreinte" ? "0 2px 24px rgba(245,158,11,0.15)" : "0 2px 24px rgba(99,102,241,0.15)"
               }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
                   <colgroup><col style={{ width: 200 }} />{Array.from({ length: daysInMonth }, (_, i) => <col key={i} />)}</colgroup>
-                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#fff" }}>
+                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#0f1729" }}>
                     <tr>
-                      <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#94a3b8", fontWeight: 800, borderBottom: "2px solid #f1f5f9", background: "linear-gradient(135deg,#f8fafc,#f1f5f9)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
+                      <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#94a3b8", fontWeight: 800, borderBottom: "2px solid rgba(255,255,255,0.09)", background: "linear-gradient(135deg,#10192d,#10192d)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
                       {Array.from({ length: daysInMonth }, (_, i) => {
                         const day = i + 1, k = dateKey(year, month, day), wk = isWeekend(year, month, day), isToday = todayDay === day, isFer = !!feries[k];
                         const absent = countAbsents(k);
                         const isFriday = new Date(year, month, day).getDay() === 5;
                         const isAstrDay = filterMode === "astreinte" && isFriday && !wk;
-                        return <th key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "#fef3c7" : isToday ? "linear-gradient(180deg,#eef2ff,#e0e7ff)" : isFer ? "#fef9ec" : wk ? "#f5f5f7" : "#f8fafc", color: isAstrDay ? "#d97706" : isToday ? "#4f46e5" : isFer ? "#d97706" : wk ? "#c4c4cc" : "#94a3b8", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "#fde68a" : "#f0f0f4"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
+                        return <th key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "rgba(245,158,11,0.12)" : isToday ? "linear-gradient(180deg,rgba(99,102,241,0.18),rgba(99,102,241,0.18))" : isFer ? "rgba(245,158,11,0.12)" : wk ? "#10192d" : "#10192d", color: isAstrDay ? "#fbbf24" : isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#4a5878" : "#94a3b8", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(255,255,255,0.09)"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
                           <div style={{ height: 18, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 2 }}>
                             {!wk && !isFer && absent > 0 && (
                               <div style={{
@@ -4462,7 +4475,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             )}
                           </div>
                           <div style={{ textTransform: "uppercase", letterSpacing: "0.5px", fontSize: 8 }}>{DAYS_FR[(i + firstDay) % 7].slice(0, 1)}</div>
-                          <div style={{ fontSize: 12, fontWeight: isToday ? 800 : 600, color: isToday ? "#4f46e5" : isFer ? "#d97706" : wk ? "#d1d5db" : "#374151", marginTop: 1, lineHeight: 1 }}>{day}</div>
+                          <div style={{ fontSize: 12, fontWeight: isToday ? 800 : 600, color: isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#4a5878" : "#c7d0e2", marginTop: 1, lineHeight: 1 }}>{day}</div>
                           {isFer && !wk && <div title={feries[k]} style={{ fontSize: 7, color: "#f59e0b", marginTop: 1 }}>●</div>}
                         </th>;
                       })}
@@ -4510,11 +4523,11 @@ function PlanningApp({ currentUser, onLogout }) {
                                   onDragLeave={() => setDragOverAgentId(null)}
                                   onDrop={e => { e.preventDefault(); e.stopPropagation(); if (dragAgentId) dragReorder(dragAgentId, agent.id); setDragAgentId(null); setDragOverAgentId(null); }}
                                   onDragEnd={() => { setDragAgentId(null); setDragOverAgentId(null); }}
-                                  style={{ display: "flex", alignItems: "center", height: "100%", minHeight: 36, gap: 6, paddingLeft: 6, opacity: dragAgentId === agent.id ? 0.4 : 1, background: dragOverAgentId === agent.id ? "#eef2ff" : "inherit", transition: "background 0.15s, opacity 0.15s", cursor: isAdmin || isManager ? "grab" : "pointer" }}>
+                                  style={{ display: "flex", alignItems: "center", height: "100%", minHeight: 36, gap: 6, paddingLeft: 6, opacity: dragAgentId === agent.id ? 0.4 : 1, background: dragOverAgentId === agent.id ? "rgba(99,102,241,0.18)" : "inherit", transition: "background 0.15s, opacity 0.15s", cursor: isAdmin || isManager ? "grab" : "pointer" }}>
                                   {(isAdmin || isManager) && <span style={{ fontSize: 13, color: "#64748b", flexShrink: 0, cursor: "grab", userSelect: "none", marginRight: 6 }}>⠿</span>}
                                   <div style={{ width: 24, height: 24, borderRadius: "50%", background: teamGradient(agent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0, boxShadow: selectedAgentRow === agent.id ? "0 0 0 2px #3b82f6" : "none" }}>{agent.avatar}</div>
                                   <div style={{ minWidth: 0, flex: 1, marginLeft: 7 }}>
-                                    <div style={{ fontSize: 13, fontWeight: 700, color: agent.id === currentUser.id ? "#4f46e5" : selectedAgentRow === agent.id ? "#2563eb" : "#0f172a", whiteSpace: "nowrap", letterSpacing: "0.3px" }}>{agent.name} {agent.role === "manager" ? "👑" : ""}</div>
+                                    <div style={{ fontSize: 13, fontWeight: 700, color: agent.id === currentUser.id ? "#a5b4fc" : selectedAgentRow === agent.id ? "#93c5fd" : "#e6ebf5", whiteSpace: "nowrap", letterSpacing: "0.3px" }}>{agent.name} {agent.role === "manager" ? "👑" : ""}</div>
                                   </div>
                                 </td>
                                 {
@@ -4538,22 +4551,22 @@ function PlanningApp({ currentUser, onLogout }) {
                                       onMouseLeave={() => setHoveredDay(null)}
                                       className={canInteract ? "cell-hover" : ""}
                                       data-tip={cellTip || undefined}
-                                      style={{ padding: "2px 1px", textAlign: "center", cursor: canInteract ? "pointer" : "default", background: wk ? tp.wk : isFer ? "#fef9ec" : inSel ? "#e0e7ff" : isToday ? "rgba(99,102,241,0.08)" : rowBg, border: isToday ? "1px solid rgba(99,102,241,0.25)" : "1px solid " + tp.border + "30", height: 36, position: "relative", transition: "all 0.3s ease", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + (i === 0 ? ", inset 3px 0 0 " + tp.border : "") + (i === daysInMonth - 1 ? ", inset -3px 0 0 " + tp.border : "") : "none" }}>
+                                      style={{ padding: "2px 1px", textAlign: "center", cursor: canInteract ? "pointer" : "default", background: wk ? tp.wk : isFer ? "rgba(245,158,11,0.10)" : inSel ? "rgba(99,102,241,0.22)" : isToday ? "rgba(99,102,241,0.08)" : rowBg, border: isToday ? "1px solid rgba(99,102,241,0.25)" : "1px solid " + tp.border + "30", height: 36, position: "relative", transition: "all 0.3s ease", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + (i === 0 ? ", inset 3px 0 0 " + tp.border : "") + (i === daysInMonth - 1 ? ", inset -3px 0 0 " + tp.border : "") : "none" }}>
                                       {filterMode === "astreinte" && isFridayCell && !wk && (() => {
                                         const aKey = dateKey(year, month, day);
                                         const aAgentId = astreintes[aKey];
                                         const aAgent = aAgentId ? agents.find(a => a.id === (aAgentId?.agent_id ?? aAgentId)) : null;
                                         return aAgent ? (
-                                          <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", borderRadius: 4, background: "#fef3c7", border: "1.5px solid #f59e0b", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                                            <span style={{ fontSize: 8, fontWeight: 800, color: "#92400e" }}>{aAgent.avatar}</span>
+                                          <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", borderRadius: 4, background: "rgba(245,158,11,0.12)", border: "1.5px solid #f59e0b", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                            <span style={{ fontSize: 8, fontWeight: 800, color: "#fbbf24" }}>{aAgent.avatar}</span>
                                           </div>
                                         ) : (
-                                          <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", borderRadius: 4, border: "1px dashed #fcd34d", background: "#fffbeb", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                                          <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", borderRadius: 4, border: "1px dashed rgba(245,158,11,0.42)", background: "rgba(245,158,11,0.12)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                                             <span style={{ fontSize: 9, color: "#fcd34d" }}>+</span>
                                           </div>
                                         );
                                       })()}
-                                      {filterMode !== "astreinte" && isFer && !wk && <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", background: "rgba(251,191,36,0.15)", border: "1px dashed #fbbf24", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: 8, color: "#d97706", fontWeight: 700 }}>🗓</span></div>}
+                                      {filterMode !== "astreinte" && isFer && !wk && <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", background: "rgba(251,191,36,0.15)", border: "1px dashed #fbbf24", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: 8, color: "#fbbf24", fontWeight: 700 }}>🗓</span></div>}
                                       {filterMode !== "astreinte" && leave && !wk && !isFer && (
                                         isExceptional(leave, leaveTypes) ? (
                                           <div className="half-tooltip" data-tip={`🎯 ${leave.label}${leave.reason ? " · " + leave.reason.replace(/^\[.*?\]\s*/,"") : ""}`} style={{
@@ -4566,7 +4579,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                         ) : filterMode === "presence" && isPresenceCode(leave.code, leave.label) ? (
                                           <div style={{
                                             width: "calc(100% - 2px)", height: 20, margin: "0 1px", borderRadius: 4, overflow: "hidden", position: "relative",
-                                            background: leave.status === "pending" ? "#fff" : leave.color,
+                                            background: leave.status === "pending" ? "#141e35" : leave.color,
                                             border: `1.5px solid ${leave.color}`,
                                             boxShadow: leave.status === "pending" ? "0 0 8px rgba(255,255,255,0.5)" : `0 1px 3px ${leave.color}50`,
                                             animation: leave.status === "pending" ? "pulse 2s ease-in-out infinite" : "none",
@@ -4605,7 +4618,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                           </div>
                                         )
                                       )}
-                                      {filterMode !== "astreinte" && inSel && !leave && !isFer && <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", borderRadius: 4, background: "#c7d2fe", border: "1px solid #818cf8" }} />}
+                                      {filterMode !== "astreinte" && inSel && !leave && !isFer && <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", borderRadius: 4, background: "rgba(99,102,241,0.18)", border: "1px solid #818cf8" }} />}
                                       {/* ── INDICATEUR PRÉSENCE SITE en mode Planning ── */}
                                       {filterMode === "all" && !wk && !isFer && (() => {
                                         const pLeave = leaves[agent.id]?.[k + "__presence"];
@@ -4649,8 +4662,8 @@ function PlanningApp({ currentUser, onLogout }) {
                       }).some(Boolean);
                       if (!hasAnyPresence) return null;
                       return (
-                        <tr style={{ height: 36, background: "linear-gradient(135deg,#f0fdfa,#ecfdf5)", borderTop: "2px solid #0d9488" }}>
-                          <td style={{ padding: "0 10px", verticalAlign: "middle", fontSize: 11, fontWeight: 700, color: "#065f46", whiteSpace: "nowrap", background: "linear-gradient(135deg,#f0fdfa,#ecfdf5)", borderRight: "1px solid #a7f3d0" }}>
+                        <tr style={{ height: 36, background: "linear-gradient(135deg,rgba(20,184,166,0.14),rgba(20,184,166,0.14))", borderTop: "2px solid #0d9488" }}>
+                          <td style={{ padding: "0 10px", verticalAlign: "middle", fontSize: 11, fontWeight: 700, color: "#6ee7b7", whiteSpace: "nowrap", background: "linear-gradient(135deg,rgba(20,184,166,0.14),rgba(20,184,166,0.14))", borderRight: "1px solid rgba(20,184,166,0.38)" }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                               🏢 Présences site
                               <span style={{ fontSize:10, color:rueilColor, fontWeight:700 }}>R</span>
@@ -4661,7 +4674,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             const day = i + 1, k = dateKey(year, month, day), wk = isWeekend(year, month, day), isFer = !!feries[k];
                             const nR = countPresence(k, "rueil"), nP = countPresence(k, "paris"), tot = nR + nP;
                             return (
-                              <td key={i} style={{ textAlign: "center", background: wk ? "#d1fae5" : isFer ? "#ccfbf1" : tot > 0 ? "#f0fdfa" : "transparent", border: "1px solid #a7f3d0", height: 36, verticalAlign: "middle" }}>
+                              <td key={i} style={{ textAlign: "center", background: wk ? "rgba(20,184,166,0.14)" : isFer ? "rgba(20,184,166,0.14)" : tot > 0 ? "rgba(20,184,166,0.14)" : "transparent", border: "1px solid rgba(20,184,166,0.38)", height: 36, verticalAlign: "middle" }}>
                                                 {!wk && !isFer && tot > 0 && (
                                   <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:2 }}>
                                     {nR > 0 && (
@@ -4692,20 +4705,20 @@ function PlanningApp({ currentUser, onLogout }) {
             {/* VUE SEMAINE */}
             {planView === "week" && filterMode !== "astreinte" && (
               <div style={{
-                background: "#fff", borderRadius: 14, overflow: "hidden",
+                background: "#141e35", borderRadius: 14, overflow: "hidden",
                 border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`,
                 boxShadow: filterMode === "presence" ? "0 2px 24px rgba(13,148,136,0.15)" : filterMode === "astreinte" ? "0 2px 24px rgba(245,158,11,0.15)" : "0 2px 24px rgba(99,102,241,0.15)"
               }}>
                 <table style={{ width: "100%", borderCollapse: "collapse" }}>
-                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#fff" }}>
+                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#0f1729" }}>
                     <tr>
-                      <th style={{ width: 200, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#94a3b8", fontWeight: 800, borderBottom: "2px solid #f1f5f9", background: "linear-gradient(135deg,#f8fafc,#f1f5f9)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
+                      <th style={{ width: 200, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#94a3b8", fontWeight: 800, borderBottom: "2px solid rgba(255,255,255,0.09)", background: "linear-gradient(135deg,#10192d,#10192d)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
                       {weekDays.map((d, i) => {
                         const k = dKey(d), wk = d.getDay() === 0 || d.getDay() === 6, isToday = k === dKey(now);
                         const feriesDay = getFeries(d.getFullYear());
                         const isFer = !!feriesDay[k];
                         const absent = countAbsents(k);
-                        return <th key={i} style={{ padding: "10px 4px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isToday ? "#e0e7ff" : isFer ? "#fef9ec" : wk ? "#fafafa" : "#f8fafc", color: isToday ? "#6366f1" : isFer ? "#d97706" : wk ? "#d1d5db" : "#94a3b8", borderBottom: `2px solid ${isToday ? "#6366f1" : isFer ? "#fde68a" : "#f1f5f9"}`, borderLeft: "1px solid #f8fafc" }}>
+                        return <th key={i} style={{ padding: "10px 4px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isToday ? "rgba(99,102,241,0.18)" : isFer ? "rgba(245,158,11,0.12)" : wk ? "#10192d" : "#10192d", color: isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#4a5878" : "#94a3b8", borderBottom: `2px solid ${isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(255,255,255,0.09)"}`, borderLeft: "1px solid rgba(255,255,255,0.09)" }}>
                           <div style={{ height: 24, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3, marginBottom: 4 }}>
                             {!wk && !isFer && absent > 0 && (
                               <div style={{ fontSize: 10, color: "#fff", fontWeight: 800,
@@ -4717,9 +4730,9 @@ function PlanningApp({ currentUser, onLogout }) {
                             )}
                           </div>
                           <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[i]}</div>
-                          <div style={{ fontSize: 20, fontWeight: 800, color: isToday ? "#6366f1" : isFer ? "#d97706" : wk ? "#e2e8f0" : "#1e293b", marginTop: 2 }}>{d.getDate()}</div>
+                          <div style={{ fontSize: 20, fontWeight: 800, color: isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#43506f" : "#e6ebf5", marginTop: 2 }}>{d.getDate()}</div>
                           <div style={{ fontSize: 10, color: "#64748b" }}>{MONTHS_FR[d.getMonth()].slice(0, 3)}</div>
-                          {isFer && <div style={{ fontSize: 9, color: "#d97706", marginTop: 2 }} title={feriesDay[k]}>🗓 {feriesDay[k]}</div>}
+                          {isFer && <div style={{ fontSize: 9, color: "#fbbf24", marginTop: 2 }} title={feriesDay[k]}>🗓 {feriesDay[k]}</div>}
                         </th>;
                       })}
                     </tr>
@@ -4765,11 +4778,11 @@ function PlanningApp({ currentUser, onLogout }) {
                                   onDragLeave={() => setDragOverAgentId(null)}
                                   onDrop={e => { e.preventDefault(); e.stopPropagation(); if (dragAgentId) dragReorder(dragAgentId, agent.id); setDragAgentId(null); setDragOverAgentId(null); }}
                                   onDragEnd={() => { setDragAgentId(null); setDragOverAgentId(null); }}
-                                  style={{ display: "flex", alignItems: "center", height: "100%", minHeight: 36, gap: 6, paddingLeft: 6, opacity: dragAgentId === agent.id ? 0.4 : 1, background: dragOverAgentId === agent.id ? "#eef2ff" : "inherit", transition: "background 0.15s, opacity 0.15s", cursor: isAdmin || isManager ? "grab" : "pointer" }}>
+                                  style={{ display: "flex", alignItems: "center", height: "100%", minHeight: 36, gap: 6, paddingLeft: 6, opacity: dragAgentId === agent.id ? 0.4 : 1, background: dragOverAgentId === agent.id ? "rgba(99,102,241,0.18)" : "inherit", transition: "background 0.15s, opacity 0.15s", cursor: isAdmin || isManager ? "grab" : "pointer" }}>
                                   {(isAdmin || isManager) && <span style={{ fontSize: 13, color: "#64748b", flexShrink: 0, cursor: "grab", userSelect: "none", marginRight: 6 }}>⠿</span>}
                                   <div style={{ width: 24, height: 24, borderRadius: "50%", background: teamGradient(agent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0, boxShadow: selectedAgentRow === agent.id ? "0 0 0 2px #3b82f6" : "none" }}>{agent.avatar}</div>
                                   <div style={{ minWidth: 0, flex: 1, marginLeft: 7 }}>
-                                    <div style={{ fontSize: 13, fontWeight: 700, color: agent.id === currentUser.id ? "#4f46e5" : selectedAgentRow === agent.id ? "#2563eb" : "#0f172a", whiteSpace: "nowrap", letterSpacing: "0.3px" }}>{agent.name} {agent.role === "manager" ? "👑" : ""}</div>
+                                    <div style={{ fontSize: 13, fontWeight: 700, color: agent.id === currentUser.id ? "#a5b4fc" : selectedAgentRow === agent.id ? "#93c5fd" : "#e6ebf5", whiteSpace: "nowrap", letterSpacing: "0.3px" }}>{agent.name} {agent.role === "manager" ? "👑" : ""}</div>
                                   </div>
                                 </td>
                                 {weekDays.map((d, i) => {
@@ -4794,8 +4807,8 @@ function PlanningApp({ currentUser, onLogout }) {
                                     onMouseLeave={() => setWeekHovered(null)}
                                     className={canInteract ? "cell-hover" : ""}
                                     data-tip={cellTipW || undefined}
-                                    style={{ padding: "2px 2px", textAlign: "center", cursor: canInteract ? "pointer" : "default", background: wk ? tp.wk : isFer ? "#fef9ec" : inSel ? "#e0e7ff" : isToday ? "rgba(99,102,241,0.08)" : rowBg, border: isToday ? "1px solid rgba(99,102,241,0.25)" : "1px solid " + tp.border + "30", height: 38, verticalAlign: "middle", transition: "all 0.3s ease", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + (i === 0 ? ", inset 3px 0 0 " + tp.border : "") + (i === 6 ? ", inset -3px 0 0 " + tp.border : "") : "none" }}>
-                                    {isFer && !wk && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", background: "rgba(251,191,36,0.15)", border: "1px dashed #fbbf24", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: 9, color: "#d97706", fontWeight: 700 }}>🗓</span></div>}
+                                    style={{ padding: "2px 2px", textAlign: "center", cursor: canInteract ? "pointer" : "default", background: wk ? tp.wk : isFer ? "rgba(245,158,11,0.10)" : inSel ? "rgba(99,102,241,0.22)" : isToday ? "rgba(99,102,241,0.08)" : rowBg, border: isToday ? "1px solid rgba(99,102,241,0.25)" : "1px solid " + tp.border + "30", height: 38, verticalAlign: "middle", transition: "all 0.3s ease", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + (i === 0 ? ", inset 3px 0 0 " + tp.border : "") + (i === 6 ? ", inset -3px 0 0 " + tp.border : "") : "none" }}>
+                                    {isFer && !wk && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", background: "rgba(251,191,36,0.15)", border: "1px dashed #fbbf24", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: 9, color: "#fbbf24", fontWeight: 700 }}>🗓</span></div>}
                                     {leave && !wk && !isFer && (
                                       isExceptional(leave, leaveTypes) ? (
                                         <div className="half-tooltip" data-tip={`🎯 ${leave.label}${leave.reason ? " · " + leave.reason.replace(/^\[.*?\]\s*/,"") : ""}`} style={{
@@ -4808,7 +4821,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                       ) : filterMode === "presence" && isPresenceCode(leave.code, leave.label) ? (
                                         <div style={{
                                           width: "calc(100% - 4px)", height: 24, margin: "0 2px", borderRadius: 5, overflow: "hidden", position: "relative",
-                                          background: leave.status === "pending" ? "#fff" : leave.color,
+                                          background: leave.status === "pending" ? "#141e35" : leave.color,
                                           border: `1.5px solid ${leave.color}`,
                                           boxShadow: leave.status === "pending" ? "none" : `0 1px 3px ${leave.color}40`
                                         }}>
@@ -4845,7 +4858,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                         </div>
                                       )
                                     )}
-                                    {inSel && !leave && !isFer && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", borderRadius: 5, background: "#c7d2fe", border: "1px solid #818cf8" }} />}
+                                    {inSel && !leave && !isFer && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", borderRadius: 5, background: "rgba(99,102,241,0.18)", border: "1px solid #818cf8" }} />}
                                     {/* ── INDICATEUR PRÉSENCE SITE en mode Planning (semaine) ── */}
                                     {filterMode === "all" && !wk && !isFer && (() => {
                                       const pLeave = leaves[agent.id]?.[k + "__presence"];
@@ -4888,8 +4901,8 @@ function PlanningApp({ currentUser, onLogout }) {
                       });
                       if (!hasAnyPresence) return null;
                       return (
-                        <tr style={{ height: 42, background: "linear-gradient(135deg,#f0fdfa,#ecfdf5)", borderTop: "2px solid #0d9488" }}>
-                          <td style={{ width: 200, padding: "0 10px", verticalAlign: "middle", fontSize: 11, fontWeight: 700, color: "#065f46", whiteSpace: "nowrap", background: "linear-gradient(135deg,#f0fdfa,#ecfdf5)", borderRight: "1px solid #a7f3d0" }}>
+                        <tr style={{ height: 42, background: "linear-gradient(135deg,rgba(20,184,166,0.14),rgba(20,184,166,0.14))", borderTop: "2px solid #0d9488" }}>
+                          <td style={{ width: 200, padding: "0 10px", verticalAlign: "middle", fontSize: 11, fontWeight: 700, color: "#6ee7b7", whiteSpace: "nowrap", background: "linear-gradient(135deg,rgba(20,184,166,0.14),rgba(20,184,166,0.14))", borderRight: "1px solid rgba(20,184,166,0.38)" }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                               🏢 Présences site
                               <span style={{ fontSize:10, color:rueilColor, fontWeight:700 }}>R</span>
@@ -4901,7 +4914,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             const feriesDay = getFeries(d.getFullYear()), isFer = !!feriesDay[k];
                             const nR = countPresence(k, "rueil"), nP = countPresence(k, "paris"), tot = nR + nP;
                             return (
-                              <td key={i} style={{ textAlign: "center", background: wk ? "#d1fae5" : isFer ? "#ccfbf1" : tot > 0 ? "#f0fdfa" : "transparent", border: "1px solid #a7f3d0", height: 42, verticalAlign: "middle" }}>
+                              <td key={i} style={{ textAlign: "center", background: wk ? "rgba(20,184,166,0.14)" : isFer ? "rgba(20,184,166,0.14)" : tot > 0 ? "rgba(20,184,166,0.14)" : "transparent", border: "1px solid rgba(20,184,166,0.38)", height: 42, verticalAlign: "middle" }}>
                                 {!wk && !isFer && tot > 0 && (
                                   <div style={{ display:"flex", flexDirection:"column", alignItems:"center", gap:3 }}>
                                     {nR > 0 && (
