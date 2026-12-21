@@ -33,7 +33,7 @@ const COLORS = [
   "#6366f1", "#818cf8", "#3b82f6", "#0ea5e9", "#06b6d4", "#8b5cf6", "#a855f7", "#d946ef",
   "#10b981", "#14b8a6", "#22c55e", "#84cc16", "#65a30d",
   "#f59e0b", "#eab308", "#f97316", "#fb923c",
-  "#ef4444", "#dc2626", "#ec4899", "#f43f5e", "#DB6B97",
+  "#ef4444", "#dc2626", "#ec4899", "#f43f5e", "#DB6B97", "#5B8DEF",
   "#64748b", "#475569", "#1e293b", "#78716c", "#92400e",
 ];
 const AGENT_ALLOWED_CODES = ["cp", "_cp", "rtt", "_rtt", "teletravail", "pont", "veille_de_cp", "veille_de_ferie"];
@@ -50,7 +50,7 @@ function isExceptional(leave, leaveTypes) {
   }
   return false;
 }
-const PRESENCE_COLORS = { rueil: "#0d9488", paris: "#7c3aed" };
+const PRESENCE_COLORS = { rueil: "#0d9488", paris: "#5B8DEF" };
 const PRESENCE_MAX_PER_WEEK = 2;
 
 const GLOBAL_STYLE = `
@@ -4474,7 +4474,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                         if (!pLeave || (pLeave.status !== "approved" && pLeave.status !== "pending")) return null;
                                         const siteColor = (pLeave.code || "").toLowerCase() === "rueil" || (pLeave.label || "").toLowerCase() === "rueil"
                                           ? (leaveTypes.find(t => (t.code || "").toLowerCase() === "rueil")?.color || "#0d9488")
-                                          : (leaveTypes.find(t => (t.code || "").toLowerCase() === "paris")?.color || "#7c3aed");
+                                          : (leaveTypes.find(t => (t.code || "").toLowerCase() === "paris")?.color || "#5B8DEF");
                                         const tipText = `${pLeave.label}${pLeave.status === "pending" ? " · En attente" : ""}`;
                                         return (
                                           <div
@@ -4504,7 +4504,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     {/* ── LIGNE TOTAUX PRÉSENCES SITE ── */}
                     {filterMode !== "astreinte" && (() => {
                       const rueilColor = leaveTypes.find(t => (t.code || "").toLowerCase() === "rueil")?.color || "#0d9488";
-                      const parisColor = leaveTypes.find(t => (t.code || "").toLowerCase() === "paris")?.color || "#7c3aed";
+                      const parisColor = leaveTypes.find(t => (t.code || "").toLowerCase() === "paris")?.color || "#5B8DEF";
                       const hasAnyPresence = Array.from({ length: daysInMonth }, (_, i) => {
                         const k = dateKey(year, month, i + 1);
                         return !isWeekend(year, month, i + 1) && (countPresence(k, "rueil") + countPresence(k, "paris")) > 0;
@@ -4714,7 +4714,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                       if (!pLeave || (pLeave.status !== "approved" && pLeave.status !== "pending")) return null;
                                       const siteColor = (pLeave.code || "").toLowerCase() === "rueil" || (pLeave.label || "").toLowerCase() === "rueil"
                                         ? (leaveTypes.find(t => (t.code || "").toLowerCase() === "rueil")?.color || "#0d9488")
-                                        : (leaveTypes.find(t => (t.code || "").toLowerCase() === "paris")?.color || "#7c3aed");
+                                        : (leaveTypes.find(t => (t.code || "").toLowerCase() === "paris")?.color || "#5B8DEF");
                                       const tipText = `${pLeave.label}${pLeave.status === "pending" ? " · En attente" : ""}`;
                                       return (
                                         <div
@@ -4743,7 +4743,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     {/* ── LIGNE TOTAUX PRÉSENCES SITE (semaine) ── */}
                     {filterMode !== "astreinte" && (() => {
                       const rueilColor = leaveTypes.find(t => (t.code || "").toLowerCase() === "rueil")?.color || "#0d9488";
-                      const parisColor = leaveTypes.find(t => (t.code || "").toLowerCase() === "paris")?.color || "#7c3aed";
+                      const parisColor = leaveTypes.find(t => (t.code || "").toLowerCase() === "paris")?.color || "#5B8DEF";
                       const hasAnyPresence = weekDays.some(d => {
                         const k = dKey(d), wk = d.getDay() === 0 || d.getDay() === 6;
                         return !wk && (countPresence(k, "rueil") + countPresence(k, "paris")) > 0;
