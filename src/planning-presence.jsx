@@ -34,7 +34,7 @@ const COLORS = [
   "#10b981", "#14b8a6", "#22c55e", "#84cc16", "#65a30d",
   "#f59e0b", "#eab308", "#f97316", "#fb923c",
   "#ef4444", "#dc2626", "#ec4899", "#f43f5e", "#DB6B97", "#5B8DEF",
-  "#64748b", "#475569", "#1e293b", "#78716c", "#92400e",
+  "#64748b", "#475569", "#323236", "#78716c", "#92400e",
 ];
 const AGENT_ALLOWED_CODES = ["cp", "_cp", "rtt", "_rtt", "teletravail", "pont", "veille_de_cp", "veille_de_ferie"];
 const PRESENCE_CODES = ["rueil", "paris"];
@@ -68,9 +68,9 @@ const GLOBAL_STYLE = `
     --brand-accent-light: #22d3ee;
 
     /* Surfaces */
-    --surface-0: rgba(6,8,24,1);
-    --surface-1: rgba(10,14,30,0.95);
-    --surface-2: rgba(14,20,40,0.85);
+    --surface-0: rgba(21,21,25,1);
+    --surface-1: rgba(26,26,30,0.95);
+    --surface-2: rgba(33,33,37,0.85);
     --surface-glass: rgba(255,255,255,0.032);
     --surface-glass-hover: rgba(255,255,255,0.055);
     --surface-glass-active: rgba(63,118,174,0.12);
@@ -85,7 +85,7 @@ const GLOBAL_STYLE = `
     --text-primary: #f1f5f9;
     --text-secondary: #94a3b8;
     --text-tertiary: #7f8cab;
-    --text-muted: #334155;
+    --text-muted: #4a4a4e;
 
     /* Status */
     --status-success: #10b981;
@@ -125,7 +125,7 @@ const GLOBAL_STYLE = `
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Outfit', system-ui, sans-serif;
-    background: #060818;
+    background: #151519;
     min-height: 100vh;
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
@@ -316,7 +316,7 @@ const GLOBAL_STYLE = `
 
   .btn-edit {
     padding: 5px 12px; border-radius: var(--r-sm);
-    border: 1.5px solid rgba(255,255,255,0.08); background: #1b2744;
+    border: 1.5px solid rgba(255,255,255,0.08); background: #36363a;
     cursor: pointer; font-size: 11px; color: #3F76AE; font-weight: 600;
     transition: all 150ms var(--ease-out-quint);
   }
@@ -324,7 +324,7 @@ const GLOBAL_STYLE = `
 
   .btn-delete {
     padding: 5px 9px; border-radius: var(--r-sm);
-    border: 1.5px solid rgba(229,25,25,0.35); background: #1b2744;
+    border: 1.5px solid rgba(229,25,25,0.35); background: #36363a;
     cursor: pointer; font-size: 12px; color: #ef4444; font-weight: 700;
     transition: all 150ms var(--ease-out-quint);
   }
@@ -355,10 +355,10 @@ const GLOBAL_STYLE = `
     font-family: 'Outfit', sans-serif;
   }
   .select-field:focus { border-color: var(--brand-primary); box-shadow: 0 0 0 3px rgba(99,102,241,0.16); }
-  .select-field option { background: #1e293b; color: var(--text-primary); }
+  .select-field option { background: #323236; color: var(--text-primary); }
   input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 3px rgba(99,102,241,0.18) !important; }
   select { appearance: none; }
-  select option { background: #1e293b; color: var(--text-primary); padding: 8px; }
+  select option { background: #323236; color: var(--text-primary); padding: 8px; }
   select option:checked { background: var(--brand-primary); color: #fff; }
 
   /* ═══════════════════════════════════════════════
@@ -375,7 +375,7 @@ const GLOBAL_STYLE = `
   ═══════════════════════════════════════════════ */
   .modal-header {
     padding: 22px 28px 18px;
-    background: #1b2744;
+    background: #36363a;
     color: #fff;
     border-radius: var(--r-xl) var(--r-xl) 0 0;
     position: relative; overflow: hidden;
@@ -418,7 +418,7 @@ const GLOBAL_STYLE = `
      CONTEXT MENU — Premium floating surface
   ═══════════════════════════════════════════════ */
   .context-menu {
-    background: linear-gradient(145deg, rgba(10,16,36,0.98), rgba(18,26,52,0.97));
+    background: linear-gradient(145deg, rgba(29,29,33,0.98), rgba(41,41,45,0.97));
     backdrop-filter: var(--blur-lg);
     -webkit-backdrop-filter: var(--blur-lg);
     border-radius: var(--r-lg);
@@ -475,13 +475,13 @@ const GLOBAL_STYLE = `
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: var(--r-xl);
     padding: 26px 24px;
-    box-shadow: 0 2px 14px rgba(20,20,50,0.05), 0 1px 3px rgba(0,0,0,0.03);
+    box-shadow: 0 2px 14px rgba(41,41,45,0.05), 0 1px 3px rgba(0,0,0,0.03);
     position: relative; overflow: hidden;
     transition: all 340ms var(--ease-spring);
     cursor: default; height: 204px;
     display: flex; flex-direction: column; justify-content: center;
   }
-  .stats-card:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(20,20,50,0.1), 0 6px 16px rgba(0,0,0,0.05); border-color: rgba(255,255,255,0.18); }
+  .stats-card:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(41,41,45,0.1), 0 6px 16px rgba(0,0,0,0.05); border-color: rgba(255,255,255,0.18); }
   .stats-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--card-color,var(--brand-primary)),transparent 140%); border-radius:var(--r-xl) var(--r-xl) 0 0; }
   .stats-card::after  { content:''; position:absolute; bottom:-36px; right:-36px; width:130px; height:130px; border-radius:50%; background:var(--card-color,var(--brand-primary)); opacity:0.05; transition:all 0.35s ease; }
   .stats-card:hover::after { transform:scale(1.4); opacity:0.09; }
@@ -578,7 +578,7 @@ function HalfDayCell({ color, label, isMatin, size, fontSize, pad }) {
   var topColor = "#fff";
   var botColor = "#fff";
   return (
-    <div style={{ width: w, height: size, margin: m, borderRadius: r, overflow: "hidden", background: "#141e35", border: "1px solid " + color }}>
+    <div style={{ width: w, height: size, margin: m, borderRadius: r, overflow: "hidden", background: "#2a2a2e", border: "1px solid " + color }}>
       <div style={{ height: "50%", background: topBg, display: "flex", alignItems: "center", justifyContent: "center" }}>
         <span style={{ fontSize: fontSize, fontWeight: 800, color: topColor, lineHeight: 1 }}>½</span>
       </div>
@@ -596,9 +596,9 @@ function mixHex(hex, other, t) {
 }
 function buildTeamPalette(base) {
   return {
-    row: mixHex(base, "#141e35", 0.90),      // ligne d'agent : 10 % de la couleur d'équipe
-    wk: mixHex(base, "#0e1526", 0.87),  // week-end : plus profond
-    header: mixHex(base, "#141e35", 0.72),   // bandeau d'équipe : 28 % de la couleur
+    row: mixHex(base, "#2a2a2e", 0.90),      // ligne d'agent : 10 % de la couleur d'équipe
+    wk: mixHex(base, "#202024", 0.87),  // week-end : plus profond
+    header: mixHex(base, "#2a2a2e", 0.72),   // bandeau d'équipe : 28 % de la couleur
     border: base,
     text: mixHex(base, "#ffffff", 0.62),
     accent: base,
@@ -719,7 +719,7 @@ function PlanningTooltip() {
       top: tip.y + 16,
       left: tx,
       transform: 'translateX(-50%)',
-      background: 'rgba(8,12,28,0.97)',
+      background: 'rgba(24,24,28,0.97)',
       color: '#fff',
       fontSize: 11,
       fontWeight: 600,
@@ -739,7 +739,7 @@ function PlanningTooltip() {
         width: 0, height: 0,
         borderLeft: '5px solid transparent',
         borderRight: '5px solid transparent',
-        borderBottom: '5px solid rgba(8,12,28,0.97)',
+        borderBottom: '5px solid rgba(24,24,28,0.97)',
       }} />
       {tip.text}
     </div>
@@ -962,7 +962,7 @@ function LoginPage({ onLogin }) {
 }
 
 // Couleur du panneau des contrôles : l'onglet actif doit être strictement de la même couleur pour s'y fondre
-const TAB_PANEL_BG = "#141e35";
+const TAB_PANEL_BG = "#2a2a2e";
 
 // ─── ICÔNE ASTREINTE : clé à molette croisant un cadran (remplace la clochette) ───
 // Silhouette de la clé : pictogramme « build » de Material Design (licence Apache 2.0).
@@ -990,7 +990,7 @@ function AstreinteIcon({ size = 16, style }) {
 
 // ─── SURFACE UNIQUE DE TOUTES LES POP-UPS (sombre, identique partout) ───
 const POPUP_SURFACE = {
-  background: "linear-gradient(145deg,#0f172a,#1e293b)",
+  background: "linear-gradient(145deg,#222226,#323236)",
   border: "1px solid rgba(255,255,255,0.1)",
   boxShadow: "0 24px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.03) inset",
 };
@@ -1109,7 +1109,7 @@ function PopupSelect({ value, onChange, options, placeholder = "Sélectionner…
 
 function Modal({ title, children }) {
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, backdropFilter: "blur(6px)", animation: "fadeIn 0.2s ease" }}>
+    <div style={{ position: "fixed", inset: 0, background: "rgba(18,18,22,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, backdropFilter: "blur(6px)", animation: "fadeIn 0.2s ease" }}>
       <div style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: 32, width: 480, maxWidth: "95vw", boxShadow: "0 30px 80px rgba(0,0,0,0.6)", maxHeight: "90vh", overflowY: "auto", animation: "popIn 0.35s cubic-bezier(0.34,1.56,0.64,1)" }}>
         <h2 style={{ margin: "0 0 20px", fontSize: 18, fontWeight: 700, color: "#f1f5f9", animation: "fadeInUp 0.4s ease 0.1s both" }}>{title}</h2>
         {children}
@@ -1259,7 +1259,7 @@ function CustomSelect({ label, value, onChange, options, placeholder = "Sélecti
                 background: value === option.value
                   ? "linear-gradient(135deg, #5A92C8, #A9CCEC)"
                   : highlightedIndex === idx
-                    ? "#334155"
+                    ? "#4a4a4e"
                     : "#26262b",
                 color: "#f1f5f9",
                 cursor: "pointer",
@@ -1659,7 +1659,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
             </div>
           )}
           {renameTeam && (
-            <div onClick={() => setRenameTeam(null)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, backdropFilter: "blur(6px)" }}>
+            <div onClick={() => setRenameTeam(null)} style={{ position: "fixed", inset: 0, background: "rgba(18,18,22,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, backdropFilter: "blur(6px)" }}>
               <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "28px 28px 24px", width: 380, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "slideIn 0.2s ease" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
                   <div style={{ width: 36, height: 36, borderRadius: 10, background: "linear-gradient(135deg,#5A92C8,#A9CCEC)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>✏️</div>
@@ -1687,7 +1687,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
             </div>
           )}
           {teamModal && (
-            <div style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, backdropFilter: "blur(6px)" }}
+            <div style={{ position: "fixed", inset: 0, background: "rgba(18,18,22,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, backdropFilter: "blur(6px)" }}
               onClick={() => setTeamModal(false)}>
               <div style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "28px 28px 24px", width: 360, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "slideIn 0.2s ease" }}
                 onClick={e => e.stopPropagation()}>
@@ -1808,7 +1808,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
 
           {/* POPUP AJOUT TYPE DE CONGÉ */}
           {showAddLTModal && (
-            <div onClick={() => setShowAddLTModal(false)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", backdropFilter: "blur(6px)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", animation: "fadeIn 0.2s ease" }}>
+            <div onClick={() => setShowAddLTModal(false)} style={{ position: "fixed", inset: 0, background: "rgba(18,18,22,0.75)", backdropFilter: "blur(6px)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", animation: "fadeIn 0.2s ease" }}>
               <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: "32px 28px", width: 420, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "popIn 0.4s cubic-bezier(0.34,1.56,0.64,1)" }}>
                 {/* Header */}
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 28 }}>
@@ -1887,7 +1887,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
 
           {/* POPUP ÉDITION TYPE DE CONGÉ */}
           {editLTModal && (
-            <div onClick={() => setEditLTModal(null)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", backdropFilter: "blur(6px)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", animation: "fadeIn 0.15s ease" }}>
+            <div onClick={() => setEditLTModal(null)} style={{ position: "fixed", inset: 0, background: "rgba(18,18,22,0.75)", backdropFilter: "blur(6px)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", animation: "fadeIn 0.15s ease" }}>
               <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: "32px 28px", width: 420, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "modalPop 0.2s ease" }}>
                 {/* Header */}
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 28 }}>
@@ -2171,7 +2171,7 @@ function MiniCalendarPicker({ value, onChange, minDate }) {
               style={{
                 width: "100%", aspectRatio: "1", borderRadius: 8, border: "none", cursor: isDisabled ? "not-allowed" : "pointer", fontSize: 12, fontWeight: isSelected ? 700 : 400,
                 background: isSelected ? "#3F76AE" : isToday ? "rgba(63,118,174,0.2)" : "transparent",
-                color: isDisabled ? "#334155" : isSelected ? "#fff" : isWe ? "#475569" : "#e2e8f0",
+                color: isDisabled ? "#4a4a4e" : isSelected ? "#fff" : isWe ? "#475569" : "#e2e8f0",
                 outline: isToday && !isSelected ? "1.5px solid #3F76AE" : "none",
                 transition: "all 0.1s"
               }}
@@ -2857,7 +2857,7 @@ function PlanningApp({ currentUser, onLogout }) {
     ? astreinteTeams : astreinteTeams.filter(t => t.key === astreinteFilter);
   const astreinteRowStyle = name => {
     const p = teamPalette(name);
-    return { color: p.accent, bg: p.row, border: mixHex(p.accent, "#141e35", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
+    return { color: p.accent, bg: p.row, border: mixHex(p.accent, "#2a2a2e", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
   };
   const pendingRequests = useMemo(() => requests.filter(r => r.status === "pending"), [requests]);
   const myRequests = useMemo(() => requests.filter(r => r.agentId === currentUser.id), [requests, currentUser.id]);
@@ -3114,7 +3114,7 @@ function PlanningApp({ currentUser, onLogout }) {
   ];
 
   if (!dataLoaded) return (
-    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#060818", fontFamily: "'Outfit',sans-serif", position: "relative", overflow: "hidden" }}>
+    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "#151519", fontFamily: "'Outfit',sans-serif", position: "relative", overflow: "hidden" }}>
       <style>{GLOBAL_STYLE}</style>
       <style>{`
         @keyframes gearCW  { from { transform: rotate(0deg);   } to { transform: rotate(360deg);  } }
@@ -3146,7 +3146,7 @@ function PlanningApp({ currentUser, onLogout }) {
               </linearGradient>
             </defs>
             <path fill="url(#g1)" d="M43 5h14l2 10a33 33 0 0 1 8 3l9-5 10 10-5 9a33 33 0 0 1 3 8l10 2v14l-10 2a33 33 0 0 1-3 8l5 9-10 10-9-5a33 33 0 0 1-8 3l-2 10H43l-2-10a33 33 0 0 1-8-3l-9 5-10-10 5-9a33 33 0 0 1-3-8L6 57V43l10-2a33 33 0 0 1 3-8l-5-9 10-10 9 5a33 33 0 0 1 8-3z" opacity="0.95" />
-            <circle cx="50" cy="50" r="16" fill="#0f172a" />
+            <circle cx="50" cy="50" r="16" fill="#222226" />
             <circle cx="50" cy="50" r="5" fill="url(#g1)" opacity="0.7" />
           </svg>
 
@@ -3159,7 +3159,7 @@ function PlanningApp({ currentUser, onLogout }) {
               </linearGradient>
             </defs>
             <path fill="url(#g2)" d="M43 5h14l2 10a33 33 0 0 1 8 3l9-5 10 10-5 9a33 33 0 0 1 3 8l10 2v14l-10 2a33 33 0 0 1-3 8l5 9-10 10-9-5a33 33 0 0 1-8 3l-2 10H43l-2-10a33 33 0 0 1-8-3l-9 5-10-10 5-9a33 33 0 0 1-3-8L6 57V43l10-2a33 33 0 0 1 3-8l-5-9 10-10 9 5a33 33 0 0 1 8-3z" opacity="0.9" />
-            <circle cx="50" cy="50" r="16" fill="#0f172a" />
+            <circle cx="50" cy="50" r="16" fill="#222226" />
             <circle cx="50" cy="50" r="5" fill="url(#g2)" opacity="0.7" />
           </svg>
 
@@ -3172,7 +3172,7 @@ function PlanningApp({ currentUser, onLogout }) {
               </linearGradient>
             </defs>
             <path fill="url(#g3)" d="M43 5h14l2 10a33 33 0 0 1 8 3l9-5 10 10-5 9a33 33 0 0 1 3 8l10 2v14l-10 2a33 33 0 0 1-3 8l5 9-10 10-9-5a33 33 0 0 1-8 3l-2 10H43l-2-10a33 33 0 0 1-8-3l-9 5-10-10 5-9a33 33 0 0 1-3-8L6 57V43l10-2a33 33 0 0 1 3-8l-5-9 10-10 9 5a33 33 0 0 1 8-3z" opacity="0.85" />
-            <circle cx="50" cy="50" r="16" fill="#0f172a" />
+            <circle cx="50" cy="50" r="16" fill="#222226" />
             <circle cx="50" cy="50" r="5" fill="url(#g3)" opacity="0.7" />
           </svg>
         </div>
@@ -3197,7 +3197,7 @@ function PlanningApp({ currentUser, onLogout }) {
   );
 
   return (
-    <div style={{ fontFamily: "'Outfit','Segoe UI',sans-serif", minHeight: "100vh", background: "#060818", display: "flex", position: "relative" }}
+    <div style={{ fontFamily: "'Outfit','Segoe UI',sans-serif", minHeight: "100vh", background: "#151519", display: "flex", position: "relative" }}
       onClick={() => { if (contextMenu) setContextMenu(null); if (astreinteContextMenu) setAstreinteContextMenu(null); if (presenceContextMenu) setPresenceContextMenu(null); if (showMonthPicker) setShowMonthPicker(false); if (alShowAgentDrop) setAlShowAgentDrop(false); if (statsPickerOpen) setStatsPickerOpen(false); if (statsAgentDropOpen) setStatsAgentDropOpen(false); if (astreinteDropdown) setAstreinteDropdown(null); if (astreinteEraseStart) { setAstreinteEraseStart(null); setAstreinteHovered(null); } }}>
       <style>{GLOBAL_STYLE}</style>
       <style>{`::-webkit-scrollbar-thumb{background:${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}!important;border-radius:10px}::-webkit-scrollbar-thumb:hover{background:${filterMode === "presence" ? "#14b8a6" : filterMode === "astreinte" ? "#fbbf24" : "#818cf8"}!important}`}</style>
@@ -3346,7 +3346,7 @@ function PlanningApp({ currentUser, onLogout }) {
       ══════════════════════════════════ */}
       <aside style={{
         width: 242, flexShrink: 0,
-        background: "linear-gradient(180deg, rgba(7,10,26,0.96) 0%, rgba(10,15,34,0.93) 100%)",
+        background: "linear-gradient(180deg, rgba(22,22,26,0.96) 0%, rgba(28,28,32,0.93) 100%)",
         backdropFilter: "blur(40px)",
         WebkitBackdropFilter: "blur(40px)",
         borderRight: "1px solid rgba(255,255,255,0.065)",
@@ -3372,7 +3372,7 @@ function PlanningApp({ currentUser, onLogout }) {
           {/* Live sync indicator */}
           <div style={{ display:"flex", alignItems:"center", gap:5, marginTop:10 }}>
             <div style={{ position:"relative", width:8, height:8, flexShrink:0 }}>
-              <div style={{ width:8, height:8, borderRadius:"50%", background: lastSync ? "#10b981" : "#334155", position:"absolute" }} />
+              <div style={{ width:8, height:8, borderRadius:"50%", background: lastSync ? "#10b981" : "#4a4a4e", position:"absolute" }} />
               {lastSync && <div style={{ width:8, height:8, borderRadius:"50%", background:"#10b981", position:"absolute", animation:"pulseRing 2s ease-out infinite" }} />}
             </div>
             <span style={{ fontSize: 10, color: lastSync ? "#6ee7b7" : "#475569", fontWeight: 600, letterSpacing:"0.3px" }}>
@@ -3396,7 +3396,7 @@ function PlanningApp({ currentUser, onLogout }) {
               }}>
                 {currentUser.avatar_initials || getInitials(`${currentUser.first_name || ""} ${currentUser.last_name || ""}`)}
               </div>
-              <div style={{ position:"absolute", bottom:1, right:1, width:9, height:9, borderRadius:"50%", background:"#10b981", border:"2px solid #080a1a", boxShadow:"0 0 6px rgba(16,185,129,0.7)" }} />
+              <div style={{ position:"absolute", bottom:1, right:1, width:9, height:9, borderRadius:"50%", background:"#10b981", border:"2px solid #17171b", boxShadow:"0 0 6px rgba(16,185,129,0.7)" }} />
             </div>
             <div style={{ flex:1, overflow:"hidden" }}>
               <div style={{ fontSize:12, fontWeight:700, color:"#f1f5f9", whiteSpace:"nowrap", overflow:"hidden", textOverflow:"ellipsis", letterSpacing:"-0.2px" }}>
@@ -3476,7 +3476,7 @@ function PlanningApp({ currentUser, onLogout }) {
 
         {/* ── LEGEND ── */}
         <div style={{ padding:"14px 14px 18px", borderTop:"1px solid rgba(255,255,255,0.06)" }}>
-          <div style={{ fontSize:9, color:"#334155", marginBottom:10, textTransform:"uppercase", letterSpacing:"1.4px", fontWeight:800 }}>Légende</div>
+          <div style={{ fontSize:9, color:"#4a4a4e", marginBottom:10, textTransform:"uppercase", letterSpacing:"1.4px", fontWeight:800 }}>Légende</div>
           {leaveTypes.filter(t => !isPresenceType(t) && !/^(½ cp|½ rtt|_cp|_rtt)$/i.test((t.code||"").trim()) && !/^(½ cp|½ rtt)$/i.test((t.label||"").trim())).map(t => (
             <div key={t.id} style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6 }}>
               <div style={{ width:18, height:5, borderRadius:99, background:t.color, flexShrink:0, boxShadow:`0 0 8px ${t.color}60` }} />
@@ -3485,7 +3485,7 @@ function PlanningApp({ currentUser, onLogout }) {
           ))}
           {leaveTypes.filter(t => isPresenceType(t)).length > 0 && (
             <div style={{ marginTop:8, paddingTop:8, borderTop:"1px solid rgba(255,255,255,0.05)" }}>
-              <div style={{ fontSize:9, color:"#334155", marginBottom:7, textTransform:"uppercase", letterSpacing:"1.4px", fontWeight:800 }}>Présences</div>
+              <div style={{ fontSize:9, color:"#4a4a4e", marginBottom:7, textTransform:"uppercase", letterSpacing:"1.4px", fontWeight:800 }}>Présences</div>
               {sortLeaveTypes(leaveTypes.filter(t => isPresenceType(t))).map(t => (
                 <div key={t.id} style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6 }}>
                   <div style={{ width:18, height:3, borderRadius:99, background:t.color, flexShrink:0, boxShadow:`0 0 6px ${t.color}60` }} />
@@ -3506,7 +3506,7 @@ function PlanningApp({ currentUser, onLogout }) {
       {/* ══════════════════════════════════
            MAIN CONTENT AREA
       ══════════════════════════════════ */}
-      <main id="main-scroll" style={{ flex:1, overflow:"auto", background: view === "planning" ? "linear-gradient(180deg,rgba(6,8,24,0.5) 0%,rgba(10,14,34,0.35) 100%)" : "#18181b" }}>
+      <main id="main-scroll" style={{ flex:1, overflow:"auto", background: "#18181b" }}>
 
         {/* ── BANDEAU ANNONCE ── */}
         {announcement && (() => {
@@ -3531,7 +3531,7 @@ function PlanningApp({ currentUser, onLogout }) {
              TOPBAR — Glass frosted header
         ══════════════════════════════════ */}
         <div style={{
-          background: "rgba(6,8,24,0.75)",
+          background: "rgba(21,21,25,0.75)",
           backdropFilter: "blur(28px)",
           WebkitBackdropFilter: "blur(28px)",
           borderBottom: "1px solid rgba(255,255,255,0.065)",
@@ -3647,7 +3647,7 @@ function PlanningApp({ currentUser, onLogout }) {
               boxShadow: "0 14px 44px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.05) inset",
             }}>
               {/* ========== ONGLETS (intercalaires) ========== */}
-              <div role="tablist" style={{ display: 'flex', alignItems: 'flex-end', gap: 3, margin: '-14px -18px 18px', padding: '12px 18px 0', background: 'linear-gradient(180deg,#0e1628 0%,#0b1222 100%)', borderRadius: '15px 15px 0 0', borderBottom: '1px solid rgba(255,255,255,0.08)', position: 'relative' }}>
+              <div role="tablist" style={{ display: 'flex', alignItems: 'flex-end', gap: 3, margin: '-14px -18px 18px', padding: '12px 18px 0', background: 'linear-gradient(180deg,#212125 0%,#1c1c20 100%)', borderRadius: '15px 15px 0 0', borderBottom: '1px solid rgba(255,255,255,0.08)', position: 'relative' }}>
                 {[
                   { mode: 'all', label: 'Planning', color: '#A9CCEC', color2: '#3F76AE', dark: '#C5DDF3',
                     icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg> },
@@ -3703,24 +3703,24 @@ function PlanningApp({ currentUser, onLogout }) {
               {/* Ligne 1 */}
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                 {/* Toggle Mois/Semaine */}
-                <div style={{ display: "flex", background: "#10192d", borderRadius: 10, padding: 3, gap: 2 }}>
+                <div style={{ display: "flex", background: "#242428", borderRadius: 10, padding: 3, gap: 2 }}>
                   {[{ v: "month", l: "Mois" }, { v: "week", l: "Semaine" }].map(({ v, l }) => (
-                    <button key={v} onClick={() => setPlanView(v)} style={{ padding: "5px 13px", borderRadius: 8, border: "none", background: planView === v ? "#1b2744" : "transparent", color: planView === v ? "#c7d0e2" : "#7f8cab", cursor: "pointer", fontSize: 12, fontWeight: planView === v ? 700 : 500, boxShadow: planView === v ? "0 1px 6px rgba(0,0,0,0.1)" : "none", transition: "all 0.18s" }}>{l}</button>
+                    <button key={v} onClick={() => setPlanView(v)} style={{ padding: "5px 13px", borderRadius: 8, border: "none", background: planView === v ? "#36363a" : "transparent", color: planView === v ? "#c7d0e2" : "#7f8cab", cursor: "pointer", fontSize: 12, fontWeight: planView === v ? 700 : 500, boxShadow: planView === v ? "0 1px 6px rgba(0,0,0,0.1)" : "none", transition: "all 0.18s" }}>{l}</button>
                   ))}
                 </div>
                 {/* Navigation date */}
                 <div style={{ display: "flex", alignItems: "center", gap: 2, position: "relative" }}>
-                  <button onClick={() => { if (planView === "month") { if (month === 0) { setMonth(11); setYear(y => y - 1); } else setMonth(m => m - 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() - 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#10192d", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#10192d"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)"; }}>‹</button>
-                  <button onClick={() => setShowMonthPicker(p => !p)} style={{ background: "#1b2744", border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, cursor: "pointer", padding: "5px 12px", fontSize: 13, fontWeight: 700, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "#A9CCEC", minWidth: planView === "month" ? 130 : 180, textAlign: "center", borderRadius: 8, transition: "all 0.15s", boxShadow: filterMode === "presence" ? "0 1px 6px rgba(13,148,136,0.2)" : filterMode === "astreinte" ? "0 1px 6px rgba(245,158,11,0.2)" : "0 1px 6px rgba(63,118,174,0.2)" }}
-                    onMouseEnter={e => { e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; }} onMouseLeave={e => { e.currentTarget.style.background = "#1b2744"; }}>
+                  <button onClick={() => { if (planView === "month") { if (month === 0) { setMonth(11); setYear(y => y - 1); } else setMonth(m => m - 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() - 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#242428", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#242428"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)"; }}>‹</button>
+                  <button onClick={() => setShowMonthPicker(p => !p)} style={{ background: "#36363a", border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, cursor: "pointer", padding: "5px 12px", fontSize: 13, fontWeight: 700, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "#A9CCEC", minWidth: planView === "month" ? 130 : 180, textAlign: "center", borderRadius: 8, transition: "all 0.15s", boxShadow: filterMode === "presence" ? "0 1px 6px rgba(13,148,136,0.2)" : filterMode === "astreinte" ? "0 1px 6px rgba(245,158,11,0.2)" : "0 1px 6px rgba(63,118,174,0.2)" }}
+                    onMouseEnter={e => { e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; }} onMouseLeave={e => { e.currentTarget.style.background = "#36363a"; }}>
                     {planView === "month" ? `${MONTHS_FR[month]} ${year}` : weekLabel()} <span style={{ fontSize: 9, color: "#94a3b8" }}>▾</span>
                   </button>
-                  <button onClick={() => { if (planView === "month") { if (month === 11) { setMonth(0); setYear(y => y + 1); } else setMonth(m => m + 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() + 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#10192d", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#10192d"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)"; }}>›</button>
+                  <button onClick={() => { if (planView === "month") { if (month === 11) { setMonth(0); setYear(y => y + 1); } else setMonth(m => m + 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() + 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#242428", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#242428"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)"; }}>›</button>
                   {showMonthPicker && (
                     <div style={{ position: "absolute", top: "calc(100% + 6px)", left: "50%", transform: "translateX(-50%)", ...POPUP_SURFACE, borderRadius: 14, zIndex: 9999, padding: 12, width: 250, animation: "slideIn 0.18s cubic-bezier(0.34,1.56,0.64,1)" }}>
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10, paddingBottom: 8, borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
                         <button onClick={() => setYear(y => y - 1)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 16, color: "#94a3b8", padding: "0 6px" }}>‹</button>
-                        <span style={{ fontWeight: 700, fontSize: 13, color: "#10192d" }}>{year}</span>
+                        <span style={{ fontWeight: 700, fontSize: 13, color: "#242428" }}>{year}</span>
                         <button onClick={() => setYear(y => y + 1)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 16, color: "#94a3b8", padding: "0 6px" }}>›</button>
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 4 }}>
@@ -3769,7 +3769,7 @@ function PlanningApp({ currentUser, onLogout }) {
                   return (
                     <button key={f.key} onClick={() => setAstreinteFilter(f.key)} style={{
                       padding: "4px 12px", borderRadius: 99, border: "1.5px solid", fontSize: 11, cursor: "pointer", fontWeight: on ? 700 : 500,
-                      background: on ? `linear-gradient(135deg,${acc},${mixHex(acc, "#1b2744", 0.22)})` : "rgba(255,255,255,0.04)",
+                      background: on ? `linear-gradient(135deg,${acc},${mixHex(acc, "#36363a", 0.22)})` : "rgba(255,255,255,0.04)",
                       color: on ? "#fff" : "#9aa6bd", borderColor: on ? acc : "rgba(255,255,255,0.10)",
                       boxShadow: on ? `0 4px 14px ${acc}55` : "none", transition: "all 0.18s cubic-bezier(0.34,1.56,0.64,1)",
                     }}>{f.label}</button>
@@ -3789,7 +3789,7 @@ function PlanningApp({ currentUser, onLogout }) {
                       <button key={t} onClick={() => setFilterTeam(t)} style={{
                         padding: "5px 14px", borderRadius: 99, border: "1.5px solid",
                         fontSize: 12, cursor: "pointer", fontWeight: on ? 700 : 500,
-                        background: on ? `linear-gradient(135deg,${acc},${mixHex(acc, "#1b2744", 0.22)})` : "rgba(255,255,255,0.04)",
+                        background: on ? `linear-gradient(135deg,${acc},${mixHex(acc, "#36363a", 0.22)})` : "rgba(255,255,255,0.04)",
                         color: on ? "#fff" : "#9aa6bd",
                         borderColor: on ? acc : "rgba(255,255,255,0.10)",
                         boxShadow: on ? `0 4px 14px ${acc}55` : "none",
@@ -3841,7 +3841,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     const leaveArr = Array.isArray(l) ? l : (l ? [l] : []);
                     const leave = leaveArr.find(x => x.status !== "rejected");
                     return (
-                      <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 5, background: "#1b2744", border: "1px solid rgba(239,68,68,0.38)", borderRadius: 99, padding: "3px 10px 3px 4px", boxShadow: "0 1px 3px rgba(239,68,68,0.1)" }}>
+                      <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 5, background: "#36363a", border: "1px solid rgba(239,68,68,0.38)", borderRadius: 99, padding: "3px 10px 3px 4px", boxShadow: "0 1px 3px rgba(239,68,68,0.1)" }}>
                         <div style={{ width: 20, height: 20, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 7, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                         <span style={{ fontSize: 11, fontWeight: 700, color: "#c7d0e2" }}>{a.name.split(" ")[0]}</span>
                         {leave?.label && <span style={{ fontSize: 10, color: leave.color || "#64748b", fontWeight: 600, background: (leave.color || "#64748b") + "15", padding: "0 5px", borderRadius: 99 }}>{leaveAbbr(leave.label)}</span>}
@@ -3857,7 +3857,7 @@ function PlanningApp({ currentUser, onLogout }) {
               function AstreinteWeekRow({ teamName, rowId, rowLabel, fridayOnly, color, bg, border, textColor, teamAgentsList }) {
                 return (
                   <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.09)", height: 52, animation: "cascadeIn 0.5s ease-out forwards", opacity: 0 }}>
-                    <td style={{ padding: "4px 12px", background: "#141e35", fontSize: 11, fontWeight: 600, color: textColor, whiteSpace: "nowrap", minWidth: 160 }}>
+                    <td style={{ padding: "4px 12px", background: "#2a2a2e", fontSize: 11, fontWeight: 600, color: textColor, whiteSpace: "nowrap", minWidth: 160 }}>
                       <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: color, marginRight: 6 }} />
                       {rowLabel}
                     </td>
@@ -3932,7 +3932,7 @@ function PlanningApp({ currentUser, onLogout }) {
                           className={canClick ? "cell-hover" : ""}
                           style={{
                             textAlign: "center", cursor: canClick ? "pointer" : "default",
-                            background: inErase ? "rgba(239,68,68,0.14)" : inSel ? "rgba(245,158,11,0.30)" : isFer ? "#10192d" : isToday ? teamPalette(astreinteTeamName(teamName)).header : wk ? "#10192d" : "#141e35",
+                            background: inErase ? "rgba(239,68,68,0.14)" : inSel ? "rgba(245,158,11,0.30)" : isFer ? "#242428" : isToday ? teamPalette(astreinteTeamName(teamName)).header : wk ? "#242428" : "#2a2a2e",
                             borderLeft: "1px solid rgba(255,255,255,0.09)", height: 52, verticalAlign: "middle",
                             outline: inErase ? "2px solid #ef4444" : inSel ? "2px solid #f59e0b" : "none", outlineOffset: "-2px",
                             opacity: (!eligible && !wk && !isFer) ? 0.25 : 1
@@ -3962,15 +3962,15 @@ function PlanningApp({ currentUser, onLogout }) {
               }
 
               return (
-                <div style={{ background: "#141e35", borderRadius: 14, overflow: "hidden", border: "2px solid #f59e0b", boxShadow: "0 2px 24px rgba(245,158,11,0.15)" }}>
+                <div style={{ background: "#2a2a2e", borderRadius: 14, overflow: "hidden", border: "2px solid #f59e0b", boxShadow: "0 2px 24px rgba(245,158,11,0.15)" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse" }}>
-                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#0f1729" }}>
+                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#222226" }}>
                       <tr>
                         <th style={{ width: 160, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#fbbf24", fontWeight: 800, borderBottom: "2px solid rgba(245,158,11,0.42)", background: "linear-gradient(135deg,rgba(245,158,11,0.12),rgba(245,158,11,0.12))", textTransform: "uppercase", letterSpacing: "1px" }}><AstreinteIcon size={12} /> ÉQUIPE / RÔLE</th>
                         {weekDays.map((d, i) => {
                           const k = dKey(d), wk = d.getDay() === 0 || d.getDay() === 6, isToday = k === dKey(now), isFriday = d.getDay() === 5;
                           return (
-                            <th key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(245,158,11,0.12)" : wk ? "#10192d" : "#10192d", color: isFriday && !wk ? "#fbbf24" : isToday ? "#f59e0b" : wk ? "#4a5878" : "#94a3b8", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "rgba(255,255,255,0.09)"}`, borderLeft: "1px solid rgba(255,255,255,0.09)", minWidth: 80 }}>
+                            <th key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(245,158,11,0.12)" : wk ? "#242428" : "#242428", color: isFriday && !wk ? "#fbbf24" : isToday ? "#f59e0b" : wk ? "#4a5878" : "#94a3b8", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "rgba(255,255,255,0.09)"}`, borderLeft: "1px solid rgba(255,255,255,0.09)", minWidth: 80 }}>
                               <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[i]}</div>
                               <div style={{ fontSize: 22, fontWeight: 800, color: isFriday && !wk ? "#fbbf24" : isToday ? "#f59e0b" : wk ? "#43506f" : "#e6ebf5", marginTop: 2 }}>{d.getDate()}</div>
                               <div style={{ fontSize: 10, color: "#64748b" }}>{MONTHS_FR[d.getMonth()].slice(0, 3)}</div>
@@ -4007,7 +4007,7 @@ function PlanningApp({ currentUser, onLogout }) {
             {planView === "month" && filterMode === "astreinte" && (
               <React.Fragment>
                 <div style={{
-                  background: "#141e35", borderRadius: 14,
+                  background: "#2a2a2e", borderRadius: 14,
                   border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`,
                   overflow: "auto",
                   boxShadow: filterMode === "presence" ? "0 4px 24px rgba(13,148,136,0.12)" : filterMode === "astreinte" ? "0 4px 24px rgba(245,158,11,0.12)" : "0 4px 24px rgba(99,102,241,0.12)"
@@ -4022,7 +4022,7 @@ function PlanningApp({ currentUser, onLogout }) {
                           const isFriday = new Date(year, month, day).getDay() === 5;
                           return <th key={i} style={{
                             padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600,
-                            background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(99,102,241,0.18)" : wk ? "#10192d" : "#10192d",
+                            background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(99,102,241,0.18)" : wk ? "#242428" : "#242428",
                             color: isFriday && !wk ? "#fbbf24" : isToday ? "#a5b4fc" : wk ? "#4a5878" : "#94a3b8",
                             borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#6366f1" : "rgba(255,255,255,0.09)"}`,
                             borderLeft: "1px solid rgba(255,255,255,0.09)", minWidth: 26
@@ -4039,7 +4039,7 @@ function PlanningApp({ currentUser, onLogout }) {
                         function AstreinteRow({ teamName, rowId, rowLabel, fridayOnly, color, bg, border, textColor, teamAgentsList }) {
                           return (
                             <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.09)", height: 48 }}>
-                              <td style={{ padding: "4px 10px", background: "#141e35", fontSize: 11, fontWeight: 600, color: textColor, whiteSpace: "nowrap" }}>
+                              <td style={{ padding: "4px 10px", background: "#2a2a2e", fontSize: 11, fontWeight: 600, color: textColor, whiteSpace: "nowrap" }}>
                                 <span style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: color, marginRight: 6 }} />
                                 {rowLabel}
                               </td>
@@ -4127,7 +4127,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                   className={canClick ? "cell-hover" : ""}
                                   style={{
                                     padding: "2px 1px", textAlign: "center", cursor: canClick ? "pointer" : "default",
-                                    background: inErase ? "rgba(239,68,68,0.14)" : inSel ? "rgba(245,158,11,0.30)" : wk ? "#10192d" : isFer ? "#10192d" : (() => { const isToday = dateKey(year, month, day) === dateKey(now.getFullYear(), now.getMonth(), now.getDate()); return isToday ? teamPalette(astreinteTeamName(teamName)).header : "#141e35"; })(),
+                                    background: inErase ? "rgba(239,68,68,0.14)" : inSel ? "rgba(245,158,11,0.30)" : wk ? "#242428" : isFer ? "#242428" : (() => { const isToday = dateKey(year, month, day) === dateKey(now.getFullYear(), now.getMonth(), now.getDate()); return isToday ? teamPalette(astreinteTeamName(teamName)).header : "#2a2a2e"; })(),
                                     border: "1px solid rgba(255,255,255,0.09)",
                                     height: 48, verticalAlign: "middle",
                                     outline: inErase ? "2px solid #ef4444" : inSel ? "2px solid #f59e0b" : "none", outlineOffset: "-2px",
@@ -4205,12 +4205,12 @@ function PlanningApp({ currentUser, onLogout }) {
                   });
                   return (
                     <div style={{ marginTop: 8 }}>
-                      <button onClick={() => setShowBilanAstreinte(p => !p)} style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "10px 16px", background: "#141e35", border: "2px solid #f59e0b", borderRadius: 10, cursor: "pointer", fontSize: 12, fontWeight: 700, color: "#fbbf24", boxShadow: "0 1px 6px rgba(245,158,11,0.15)" }}>
+                      <button onClick={() => setShowBilanAstreinte(p => !p)} style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "10px 16px", background: "#2a2a2e", border: "2px solid #f59e0b", borderRadius: 10, cursor: "pointer", fontSize: 12, fontWeight: 700, color: "#fbbf24", boxShadow: "0 1px 6px rgba(245,158,11,0.15)" }}>
                         <span>📊 Bilan annuel des astreintes {year}</span>
                         <span style={{ marginLeft: "auto", fontSize: 14, transition: "transform 0.2s", display: "inline-block", transform: showBilanAstreinte ? "rotate(180deg)" : "none" }}>▾</span>
                       </button>
                       {showBilanAstreinte && (
-                        <div style={{ background: "#141e35", border: "2px solid #f59e0b", borderTop: "none", borderRadius: "0 0 10px 10px", overflow: "hidden", boxShadow: "0 4px 16px rgba(245,158,11,0.1)" }}>
+                        <div style={{ background: "#2a2a2e", border: "2px solid #f59e0b", borderTop: "none", borderRadius: "0 0 10px 10px", overflow: "hidden", boxShadow: "0 4px 16px rgba(245,158,11,0.1)" }}>
                           {astreinteShownTeams.map(({ key: teamName, name: bilanTeamName, label: bilanTeamLabel }) => {
                             const { agents: tAgents, rows, rowLabels, agentCounts } = bilanByTeam[teamName];
                             const bst = astreinteRowStyle(bilanTeamName);
@@ -4228,9 +4228,9 @@ function PlanningApp({ currentUser, onLogout }) {
                                       {rows.map(r => <col key={`col-${r}`} style={{ width: `${20 / rows.length}%` }} />)}
                                       {rows.length > 1 && <col style={{ width: "20%" }} />}
                                     </colgroup>
-                                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#0f1729" }}>
-                                      <tr style={{ background: "#10192d" }}>
-                                        <th style={{ padding: "8px 16px", textAlign: "left", fontWeight: 600, color: "#64748b", fontSize: 11, borderBottom: "1px solid rgba(255,255,255,0.09)", whiteSpace: "nowrap", position: "sticky", left: 0, zIndex: 21, background: "#10192d" }}>Agent</th>
+                                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#222226" }}>
+                                      <tr style={{ background: "#242428" }}>
+                                        <th style={{ padding: "8px 16px", textAlign: "left", fontWeight: 600, color: "#64748b", fontSize: 11, borderBottom: "1px solid rgba(255,255,255,0.09)", whiteSpace: "nowrap", position: "sticky", left: 0, zIndex: 21, background: "#242428" }}>Agent</th>
                                         {rows.map(r => (
                                           <th key={r} style={{ padding: "8px 12px", textAlign: "center", fontWeight: 600, color: "#64748b", fontSize: 11, borderBottom: "1px solid rgba(255,255,255,0.09)", whiteSpace: "nowrap" }}>{rowLabels[r]}</th>
                                         ))}
@@ -4250,7 +4250,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                           const maxTotal = Math.max(...tAgents.map(a => rows.reduce((s, r) => s + (agentCounts[a.id]?.[r] || 0), 0)), 1);
                                           return (
                                             <tr key={agent.id} style={{ borderBottom: "1px solid rgba(255,255,255,0.09)", transition: "all 0.15s" }}
-                                              onMouseEnter={e => { e.currentTarget.style.background = "#10192d"; Array.from(e.currentTarget.querySelectorAll("td")).forEach((td, idx) => { if (idx === 0) td.style.background = "#10192d"; }); }}
+                                              onMouseEnter={e => { e.currentTarget.style.background = "#242428"; Array.from(e.currentTarget.querySelectorAll("td")).forEach((td, idx) => { if (idx === 0) td.style.background = "#242428"; }); }}
                                               onMouseLeave={e => { e.currentTarget.style.background = "transparent"; Array.from(e.currentTarget.querySelectorAll("td")).forEach((td, idx) => { if (idx === 0) td.style.background = "transparent"; }); }}>
                                               <td style={{ padding: "8px 16px", display: "flex", alignItems: "center", gap: 8, background: "transparent" }}>
                                                 <div style={{ width: 26, height: 26, borderRadius: "50%", background: teamGradient(agent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>{agent.avatar}</div>
@@ -4270,7 +4270,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                               {rows.length > 1 && (
                                                 <td style={{ padding: "8px 12px", textAlign: "center" }}>
                                                   <div style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "center" }}>
-                                                    <div style={{ flex: 1, maxWidth: 60, height: 6, background: "#10192d", borderRadius: 3, overflow: "hidden" }}>
+                                                    <div style={{ flex: 1, maxWidth: 60, height: 6, background: "#242428", borderRadius: 3, overflow: "hidden" }}>
                                                       <div style={{ height: "100%", background: teamColor, borderRadius: 3, width: `${Math.round((total / maxTotal) * 100)}%`, transition: "width 0.3s" }} />
                                                     </div>
                                                     <span style={{ fontWeight: 700, color: teamColor, minWidth: 20, textAlign: "right" }}>{total}</span>
@@ -4295,21 +4295,21 @@ function PlanningApp({ currentUser, onLogout }) {
             )}
             {planView === "month" && filterMode !== "astreinte" && (
               <div style={{
-                background: "#141e35", borderRadius: 14, overflow: "hidden",
+                background: "#2a2a2e", borderRadius: 14, overflow: "hidden",
                 border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`,
                 boxShadow: filterMode === "presence" ? "0 2px 24px rgba(13,148,136,0.15)" : filterMode === "astreinte" ? "0 2px 24px rgba(245,158,11,0.15)" : "0 2px 24px rgba(99,102,241,0.15)"
               }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
                   <colgroup><col style={{ width: 200 }} />{Array.from({ length: daysInMonth }, (_, i) => <col key={i} />)}</colgroup>
-                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#0f1729" }}>
+                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#222226" }}>
                     <tr>
-                      <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#94a3b8", fontWeight: 800, borderBottom: "2px solid rgba(255,255,255,0.09)", background: "linear-gradient(135deg,#10192d,#10192d)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
+                      <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#94a3b8", fontWeight: 800, borderBottom: "2px solid rgba(255,255,255,0.09)", background: "linear-gradient(135deg,#242428,#242428)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
                       {Array.from({ length: daysInMonth }, (_, i) => {
                         const day = i + 1, k = dateKey(year, month, day), wk = isWeekend(year, month, day), isToday = todayDay === day, isFer = !!feries[k];
                         const absent = countAbsents(k);
                         const isFriday = new Date(year, month, day).getDay() === 5;
                         const isAstrDay = filterMode === "astreinte" && isFriday && !wk;
-                        return <th key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "rgba(245,158,11,0.12)" : isToday ? "linear-gradient(180deg,rgba(99,102,241,0.18),rgba(99,102,241,0.18))" : isFer ? "rgba(245,158,11,0.12)" : wk ? "#10192d" : "#10192d", color: isAstrDay ? "#fbbf24" : isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#4a5878" : "#94a3b8", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(255,255,255,0.09)"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
+                        return <th key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "rgba(245,158,11,0.12)" : isToday ? "linear-gradient(180deg,rgba(99,102,241,0.18),rgba(99,102,241,0.18))" : isFer ? "rgba(245,158,11,0.12)" : wk ? "#242428" : "#242428", color: isAstrDay ? "#fbbf24" : isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#4a5878" : "#94a3b8", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(255,255,255,0.09)"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
                           <div style={{ height: 18, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 2 }}>
                             {!wk && !isFer && absent > 0 && (
                               <div style={{
@@ -4426,7 +4426,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                         ) : filterMode === "presence" && isPresenceCode(leave.code, leave.label) ? (
                                           <div style={{
                                             width: "calc(100% - 2px)", height: 20, margin: "0 1px", borderRadius: 4, overflow: "hidden", position: "relative",
-                                            background: leave.status === "pending" ? "#141e35" : leave.color,
+                                            background: leave.status === "pending" ? "#2a2a2e" : leave.color,
                                             border: `1.5px solid ${leave.color}`,
                                             boxShadow: leave.status === "pending" ? "0 0 8px rgba(255,255,255,0.5)" : `0 1px 3px ${leave.color}50`,
                                             
@@ -4552,20 +4552,20 @@ function PlanningApp({ currentUser, onLogout }) {
             {/* VUE SEMAINE */}
             {planView === "week" && filterMode !== "astreinte" && (
               <div style={{
-                background: "#141e35", borderRadius: 14, overflow: "hidden",
+                background: "#2a2a2e", borderRadius: 14, overflow: "hidden",
                 border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`,
                 boxShadow: filterMode === "presence" ? "0 2px 24px rgba(13,148,136,0.15)" : filterMode === "astreinte" ? "0 2px 24px rgba(245,158,11,0.15)" : "0 2px 24px rgba(99,102,241,0.15)"
               }}>
                 <table style={{ width: "100%", borderCollapse: "collapse" }}>
-                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#0f1729" }}>
+                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "#222226" }}>
                     <tr>
-                      <th style={{ width: 200, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#94a3b8", fontWeight: 800, borderBottom: "2px solid rgba(255,255,255,0.09)", background: "linear-gradient(135deg,#10192d,#10192d)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
+                      <th style={{ width: 200, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "#94a3b8", fontWeight: 800, borderBottom: "2px solid rgba(255,255,255,0.09)", background: "linear-gradient(135deg,#242428,#242428)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
                       {weekDays.map((d, i) => {
                         const k = dKey(d), wk = d.getDay() === 0 || d.getDay() === 6, isToday = k === dKey(now);
                         const feriesDay = getFeries(d.getFullYear());
                         const isFer = !!feriesDay[k];
                         const absent = countAbsents(k);
-                        return <th key={i} style={{ padding: "10px 4px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isToday ? "rgba(99,102,241,0.18)" : isFer ? "rgba(245,158,11,0.12)" : wk ? "#10192d" : "#10192d", color: isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#4a5878" : "#94a3b8", borderBottom: `2px solid ${isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(255,255,255,0.09)"}`, borderLeft: "1px solid rgba(255,255,255,0.09)" }}>
+                        return <th key={i} style={{ padding: "10px 4px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isToday ? "rgba(99,102,241,0.18)" : isFer ? "rgba(245,158,11,0.12)" : wk ? "#242428" : "#242428", color: isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#4a5878" : "#94a3b8", borderBottom: `2px solid ${isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(255,255,255,0.09)"}`, borderLeft: "1px solid rgba(255,255,255,0.09)" }}>
                           <div style={{ height: 24, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3, marginBottom: 4 }}>
                             {!wk && !isFer && absent > 0 && (
                               <div style={{ fontSize: 10, color: "#fff", fontWeight: 800,
@@ -4668,7 +4668,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                       ) : filterMode === "presence" && isPresenceCode(leave.code, leave.label) ? (
                                         <div style={{
                                           width: "calc(100% - 4px)", height: 24, margin: "0 2px", borderRadius: 5, overflow: "hidden", position: "relative",
-                                          background: leave.status === "pending" ? "#141e35" : leave.color,
+                                          background: leave.status === "pending" ? "#2a2a2e" : leave.color,
                                           border: `1.5px solid ${leave.color}`,
                                           boxShadow: leave.status === "pending" ? "none" : `0 1px 3px ${leave.color}40`
                                         }}>
@@ -4900,7 +4900,7 @@ function PlanningApp({ currentUser, onLogout }) {
                         </div>
                         {statsAgentDropOpen && (
                           <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, right: 0, ...POPUP_SURFACE, borderRadius: 16, zIndex: 9999, overflow: "hidden", animation: "slideIn 0.18s cubic-bezier(0.34,1.56,0.64,1)", minWidth: 230 }}>
-                            <div style={{ padding: "10px 12px", borderBottom: "1px solid rgba(255,255,255,0.08)", position: "sticky", top: 0, background: "#111a2e", zIndex: 1 }}>
+                            <div style={{ padding: "10px 12px", borderBottom: "1px solid rgba(255,255,255,0.08)", position: "sticky", top: 0, background: "#26262a", zIndex: 1 }}>
                               <div style={{ position: "relative" }}>
                                 <svg style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", flexShrink: 0 }} width="14" height="14" viewBox="0 0 20 20" fill="none">
                                   <circle cx="8.5" cy="8.5" r="5.5" stroke="#7f8cab" strokeWidth="2" />
@@ -5168,7 +5168,7 @@ function PlanningApp({ currentUser, onLogout }) {
           const dateLabel = `${ad}/${am}`;
           return (
             <div onClick={e => e.stopPropagation()} style={{ position: "fixed", top: Math.max(8, Math.min(astreinteDropdown.y, window.innerHeight - 360)), left: Math.max(8, Math.min(astreinteDropdown.x, window.innerWidth - 260)), ...POPUP_SURFACE, borderRadius: 14, zIndex: 99999, minWidth: 240, maxHeight: 360, overflowY: "auto", animation: "slideIn 0.18s cubic-bezier(0.34,1.56,0.64,1)" }}>
-              <div style={{ padding: "11px 16px", borderBottom: "1px solid rgba(255,255,255,0.08)", fontSize: 12, color: "#fbbf24", fontWeight: 700, background: "linear-gradient(rgba(245,158,11,0.12),rgba(245,158,11,0.12)), #111a2e", position: "sticky", top: 0, zIndex: 1 }}>
+              <div style={{ padding: "11px 16px", borderBottom: "1px solid rgba(255,255,255,0.08)", fontSize: 12, color: "#fbbf24", fontWeight: 700, background: "linear-gradient(rgba(245,158,11,0.12),rgba(245,158,11,0.12)), #26262a", position: "sticky", top: 0, zIndex: 1 }}>
                 <AstreinteIcon size={13} /> {astreinteTeamName(aTeamName)} — {rowLabels[rowType || rowId] || rowType || rowId}<br />
                 {astreinteDropdown.fridayOnly
                   ? <span style={{ fontSize: 10, color: "#94a3b8", fontWeight: 400 }}>Cliquez sur un agent pour l'assigner à ce vendredi</span>
@@ -5263,7 +5263,7 @@ function PlanningApp({ currentUser, onLogout }) {
           return (
             <div onClick={e => e.stopPropagation()} style={{
               position: "fixed", top: "50%", left: "50%",
-              background: "linear-gradient(160deg,#0d1425 0%,#162035 100%)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 18, boxShadow: "0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05) inset",
+              background: "linear-gradient(160deg,#1f1f23 0%,#2c2c30 100%)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 18, boxShadow: "0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05) inset",
               zIndex: 99999, width: 320, overflow: "hidden", animation: "modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards"
             }}>
               {/* Header */}
@@ -5356,8 +5356,8 @@ function PlanningApp({ currentUser, onLogout }) {
           const selectedAlAgent = addLeaveForm.agentId ? agents.find(a => a.id === addLeaveForm.agentId) : null;
           return (
             <>
-              <div onClick={() => setAddLeaveModal(false)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", zIndex: 99998, backdropFilter: "blur(6px)" }} />
-              <div onClick={e => e.stopPropagation()} style={{ position: "fixed", top: "50%", left: "50%", background: "linear-gradient(145deg,#0f172a,#1e293b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", zIndex: 99999, width: 440, maxWidth: "95vw", animation: "modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards" }}>
+              <div onClick={() => setAddLeaveModal(false)} style={{ position: "fixed", inset: 0, background: "rgba(18,18,22,0.75)", zIndex: 99998, backdropFilter: "blur(6px)" }} />
+              <div onClick={e => e.stopPropagation()} style={{ position: "fixed", top: "50%", left: "50%", background: "linear-gradient(145deg,#222226,#323236)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", zIndex: 99999, width: 440, maxWidth: "95vw", animation: "modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards" }}>
                 <div className="modal-header" style={{ background: "transparent", color: "#e2e8f0", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                     <div>
@@ -5555,7 +5555,7 @@ function PlanningApp({ currentUser, onLogout }) {
 
       {
         halfDayPendingType && (
-          <div onClick={e => e.stopPropagation()} style={{ position: "fixed", top: "50%", left: "50%", background: "linear-gradient(145deg,#0f172a,#1e293b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", zIndex: 100000, width: 300, overflow: "hidden", animation: "modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards" }}>
+          <div onClick={e => e.stopPropagation()} style={{ position: "fixed", top: "50%", left: "50%", background: "linear-gradient(145deg,#222226,#323236)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 16, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", zIndex: 100000, width: 300, overflow: "hidden", animation: "modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards" }}>
             <div style={{ padding: "14px 16px 10px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
               <div style={{ fontSize: 11, color: "#475569", fontWeight: 500, marginBottom: 2 }}>Demi-journée</div>
               <div style={{ fontSize: 14, fontWeight: 700, color: "#f1f5f9" }}>{halfDayPendingType.label} — quelle période ?</div>
@@ -5593,8 +5593,8 @@ function PlanningApp({ currentUser, onLogout }) {
           </div>
         )
       }
-      {halfDayPendingType && <div onClick={() => { setHalfDayPendingType(null); setHalfDayPeriod(null); }} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.6)", zIndex: 99999, backdropFilter: "blur(4px)" }} />}
-      {requestModal && <div onClick={() => setRequestModal(null)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.6)", zIndex: 99998, backdropFilter: "blur(4px)" }} />}
+      {halfDayPendingType && <div onClick={() => { setHalfDayPendingType(null); setHalfDayPeriod(null); }} style={{ position: "fixed", inset: 0, background: "rgba(18,18,22,0.6)", zIndex: 99999, backdropFilter: "blur(4px)" }} />}
+      {requestModal && <div onClick={() => setRequestModal(null)} style={{ position: "fixed", inset: 0, background: "rgba(18,18,22,0.6)", zIndex: 99998, backdropFilter: "blur(4px)" }} />}
       {
         rejectModal && <Modal title="❌ Refuser la demande">
           <textarea value={rejectComment} onChange={e => setRejectComment(e.target.value)} placeholder="Motif du refus (obligatoire)..." rows={3} style={{ width: "100%", padding: "10px 14px", borderRadius: 8, border: "1.5px solid #e5e7eb", fontSize: 14, boxSizing: "border-box", resize: "none", marginBottom: 20, transition: "all 0.2s" }} />
@@ -5966,7 +5966,7 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
 
       {/* Confirm delete modal */}
       {confirmDelete && (
-        <div onClick={() => setConfirmDelete(null)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, backdropFilter: "blur(6px)", animation: "fadeIn 0.2s ease" }}>
+        <div onClick={() => setConfirmDelete(null)} style={{ position: "fixed", inset: 0, background: "rgba(18,18,22,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, backdropFilter: "blur(6px)", animation: "fadeIn 0.2s ease" }}>
           <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "28px 28px 22px", width: 380, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "popIn 0.3s cubic-bezier(0.34,1.56,0.64,1)" }}>
             <div style={{ fontSize: 15, fontWeight: 800, color: "#f1f5f9", marginBottom: 8 }}>🗑 Supprimer ce congé ?</div>
             <div style={{ fontSize: 13, color: "#9aa6bd", marginBottom: 20, lineHeight: 1.5 }}>
