@@ -498,6 +498,9 @@ const GLOBAL_STYLE = `
   .stats-card-progress-bar  { height:4px; background:rgba(255,255,255,0.1); border-radius:var(--r-full); overflow:hidden; }
   .stats-card-progress-fill { height:100%; border-radius:var(--r-full); transition:width 700ms var(--ease-spring); }
   .stats-card-progress-label { font-size:9.5px; color:#7f8cab; margin-top:8px; text-align:right; font-weight:600; letter-spacing:0.2px; }
+
+  *, *::before, *::after { animation-iteration-count: 1 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  [style*="spin "], [style*="gearCW"], [style*="gearCCW"], [style*="loadBar"], [style*="dotBounce"] { animation-iteration-count: infinite !important; }
 `;
 
 
@@ -753,6 +756,8 @@ const NAV_ICONS = {
               exceptional: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
               admin:       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>,
 };
+
+const keepIfSame = next => prev => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next);
 
 function LoginPage({ onLogin }) {
   const [email, setEmail] = useState(""); const [password, setPassword] = useState("");
@@ -2639,7 +2644,7 @@ function PlanningApp({ currentUser, onLogout }) {
               }
             });
           });
-          setLeaves(allLeavesMap);
+          setLeaves(keepIfSame(allLeavesMap));
           sessionStorage.setItem(`yearLeaves_${year}`, JSON.stringify(allLeavesMap));
         } else {
           await loadLeaves(leaveTypes, token, year, month);
@@ -2654,17 +2659,19 @@ function PlanningApp({ currentUser, onLogout }) {
             const dateStr = typeof a.date_key === "string" ? a.date_key.split("T")[0] : new Date(a.date_key).toISOString().split("T")[0];
             obj[`${a.team_name}|${a.row_type}|${dateStr}`] = a;
           });
-          setAstreintes(obj);
+          setAstreintes(keepIfSame(obj));
         }
         // Recharger l'annonce en temps réel
         apiFetch("/announcement", token).then(d => {
-          setAnnouncement(d && d.id ? d : null);
+          setAnnouncement(keepIfSame(d && d.id ? d : null));
         }).catch(() => {});
         setLastSync(new Date());
       } catch { /* silencieux */ }
     };
-    pollingRef.current = setInterval(() => { if (!document.hidden) poll(); }, 30000);
-    return () => clearInterval(pollingRef.current);
+    const pollIfVisible = () => { if (!document.hidden) poll(); };
+    pollingRef.current = setInterval(pollIfVisible, 30000);
+    document.addEventListener("visibilitychange", pollIfVisible);
+    return () => { clearInterval(pollingRef.current); document.removeEventListener("visibilitychange", pollIfVisible); };
   }, [dataLoaded, token, year, month, leaveTypes.length, statsFilter]);
 
   useEffect(() => {
@@ -2747,7 +2754,7 @@ function PlanningApp({ currentUser, onLogout }) {
           }
         }
       });
-      setLeaves(leavesMap);
+      setLeaves(keepIfSame(leavesMap));
     } catch (e) { console.error("Erreur congés:", e); }
   }
 
@@ -2756,7 +2763,7 @@ function PlanningApp({ currentUser, onLogout }) {
       const [pendingData, allData] = await Promise.all([apiFetch("/leaves?status=pending", tok), apiFetch("/leaves", tok)]);
       const pending = (Array.isArray(pendingData) ? pendingData : (pendingData.leaves || [])).map(requestFromBackend);
       const others = (Array.isArray(allData) ? allData : (allData.leaves || [])).filter(l => l.status !== "pending").map(requestFromBackend);
-      setRequests([...pending, ...others]);
+      setRequests(keepIfSame([...pending, ...others]));
     } catch (e) { console.error("Erreur demandes:", e); }
   }
 
