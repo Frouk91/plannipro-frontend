@@ -4875,90 +4875,90 @@ function PlanningApp({ currentUser, onLogout }) {
                 }
 
                 return (
-                  <div style={{ background: "linear-gradient(145deg,#ffffff,#fafbff)", border: "1px solid #eceef5", borderRadius: 18, padding: "16px 20px", marginBottom: 20, boxShadow: "0 4px 20px rgba(99,102,241,0.06), 0 1px 3px rgba(0,0,0,0.04)", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }} onClick={e => e.stopPropagation()}>
+                  <div style={{ background: "linear-gradient(145deg,#1b2744,#1f2c4a)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "16px 20px", marginBottom: 20, boxShadow: "0 4px 20px rgba(63,118,174,0.06), 0 1px 3px rgba(0,0,0,0.04)", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }} onClick={e => e.stopPropagation()}>
 
                     {/* ── Sélecteur agent (managers uniquement) ── */}
                     {isManager && (<>
                       <div style={{ position: "relative", flexShrink: 0 }}>
-                        <div style={{ fontSize: 9, fontWeight: 800, color: "#a0a8ba", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 6, display: "flex", alignItems: "center", gap: 5 }}>
-                          <span style={{ width: 3, height: 11, background: "linear-gradient(180deg,#6366f1,#818cf8)", borderRadius: 2, display: "inline-block" }} /> Agent
+                        <div style={{ fontSize: 9, fontWeight: 800, color: "#7f8cab", textTransform: "uppercase", letterSpacing: "1px", marginBottom: 6, display: "flex", alignItems: "center", gap: 5 }}>
+                          <span style={{ width: 3, height: 11, background: "linear-gradient(180deg,#3F76AE,#5A92C8)", borderRadius: 2, display: "inline-block" }} /> Agent
                         </div>
                         <div onClick={() => { setStatsAgentDropOpen(p => !p); setStatsAgentSearch(""); }}
-                          style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 12, border: statsAgentDropOpen ? "1.5px solid #6366f1" : "1.5px solid #e3e6f0", background: statsAgentDropOpen ? "#eef2ff" : "#fff", cursor: "pointer", boxShadow: statsAgentDropOpen ? "0 0 0 4px rgba(99,102,241,0.1)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s ease", userSelect: "none", minWidth: 210 }}>
+                          style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 12, border: statsAgentDropOpen ? "1.5px solid #3F76AE" : "1.5px solid rgba(255,255,255,0.08)", background: statsAgentDropOpen ? "rgba(63,118,174,0.18)" : "#1b2744", cursor: "pointer", boxShadow: statsAgentDropOpen ? "0 0 0 4px rgba(63,118,174,0.1)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s ease", userSelect: "none", minWidth: 210 }}>
                           {selAgent ? (<>
                             <div style={{ width: 24, height: 24, borderRadius: "50%", background: teamGradient(selAgent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0, boxShadow: "0 2px 6px rgba(0,0,0,0.15)" }}>{selAgent.avatar}</div>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontSize: 12, fontWeight: 700, color: "#3730a3", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{selAgent.name}</div>
-                              <div style={{ fontSize: 10, color: "#9ca3af" }}>{selAgent.team}</div>
+                              <div style={{ fontSize: 12, fontWeight: 700, color: "#A9CCEC", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{selAgent.name}</div>
+                              <div style={{ fontSize: 10, color: "#7f8cab" }}>{selAgent.team}</div>
                             </div>
                           </>) : (<>
                             <div style={{ width: 24, height: 24, borderRadius: "50%", background: teamGradient(currentUser.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0, boxShadow: "0 2px 6px rgba(0,0,0,0.15)" }}>{currentUser.avatar}</div>
                             <div style={{ flex: 1 }}>
-                              <div style={{ fontSize: 12, fontWeight: 700, color: "#3730a3" }}>{currentUser.first_name} {currentUser.last_name}</div>
-                              <div style={{ fontSize: 10, color: "#9ca3af" }}>Mon profil</div>
+                              <div style={{ fontSize: 12, fontWeight: 700, color: "#A9CCEC" }}>{currentUser.first_name} {currentUser.last_name}</div>
+                              <div style={{ fontSize: 10, color: "#7f8cab" }}>Mon profil</div>
                             </div>
                           </>)}
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: statsAgentDropOpen ? "rotate(180deg)" : "rotate(0)", transition: "transform 0.25s ease" }}><polyline points="6 9 12 15 18 9"/></svg>
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7f8cab" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: statsAgentDropOpen ? "rotate(180deg)" : "rotate(0)", transition: "transform 0.25s ease" }}><polyline points="6 9 12 15 18 9"/></svg>
                         </div>
                         {statsAgentDropOpen && (
                           <div style={{ position: "absolute", top: "calc(100% + 8px)", left: 0, right: 0, ...POPUP_SURFACE, borderRadius: 16, zIndex: 9999, overflow: "hidden", animation: "slideIn 0.18s cubic-bezier(0.34,1.56,0.64,1)", minWidth: 230 }}>
                             <div style={{ padding: "10px 12px", borderBottom: "1px solid rgba(255,255,255,0.08)", position: "sticky", top: 0, background: "#111a2e", zIndex: 1 }}>
                               <div style={{ position: "relative" }}>
                                 <svg style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", flexShrink: 0 }} width="14" height="14" viewBox="0 0 20 20" fill="none">
-                                  <circle cx="8.5" cy="8.5" r="5.5" stroke="#94a3b8" strokeWidth="2" />
-                                  <path d="M13 13l3.5 3.5" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" />
+                                  <circle cx="8.5" cy="8.5" r="5.5" stroke="#7f8cab" strokeWidth="2" />
+                                  <path d="M13 13l3.5 3.5" stroke="#7f8cab" strokeWidth="2" strokeLinecap="round" />
                                 </svg>
                                 <input autoFocus value={statsAgentSearch} onChange={e => setStatsAgentSearch(e.target.value)} placeholder="Rechercher un agent ou une équipe..."
-                                  style={{ width: "100%", padding: "9px 34px 9px 34px", border: "1.5px solid #475569", borderRadius: 10, background: "#0f172a", fontSize: 12, color: "#f1f5f9", outline: "none", boxSizing: "border-box", transition: "border-color 0.15s" }}
-                                  onFocus={e => e.target.style.borderColor = "#6366f1"}
-                                  onBlur={e => e.target.style.borderColor = "#475569"}
+                                  style={{ width: "100%", padding: "9px 34px 9px 34px", border: "1.5px solid #c7d0e2", borderRadius: 10, background: "#e2e8f0", fontSize: 12, color: "#1f2c4a", outline: "none", boxSizing: "border-box", transition: "border-color 0.15s" }}
+                                  onFocus={e => e.target.style.borderColor = "#3F76AE"}
+                                  onBlur={e => e.target.style.borderColor = "#c7d0e2"}
                                 />
                                 {statsAgentSearch && (
-                                  <button onClick={() => setStatsAgentSearch("")} style={{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", border: "none", background: "rgba(148,163,184,0.15)", borderRadius: "50%", width: 18, height: 18, cursor: "pointer", color: "#64748b", fontSize: 10, display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1, padding: 0 }}>✕</button>
+                                  <button onClick={() => setStatsAgentSearch("")} style={{ position: "absolute", right: 10, top: "50%", transform: "translateY(-50%)", border: "none", background: "rgba(148,163,184,0.15)", borderRadius: "50%", width: 18, height: 18, cursor: "pointer", color: "#9aa6bd", fontSize: 10, display: "flex", alignItems: "center", justifyContent: "center", lineHeight: 1, padding: 0 }}>✕</button>
                                 )}
                               </div>
                             </div>
                             <div style={{ maxHeight: 320, overflowY: "auto" }}>
                               {(!statsAgentSearch) && (
                                 <button onClick={() => { setSelectedAgentForStats(null); setStatsAgentDropOpen(false); }}
-                                  style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "10px 14px", border: "none", background: !selectedAgentForStats ? "rgba(99,102,241,0.25)" : "none", cursor: "pointer", borderBottom: "1px solid #334155" }}
+                                  style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "10px 14px", border: "none", background: !selectedAgentForStats ? "rgba(63,118,174,0.25)" : "none", cursor: "pointer", borderBottom: "1px solid #c7d0e2" }}
                                   onMouseEnter={e => { if (selectedAgentForStats) e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
                                   onMouseLeave={e => { if (selectedAgentForStats) e.currentTarget.style.background = "none"; }}>
                                   <div style={{ width: 30, height: 30, borderRadius: "50%", background: teamGradient(currentUser.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>{currentUser.avatar}</div>
                                   <div style={{ flex: 1, textAlign: "left" }}>
-                                    <div style={{ fontSize: 11, fontWeight: 600, color: "#f1f5f9" }}>{currentUser.first_name} {currentUser.last_name}</div>
-                                    <div style={{ fontSize: 10, color: "#64748b" }}>Mon profil</div>
+                                    <div style={{ fontSize: 11, fontWeight: 600, color: "#1f2c4a" }}>{currentUser.first_name} {currentUser.last_name}</div>
+                                    <div style={{ fontSize: 10, color: "#9aa6bd" }}>Mon profil</div>
                                   </div>
-                                  {!selectedAgentForStats && <span style={{ color: "#6366f1", fontSize: 13, fontWeight: 700 }}>✓</span>}
+                                  {!selectedAgentForStats && <span style={{ color: "#3F76AE", fontSize: 13, fontWeight: 700 }}>✓</span>}
                                 </button>
                               )}
                               {filteredAgents ? filteredAgents.map(a => (
                                 <button key={a.id} onClick={() => { setSelectedAgentForStats(a.id); setStatsAgentDropOpen(false); }}
-                                  style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "9px 14px", border: "none", background: selectedAgentForStats === a.id ? "rgba(99,102,241,0.25)" : "none", cursor: "pointer" }}
+                                  style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "9px 14px", border: "none", background: selectedAgentForStats === a.id ? "rgba(63,118,174,0.25)" : "none", cursor: "pointer" }}
                                   onMouseEnter={e => { if (selectedAgentForStats !== a.id) e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
-                                  onMouseLeave={e => { if (selectedAgentForStats !== a.id) e.currentTarget.style.background = selectedAgentForStats === a.id ? "rgba(99,102,241,0.25)" : "none"; }}>
+                                  onMouseLeave={e => { if (selectedAgentForStats !== a.id) e.currentTarget.style.background = selectedAgentForStats === a.id ? "rgba(63,118,174,0.25)" : "none"; }}>
                                   <div style={{ width: 30, height: 30, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                                   <div style={{ flex: 1, textAlign: "left" }}>
-                                    <div style={{ fontSize: 12, fontWeight: 600, color: "#f1f5f9" }}>{a.name}</div>
-                                    <div style={{ fontSize: 10, color: "#64748b" }}>{a.team}</div>
+                                    <div style={{ fontSize: 12, fontWeight: 600, color: "#1f2c4a" }}>{a.name}</div>
+                                    <div style={{ fontSize: 10, color: "#9aa6bd" }}>{a.team}</div>
                                   </div>
-                                  {selectedAgentForStats === a.id && <span style={{ color: "#6366f1", fontSize: 13, fontWeight: 700 }}>✓</span>}
+                                  {selectedAgentForStats === a.id && <span style={{ color: "#3F76AE", fontSize: 13, fontWeight: 700 }}>✓</span>}
                                 </button>
                               )) : Object.entries(teamMap).sort(([a], [b]) => a.localeCompare(b)).map(([teamName, teamAgents]) => {
                                 const tp = teamPalette(teamName);
                                 return (
                                   <div key={teamName}>
-                                    <div style={{ padding: "6px 14px 4px", fontSize: 10, fontWeight: 800, color: tp.border, textTransform: "uppercase", letterSpacing: "0.6px", background: "rgba(255,255,255,0.04)", borderTop: "1px solid #334155" }}>{teamName}</div>
+                                    <div style={{ padding: "6px 14px 4px", fontSize: 10, fontWeight: 800, color: tp.border, textTransform: "uppercase", letterSpacing: "0.6px", background: "rgba(255,255,255,0.04)", borderTop: "1px solid #c7d0e2" }}>{teamName}</div>
                                     {teamAgents.map(a => (
                                       <button key={a.id} onClick={() => { setSelectedAgentForStats(a.id); setStatsAgentDropOpen(false); }}
-                                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "9px 14px", border: "none", background: selectedAgentForStats === a.id ? "rgba(99,102,241,0.25)" : "none", cursor: "pointer" }}
+                                        style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "9px 14px", border: "none", background: selectedAgentForStats === a.id ? "rgba(63,118,174,0.25)" : "none", cursor: "pointer" }}
                                         onMouseEnter={e => { if (selectedAgentForStats !== a.id) e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
-                                        onMouseLeave={e => { if (selectedAgentForStats !== a.id) e.currentTarget.style.background = selectedAgentForStats === a.id ? "rgba(99,102,241,0.25)" : "none"; }}>
+                                        onMouseLeave={e => { if (selectedAgentForStats !== a.id) e.currentTarget.style.background = selectedAgentForStats === a.id ? "rgba(63,118,174,0.25)" : "none"; }}>
                                         <div style={{ width: 30, height: 30, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                                         <div style={{ flex: 1, textAlign: "left" }}>
-                                          <div style={{ fontSize: 12, fontWeight: 600, color: "#f1f5f9" }}>{a.name}</div>
+                                          <div style={{ fontSize: 12, fontWeight: 600, color: "#1f2c4a" }}>{a.name}</div>
                                         </div>
-                                        {selectedAgentForStats === a.id && <span style={{ color: "#6366f1", fontSize: 13, fontWeight: 700 }}>✓</span>}
+                                        {selectedAgentForStats === a.id && <span style={{ color: "#3F76AE", fontSize: 13, fontWeight: 700 }}>✓</span>}
                                       </button>
                                     ))}
                                   </div>
@@ -4970,24 +4970,24 @@ function PlanningApp({ currentUser, onLogout }) {
                       </div>
 
                       {/* ── Séparateur vertical ── */}
-                      <div style={{ width: 1, height: 38, background: "linear-gradient(180deg,transparent,#e3e6f0,transparent)", flexShrink: 0 }} />
+                      <div style={{ width: 1, height: 38, background: "linear-gradient(180deg,transparent,rgba(255,255,255,0.08),transparent)", flexShrink: 0 }} />
                     </>)}
 
                     {/* ── Navigateur mois ‹ / label / › ── */}
                     <div style={{ display: "flex", flexDirection: "column", gap: 6, flexShrink: 0 }}>
-                      <div style={{ fontSize: 9, fontWeight: 800, color: "#a0a8ba", textTransform: "uppercase", letterSpacing: "1px", display: "flex", alignItems: "center", gap: 5 }}>
-                        <span style={{ width: 3, height: 11, background: "linear-gradient(180deg,#6366f1,#818cf8)", borderRadius: 2, display: "inline-block" }} /> Période
+                      <div style={{ fontSize: 9, fontWeight: 800, color: "#7f8cab", textTransform: "uppercase", letterSpacing: "1px", display: "flex", alignItems: "center", gap: 5 }}>
+                        <span style={{ width: 3, height: 11, background: "linear-gradient(180deg,#3F76AE,#5A92C8)", borderRadius: 2, display: "inline-block" }} /> Période
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <div style={{ display: "flex", alignItems: "center", background: "#fff", borderRadius: 12, border: !isYearMode ? "1.5px solid #6366f1" : "1.5px solid #e3e6f0", overflow: "visible", boxShadow: !isYearMode ? "0 2px 12px rgba(99,102,241,0.16)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s" }}>
+                        <div style={{ display: "flex", alignItems: "center", background: "#1b2744", borderRadius: 12, border: !isYearMode ? "1.5px solid #3F76AE" : "1.5px solid rgba(255,255,255,0.08)", overflow: "visible", boxShadow: !isYearMode ? "0 2px 12px rgba(63,118,174,0.16)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s" }}>
                           <button onClick={navPrev} title="Mois précédent"
-                            style={{ padding: "7px 11px", border: "none", borderRight: "1px solid #eef0f6", background: "none", cursor: "pointer", color: !isYearMode ? "#6366f1" : "#d1d5db", fontSize: 15, fontWeight: 700, lineHeight: 1, userSelect: "none", borderRadius: "10px 0 0 10px", transition: "background 0.15s" }}
-                            onMouseEnter={e => { if (!isYearMode) e.currentTarget.style.background = "#eef2ff"; }}
+                            style={{ padding: "7px 11px", border: "none", borderRight: "1px solid #1f2c4a", background: "none", cursor: "pointer", color: !isYearMode ? "#3F76AE" : "#4a5678", fontSize: 15, fontWeight: 700, lineHeight: 1, userSelect: "none", borderRadius: "10px 0 0 10px", transition: "background 0.15s" }}
+                            onMouseEnter={e => { if (!isYearMode) e.currentTarget.style.background = "rgba(63,118,174,0.18)"; }}
                             onMouseLeave={e => e.currentTarget.style.background = "none"}>‹</button>
                           <div style={{ position: "relative" }} onClick={e => e.stopPropagation()}>
                             <button
                               onClick={() => { if (!isYearMode) { setStatsFilter("month"); setStatsCustomMonth(null); } setStatsPickerOpen(p => !p); }}
-                              style={{ padding: "7px 14px", border: "none", background: statsPickerOpen && !isYearMode ? "#eef2ff" : "none", color: !isYearMode ? "#3730a3" : "#9ca3af", cursor: !isYearMode ? "pointer" : "default", fontSize: 13, fontWeight: 700, minWidth: 140, textAlign: "center", whiteSpace: "nowrap", letterSpacing: "0.2px", transition: "background 0.15s", display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}>
+                              style={{ padding: "7px 14px", border: "none", background: statsPickerOpen && !isYearMode ? "rgba(63,118,174,0.18)" : "none", color: !isYearMode ? "#A9CCEC" : "#7f8cab", cursor: !isYearMode ? "pointer" : "default", fontSize: 13, fontWeight: 700, minWidth: 140, textAlign: "center", whiteSpace: "nowrap", letterSpacing: "0.2px", transition: "background 0.15s", display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}>
                               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.7 }}><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                               {MONTHS_FR[navMonth]} {navYear}
                               {!isYearMode && <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5, transform: statsPickerOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}><polyline points="6 9 12 15 18 9"/></svg>}
@@ -4997,8 +4997,8 @@ function PlanningApp({ currentUser, onLogout }) {
                                 {yearsAvailable.map(yr => (
                                   <div key={yr}>
                                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px 9px", borderBottom: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", borderRadius: yr === yearsAvailable[0] ? "18px 18px 0 0" : 0 }}>
-                                      <span style={{ fontSize: 13, fontWeight: 800, color: "#f1f5f9" }}>{yr}</span>
-                                      <span style={{ fontSize: 9.5, color: "#64748b", fontWeight: 600 }}>{Object.values(monthsWithLeaves).filter(x => x.year === yr).length} mois actifs</span>
+                                      <span style={{ fontSize: 13, fontWeight: 800, color: "#1f2c4a" }}>{yr}</span>
+                                      <span style={{ fontSize: 9.5, color: "#9aa6bd", fontWeight: 600 }}>{Object.values(monthsWithLeaves).filter(x => x.year === yr).length} mois actifs</span>
                                     </div>
                                     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 5, padding: "11px 13px 13px" }}>
                                       {Array.from({ length: 12 }, (_, mi) => {
@@ -5012,9 +5012,9 @@ function PlanningApp({ currentUser, onLogout }) {
                                               else { setStatsFilter("custom"); setStatsCustomMonth({ year: yr, month: mi }); }
                                               setStatsPickerOpen(false);
                                             }}
-                                            style={{ padding: "8px 4px", borderRadius: 9, border: isAct ? "2px solid #6366f1" : isCurrMth ? "1.5px solid rgba(165,180,252,0.45)" : "1.5px solid transparent", background: isAct ? "linear-gradient(135deg,#6366f1,#818cf8)" : isCurrMth ? "rgba(99,102,241,0.18)" : "none", color: isAct ? "#fff" : isCurrMth ? "#a5b4fc" : hasLeave ? "#e2e8f0" : "#475569", cursor: "pointer", fontSize: 11, fontWeight: isAct || isCurrMth ? 700 : hasLeave ? 600 : 400, textAlign: "center", transition: "all 0.15s", boxShadow: isAct ? "0 3px 10px rgba(99,102,241,0.35)" : "none" }}
-                                            onMouseEnter={e => { if (!isAct) { e.currentTarget.style.background = "rgba(255,255,255,0.09)"; e.currentTarget.style.color = "#a5b4fc"; } }}
-                                            onMouseLeave={e => { e.currentTarget.style.background = isAct ? "linear-gradient(135deg,#6366f1,#818cf8)" : isCurrMth ? "rgba(99,102,241,0.18)" : "none"; e.currentTarget.style.color = isAct ? "#fff" : isCurrMth ? "#a5b4fc" : hasLeave ? "#e2e8f0" : "#475569"; }}>
+                                            style={{ padding: "8px 4px", borderRadius: 9, border: isAct ? "2px solid #3F76AE" : isCurrMth ? "1.5px solid rgba(165,180,252,0.45)" : "1.5px solid transparent", background: isAct ? "linear-gradient(135deg,#3F76AE,#5A92C8)" : isCurrMth ? "rgba(63,118,174,0.18)" : "none", color: isAct ? "#fff" : isCurrMth ? "#A9CCEC" : hasLeave ? "rgba(255,255,255,0.08)" : "#c7d0e2", cursor: "pointer", fontSize: 11, fontWeight: isAct || isCurrMth ? 700 : hasLeave ? 600 : 400, textAlign: "center", transition: "all 0.15s", boxShadow: isAct ? "0 3px 10px rgba(63,118,174,0.35)" : "none" }}
+                                            onMouseEnter={e => { if (!isAct) { e.currentTarget.style.background = "rgba(255,255,255,0.09)"; e.currentTarget.style.color = "#A9CCEC"; } }}
+                                            onMouseLeave={e => { e.currentTarget.style.background = isAct ? "linear-gradient(135deg,#3F76AE,#5A92C8)" : isCurrMth ? "rgba(63,118,174,0.18)" : "none"; e.currentTarget.style.color = isAct ? "#fff" : isCurrMth ? "#A9CCEC" : hasLeave ? "rgba(255,255,255,0.08)" : "#c7d0e2"; }}>
                                             {MONTHS_FR[mi].slice(0, 3)}
                                           </button>
                                         );
@@ -5026,20 +5026,20 @@ function PlanningApp({ currentUser, onLogout }) {
                             )}
                           </div>
                           <button onClick={navNext} title="Mois suivant"
-                            style={{ padding: "7px 11px", border: "none", borderLeft: "1px solid #eef0f6", background: "none", cursor: "pointer", color: !isYearMode ? "#6366f1" : "#d1d5db", fontSize: 15, fontWeight: 700, lineHeight: 1, userSelect: "none", borderRadius: "0 10px 10px 0", transition: "background 0.15s" }}
-                            onMouseEnter={e => { if (!isYearMode) e.currentTarget.style.background = "#eef2ff"; }}
+                            style={{ padding: "7px 11px", border: "none", borderLeft: "1px solid #1f2c4a", background: "none", cursor: "pointer", color: !isYearMode ? "#3F76AE" : "#4a5678", fontSize: 15, fontWeight: 700, lineHeight: 1, userSelect: "none", borderRadius: "0 10px 10px 0", transition: "background 0.15s" }}
+                            onMouseEnter={e => { if (!isYearMode) e.currentTarget.style.background = "rgba(63,118,174,0.18)"; }}
                             onMouseLeave={e => e.currentTarget.style.background = "none"}>›</button>
                         </div>
 
                         {/* ── Séparateur ── */}
-                        <div style={{ width: 1, height: 30, background: "linear-gradient(180deg,transparent,#e3e6f0,transparent)" }} />
+                        <div style={{ width: 1, height: 30, background: "linear-gradient(180deg,transparent,rgba(255,255,255,0.08),transparent)" }} />
 
                         {/* ── Bouton Année ── */}
                         <button
                           onClick={() => { setStatsFilter(isYearMode ? "month" : "year"); setStatsPickerOpen(false); }}
-                          style={{ padding: "7px 14px", borderRadius: 11, border: isYearMode ? "1.5px solid #6366f1" : "1.5px solid #e3e6f0", background: isYearMode ? "linear-gradient(135deg,#6366f1,#818cf8)" : "#fff", color: isYearMode ? "#fff" : "#6b7280", cursor: "pointer", fontSize: 12, fontWeight: 700, boxShadow: isYearMode ? "0 4px 14px rgba(99,102,241,0.38)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s", whiteSpace: "nowrap", letterSpacing: "0.1px", display: "flex", alignItems: "center", gap: 6 }}
-                          onMouseEnter={e => { if (!isYearMode) { e.currentTarget.style.borderColor = "#6366f1"; e.currentTarget.style.color = "#4338ca"; e.currentTarget.style.background = "#eef2ff"; } }}
-                          onMouseLeave={e => { if (!isYearMode) { e.currentTarget.style.borderColor = "#e3e6f0"; e.currentTarget.style.color = "#6b7280"; e.currentTarget.style.background = "#fff"; } }}>
+                          style={{ padding: "7px 14px", borderRadius: 11, border: isYearMode ? "1.5px solid #3F76AE" : "1.5px solid rgba(255,255,255,0.08)", background: isYearMode ? "linear-gradient(135deg,#3F76AE,#5A92C8)" : "#1b2744", color: isYearMode ? "#fff" : "#9aa6bd", cursor: "pointer", fontSize: 12, fontWeight: 700, boxShadow: isYearMode ? "0 4px 14px rgba(63,118,174,0.38)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s", whiteSpace: "nowrap", letterSpacing: "0.1px", display: "flex", alignItems: "center", gap: 6 }}
+                          onMouseEnter={e => { if (!isYearMode) { e.currentTarget.style.borderColor = "#3F76AE"; e.currentTarget.style.color = "#A9CCEC"; e.currentTarget.style.background = "rgba(63,118,174,0.18)"; } }}
+                          onMouseLeave={e => { if (!isYearMode) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#9aa6bd"; e.currentTarget.style.background = "#1b2744"; } }}>
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                           Année {navYear}
                         </button>
@@ -5053,16 +5053,16 @@ function PlanningApp({ currentUser, onLogout }) {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18 }}>
                 {loadingYearStats && (statsFilter === "year" || statsFilter === "custom") && (
                   <div style={{ gridColumn: "1 / -1", padding: 28, textAlign: "center" }}>
-                    <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "13px 20px", background: "linear-gradient(135deg,#eef2ff,#f0f4ff)", border: "1px solid #d4d9f7", borderRadius: 14, boxShadow: "0 4px 16px rgba(99,102,241,0.1)" }}>
-                      <div style={{ width: 16, height: 16, border: "2.5px solid #6366f1", borderTop: "2.5px solid transparent", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
-                      <span style={{ fontSize: 12, color: "#4338ca", fontWeight: 600 }}>Chargement des statistiques de l'année…</span>
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "13px 20px", background: "linear-gradient(135deg,rgba(63,118,174,0.18),#1f2c4a)", border: "1px solid rgba(63,118,174,0.45)", borderRadius: 14, boxShadow: "0 4px 16px rgba(63,118,174,0.1)" }}>
+                      <div style={{ width: 16, height: 16, border: "2.5px solid #3F76AE", borderTop: "2.5px solid transparent", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
+                      <span style={{ fontSize: 12, color: "#A9CCEC", fontWeight: 600 }}>Chargement des statistiques de l'année…</span>
                     </div>
                   </div>
                 )}
                 {!loadingYearStats && (() => {
                   const displayAgentId = isManager ? (selectedAgentForStats || currentUser.id) : currentUser.id;
                   const displayAgent = agents.find(a => a.id === displayAgentId);
-                  if (!displayAgent) return <div style={{ color: "#94a3b8", fontSize: 12 }}>Agent non trouvé</div>;
+                  if (!displayAgent) return <div style={{ color: "#7f8cab", fontSize: 12 }}>Agent non trouvé</div>;
                   const counts = getStatsCounts(statsFilter, displayAgentId);
                   const veilleCpLT = leaveTypes.find(t => (t.code || "") === "veille_de_cp" || (t.label || "").toLowerCase() === "veille de cp");
                   const veilleEFerieLT = leaveTypes.find(t => (t.code || "") === "veille_de_ferie" || (t.label || "").toLowerCase() === "veille de férié");
@@ -5071,11 +5071,11 @@ function PlanningApp({ currentUser, onLogout }) {
                   const pontLT = leaveTypes.find(t => (t.code || "") === "pont" || (t.label || "").toLowerCase() === "pont");
                   const absenceLT = leaveTypes.find(t => (t.code || "") === "absence" || (t.label || "").toLowerCase() === "absence");
                   const stats = [
-                    { key: "cp", label: "Congés Payés", color: cpLT?.color || "#6366f1", icon: "sun", days: counts.cp },
+                    { key: "cp", label: "Congés Payés", color: cpLT?.color || "#3F76AE", icon: "sun", days: counts.cp },
                     { key: "rtt", label: "RTT", color: rttLT?.color || "#10b981", icon: "clock", days: counts.rtt },
                     { key: "pont", label: "Ponts", color: pontLT?.color || "#f59e0b", icon: "bridge", days: counts.pont },
                     { key: "absence", label: "Absences", color: absenceLT?.color || "#ef4444", icon: "x", days: counts.absence },
-                    { key: "veille_cp", label: "Veille de CP", color: veilleCpLT?.color || "#8b5cf6", icon: "moon", days: counts.veille_cp },
+                    { key: "veille_cp", label: "Veille de CP", color: veilleCpLT?.color || "#4C86BD", icon: "moon", days: counts.veille_cp },
                     { key: "veille_ferie", label: "Veille de Férié", color: veilleEFerieLT?.color || "#f97316", icon: "star", days: counts.veille_ferie },
                   ];
                   const periodLabel = statsFilter === "month" ? `${MONTHS_FR[month]} ${year}` : statsFilter === "custom" && statsCustomMonth ? `${MONTHS_FR[statsCustomMonth.month]} ${statsCustomMonth.year}` : `Année ${year}`;
@@ -5084,15 +5084,15 @@ function PlanningApp({ currentUser, onLogout }) {
                     <>
                       {/* Bandeau agent si manager */}
                       {isManager && selectedAgentForStats && (
-                        <div style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 12, padding: "12px 18px", background: "linear-gradient(135deg,#fafbff,#f5f6fc)", border: "1px solid #e8eaf5", borderRadius: 14, marginBottom: 4, boxShadow: "0 2px 10px rgba(0,0,0,0.03)" }}>
+                        <div style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 12, padding: "12px 18px", background: "linear-gradient(135deg,#1f2c4a,#1f2c4a)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, marginBottom: 4, boxShadow: "0 2px 10px rgba(0,0,0,0.03)" }}>
                           <div style={{ width: 32, height: 32, borderRadius: "50%", background: teamGradient(displayAgent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 11, fontWeight: 700, boxShadow: "0 2px 8px rgba(0,0,0,0.15)" }}>{displayAgent.avatar}</div>
                           <div>
-                            <div style={{ fontSize: 13, fontWeight: 700, color: "#1e293b" }}>{displayAgent.name}</div>
-                            <div style={{ fontSize: 11, color: "#9ca3af" }}>{displayAgent.team} · {periodLabel}</div>
+                            <div style={{ fontSize: 13, fontWeight: 700, color: "#e2e8f0" }}>{displayAgent.name}</div>
+                            <div style={{ fontSize: 11, color: "#7f8cab" }}>{displayAgent.team} · {periodLabel}</div>
                           </div>
-                          <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6, padding: "5px 12px", background: "#fff", borderRadius: 99, border: "1px solid #e8eaf5" }}>
-                            <span style={{ fontSize: 14, fontWeight: 800, color: "#4338ca" }}>{totalDays.toLocaleString("fr-FR", { minimumFractionDigits: totalDays % 1 === 0 ? 0 : 1, maximumFractionDigits: 1 })}</span>
-                            <span style={{ fontSize: 11, fontWeight: 600, color: "#9ca3af" }}>jours au total</span>
+                          <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6, padding: "5px 12px", background: "#1b2744", borderRadius: 99, border: "1px solid rgba(255,255,255,0.08)" }}>
+                            <span style={{ fontSize: 14, fontWeight: 800, color: "#A9CCEC" }}>{totalDays.toLocaleString("fr-FR", { minimumFractionDigits: totalDays % 1 === 0 ? 0 : 1, maximumFractionDigits: 1 })}</span>
+                            <span style={{ fontSize: 11, fontWeight: 600, color: "#7f8cab" }}>jours au total</span>
                           </div>
                         </div>
                       )}
