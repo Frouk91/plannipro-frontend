@@ -5838,16 +5838,16 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
     <div style={{ padding: 24, maxWidth: 860, animation: "viewFadeIn 0.4s cubic-bezier(0.34,1.56,0.64,1)" }}>
 
       {/* ── Filtres ── */}
-      <div style={{ background: "#fff", border: "1px solid #e8edf5", borderRadius: 14, padding: "16px 20px", marginBottom: 20, boxShadow: "0 2px 12px rgba(0,0,0,0.06)", display: "flex", gap: 14, flexWrap: "wrap", alignItems: "flex-end" }}>
+      <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, padding: "16px 20px", marginBottom: 20, boxShadow: "0 2px 12px rgba(0,0,0,0.06)", display: "flex", gap: 14, flexWrap: "wrap", alignItems: "flex-end" }}>
 
         {/* Agent picker */}
         <div style={{ flex: "1 1 220px", position: "relative" }} onClick={e => e.stopPropagation()}>
-          <label style={{ display: "block", fontSize: 10, fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.8px", marginBottom: 6 }}>Agent</label>
-          <div onClick={() => setSearchAgentDrop(p => !p)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${searchAgentDrop ? "#6366f1" : "#e2e8f0"}`, background: "#fff", cursor: "pointer", transition: "all 0.15s", boxShadow: searchAgentDrop ? "0 0 0 3px rgba(99,102,241,0.12)" : "none" }}>
+          <label style={{ display: "block", fontSize: 10, fontWeight: 700, color: "#9aa6bd", textTransform: "uppercase", letterSpacing: "0.8px", marginBottom: 6 }}>Agent</label>
+          <div onClick={() => setSearchAgentDrop(p => !p)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${searchAgentDrop ? "#5A92C8" : "rgba(255,255,255,0.08)"}`, background: "#1b2744", cursor: "pointer", transition: "all 0.15s", boxShadow: searchAgentDrop ? "0 0 0 3px rgba(63,118,174,0.12)" : "none" }}>
             {selAgent ? (
               <>
                 <div style={{ width: 22, height: 22, borderRadius: "50%", background: teamGradient(selAgent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0 }}>{selAgent.avatar}</div>
-                <span style={{ flex: 1, fontSize: 13, fontWeight: 600, color: "#1e293b" }}>{selAgent.name}</span>
+                <span style={{ flex: 1, fontSize: 13, fontWeight: 600, color: "#e2e8f0" }}>{selAgent.name}</span>
                 <button onClick={e => { e.stopPropagation(); setSelectedAgent(null); }} style={{ background: "none", border: "none", cursor: "pointer", color: "#94a3b8", fontSize: 14, lineHeight: 1, padding: 0 }}>✕</button>
               </>
             ) : (
@@ -5861,14 +5861,14 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
                 <input autoFocus value={searchAgent} onChange={e => setSearchAgent(e.target.value)} placeholder="🔍 Rechercher..." style={{ width: "100%", padding: "6px 10px", borderRadius: 7, border: "1.5px solid rgba(255,255,255,0.15)", background: "#0f172a", color: "#f1f5f9", fontSize: 12, outline: "none", boxSizing: "border-box" }} />
               </div>
               <div style={{ maxHeight: 220, overflowY: "auto" }}>
-                <button onClick={() => { setSelectedAgent(null); setSearchAgentDrop(false); setSearchAgent(""); }} style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "9px 12px", border: "none", background: !selectedAgent ? "rgba(99,102,241,0.2)" : "none", cursor: "pointer", color: "#f1f5f9", fontSize: 12 }}>Tous les agents</button>
+                <button onClick={() => { setSelectedAgent(null); setSearchAgentDrop(false); setSearchAgent(""); }} style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "9px 12px", border: "none", background: !selectedAgent ? "rgba(63,118,174,0.2)" : "none", cursor: "pointer", color: "#f1f5f9", fontSize: 12 }}>Tous les agents</button>
                 {agents.filter(a => a.role !== "admin" && (!searchAgent || a.name.toLowerCase().includes(searchAgent.toLowerCase()))).map(a => (
-                  <button key={a.id} onClick={() => { setSelectedAgent(a.id); setSearchAgentDrop(false); setSearchAgent(""); }} style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px 12px", border: "none", background: selectedAgent === a.id ? "rgba(99,102,241,0.2)" : "none", cursor: "pointer", transition: "background 0.1s" }}
+                  <button key={a.id} onClick={() => { setSelectedAgent(a.id); setSearchAgentDrop(false); setSearchAgent(""); }} style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px 12px", border: "none", background: selectedAgent === a.id ? "rgba(63,118,174,0.2)" : "none", cursor: "pointer", transition: "background 0.1s" }}
                     onMouseEnter={e => { if (selectedAgent !== a.id) e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
                     onMouseLeave={e => { if (selectedAgent !== a.id) e.currentTarget.style.background = "none"; }}>
                     <div style={{ width: 26, height: 26, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                     <span style={{ fontSize: 12, color: "#f1f5f9", fontWeight: 500 }}>{a.name}</span>
-                    {selectedAgent === a.id && <span style={{ marginLeft: "auto", color: "#818cf8" }}>✓</span>}
+                    {selectedAgent === a.id && <span style={{ marginLeft: "auto", color: "#A9CCEC" }}>✓</span>}
                   </button>
                 ))}
               </div>
@@ -5878,21 +5878,21 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
 
         {/* Date from */}
         <div style={{ flex: "1 1 150px" }}>
-          <label style={{ display: "block", fontSize: 10, fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.8px", marginBottom: 6 }}>Du</label>
-          <input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)} style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid #e2e8f0", fontSize: 13, color: "#1e293b", outline: "none", boxSizing: "border-box", transition: "border 0.15s" }} onFocus={e => e.target.style.borderColor = "#6366f1"} onBlur={e => e.target.style.borderColor = "#e2e8f0"} />
+          <label style={{ display: "block", fontSize: 10, fontWeight: 700, color: "#9aa6bd", textTransform: "uppercase", letterSpacing: "0.8px", marginBottom: 6 }}>Du</label>
+          <input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)} style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(255,255,255,0.08)", fontSize: 13, color: "#e2e8f0", outline: "none", boxSizing: "border-box", transition: "border 0.15s" }} onFocus={e => e.target.style.borderColor = "#5A92C8"} onBlur={e => e.target.style.borderColor = "rgba(255,255,255,0.08)"} />
         </div>
 
         {/* Date to */}
         <div style={{ flex: "1 1 150px" }}>
-          <label style={{ display: "block", fontSize: 10, fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.8px", marginBottom: 6 }}>Au</label>
-          <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid #e2e8f0", fontSize: 13, color: "#1e293b", outline: "none", boxSizing: "border-box", transition: "border 0.15s" }} onFocus={e => e.target.style.borderColor = "#6366f1"} onBlur={e => e.target.style.borderColor = "#e2e8f0"} />
+          <label style={{ display: "block", fontSize: 10, fontWeight: 700, color: "#9aa6bd", textTransform: "uppercase", letterSpacing: "0.8px", marginBottom: 6 }}>Au</label>
+          <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(255,255,255,0.08)", fontSize: 13, color: "#e2e8f0", outline: "none", boxSizing: "border-box", transition: "border 0.15s" }} onFocus={e => e.target.style.borderColor = "#5A92C8"} onBlur={e => e.target.style.borderColor = "rgba(255,255,255,0.08)"} />
         </div>
 
         {/* Reset */}
         {(selectedAgent || dateFrom || dateTo) && (
-          <button onClick={() => { setSelectedAgent(null); setDateFrom(""); setDateTo(""); }} style={{ alignSelf: "flex-end", padding: "9px 14px", borderRadius: 9, border: "1.5px solid #e2e8f0", background: "#f8fafc", color: "#64748b", cursor: "pointer", fontSize: 12, fontWeight: 600, transition: "all 0.15s", flexShrink: 0 }}
-            onMouseEnter={e => { e.currentTarget.style.background = "#e2e8f0"; }}
-            onMouseLeave={e => { e.currentTarget.style.background = "#f8fafc"; }}>
+          <button onClick={() => { setSelectedAgent(null); setDateFrom(""); setDateTo(""); }} style={{ alignSelf: "flex-end", padding: "9px 14px", borderRadius: 9, border: "1.5px solid rgba(255,255,255,0.08)", background: "#1b2744", color: "#9aa6bd", cursor: "pointer", fontSize: 12, fontWeight: 600, transition: "all 0.15s", flexShrink: 0 }}
+            onMouseEnter={e => { e.currentTarget.style.background = "#1b2744"; }}
+            onMouseLeave={e => { e.currentTarget.style.background = "#1b2744"; }}>
             ✕ Réinitialiser
           </button>
         )}
@@ -5911,11 +5911,11 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
       )}
 
       {/* ── Résultats ── */}
-      <div style={{ background: "#fff", border: "1px solid #e8edf5", borderRadius: 14, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
-        <div style={{ padding: "12px 20px", background: "linear-gradient(135deg,#fdf4ff,#faf5ff)", borderBottom: "1px solid #e8edf5", display: "flex", alignItems: "center", gap: 12 }}>
-          <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#7c3aed,#a78bfa)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>🎯</div>
+      <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+        <div style={{ padding: "12px 20px", background: "linear-gradient(135deg,#1b2744,#1b2744)", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#3F76AE,#A9CCEC)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>🎯</div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 800, color: "#5b21b6" }}>Congés exceptionnels</div>
+            <div style={{ fontSize: 13, fontWeight: 800, color: "#A9CCEC" }}>Congés exceptionnels</div>
             <div style={{ fontSize: 11, color: "#94a3b8" }}>{filtered.length} enregistrement{filtered.length !== 1 ? "s" : ""}</div>
           </div>
         </div>
@@ -5923,42 +5923,42 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
         {filtered.length === 0 ? (
           <div style={{ padding: "48px 0", textAlign: "center" }}>
             <div style={{ fontSize: 36, marginBottom: 10, opacity: 0.3 }}>🎯</div>
-            <div style={{ fontSize: 13, fontWeight: 600, color: "#64748b" }}>Aucun congé exceptionnel trouvé</div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "#9aa6bd" }}>Aucun congé exceptionnel trouvé</div>
             <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4 }}>Créez un type "Congé exceptionnel" dans Administration → Types de congés</div>
           </div>
         ) : (
           filtered.map((e, i) => (
-            <div key={e.leaveId} style={{ display: "grid", gridTemplateColumns: "42px 1fr auto", alignItems: "center", gap: 14, padding: "13px 20px", borderBottom: i < filtered.length - 1 ? "1px solid #f1f5f9" : "none", transition: "background 0.12s", animation: `slideInLeft2 0.4s cubic-bezier(0.34,1.56,0.64,1) ${i * 0.04}s both` }}
-              onMouseEnter={el => el.currentTarget.style.background = "#fdf8ff"}
+            <div key={e.leaveId} style={{ display: "grid", gridTemplateColumns: "42px 1fr auto", alignItems: "center", gap: 14, padding: "13px 20px", borderBottom: i < filtered.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none", transition: "background 0.12s", animation: `slideInLeft2 0.4s cubic-bezier(0.34,1.56,0.64,1) ${i * 0.04}s both` }}
+              onMouseEnter={el => el.currentTarget.style.background = "#1b2744"}
               onMouseLeave={el => el.currentTarget.style.background = "transparent"}>
               {/* Avatar */}
               <div style={{ width: 40, height: 40, borderRadius: "50%", background: teamGradient(e.agent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 13, fontWeight: 700, flexShrink: 0 }}>{e.agent.avatar}</div>
               {/* Info */}
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, flexWrap: "wrap" }}>
-                  <span style={{ fontWeight: 700, fontSize: 13, color: "#1e293b" }}>{e.agent.name}</span>
-                  {e.agent.team && <span style={{ fontSize: 10, color: "#64748b", background: "#f1f5f9", padding: "2px 8px", borderRadius: 99, fontWeight: 600 }}>{e.agent.team}</span>}
+                  <span style={{ fontWeight: 700, fontSize: 13, color: "#e2e8f0" }}>{e.agent.name}</span>
+                  {e.agent.team && <span style={{ fontSize: 10, color: "#9aa6bd", background: "#1b2744", padding: "2px 8px", borderRadius: 99, fontWeight: 600 }}>{e.agent.team}</span>}
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 5, background: e.color + "18", color: e.color, border: `1px solid ${e.color}35`, borderRadius: 99, padding: "2px 10px", fontSize: 11, fontWeight: 700 }}>
                     <div style={{ width: 8, height: 8, borderRadius: 2, background: e.color, flexShrink: 0 }} />
                     {e.label}
                   </span>
-                  {e.status === "pending" && <span style={{ fontSize: 10, color: "#d97706", background: "#fef3c7", padding: "2px 8px", borderRadius: 99, fontWeight: 700, border: "1px solid #fde68a" }}>⏳ En attente</span>}
+                  {e.status === "pending" && <span style={{ fontSize: 10, color: "#d97706", background: "rgba(229,188,25,0.14)", padding: "2px 8px", borderRadius: 99, fontWeight: 700, border: "1px solid rgba(229,188,25,0.35)" }}>⏳ En attente</span>}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                  <span style={{ fontSize: 11, color: "#64748b", fontWeight: 600 }}>
+                  <span style={{ fontSize: 11, color: "#9aa6bd", fontWeight: 600 }}>
                     📅 {formatDate(e.start)}{e.start !== e.end ? ` → ${formatDate(e.end)}` : ""}
                   </span>
                   {e.reason && e.reason.replace(/^\[.*?\]\s*/, "") && (
-                    <span style={{ fontSize: 11, color: "#7c3aed", fontStyle: "italic" }}>
+                    <span style={{ fontSize: 11, color: "#3F76AE", fontStyle: "italic" }}>
                       "{e.reason.replace(/^\[.*?\]\s*/, "")}"
                     </span>
                   )}
                 </div>
               </div>
               {/* Delete */}
-              <button onClick={() => setConfirmDelete(e)} style={{ padding: "6px 12px", borderRadius: 8, border: "1.5px solid #fca5a5", background: "#fef2f2", color: "#ef4444", cursor: "pointer", fontSize: 12, fontWeight: 700, transition: "all 0.15s", flexShrink: 0 }}
+              <button onClick={() => setConfirmDelete(e)} style={{ padding: "6px 12px", borderRadius: 8, border: "1.5px solid rgba(229,25,25,0.35)", background: "#1b2744", color: "#ef4444", cursor: "pointer", fontSize: 12, fontWeight: 700, transition: "all 0.15s", flexShrink: 0 }}
                 onMouseEnter={el => { el.currentTarget.style.background = "#ef4444"; el.currentTarget.style.color = "#fff"; }}
-                onMouseLeave={el => { el.currentTarget.style.background = "#fef2f2"; el.currentTarget.style.color = "#ef4444"; }}>
+                onMouseLeave={el => { el.currentTarget.style.background = "#1b2744"; el.currentTarget.style.color = "#ef4444"; }}>
                 🗑
               </button>
             </div>
@@ -5971,7 +5971,7 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
         <div onClick={() => setConfirmDelete(null)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, backdropFilter: "blur(6px)", animation: "fadeIn 0.2s ease" }}>
           <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#0f172a,#1e293b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "28px 28px 22px", width: 380, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "popIn 0.3s cubic-bezier(0.34,1.56,0.64,1)" }}>
             <div style={{ fontSize: 15, fontWeight: 800, color: "#f1f5f9", marginBottom: 8 }}>🗑 Supprimer ce congé ?</div>
-            <div style={{ fontSize: 13, color: "#64748b", marginBottom: 20, lineHeight: 1.5 }}>
+            <div style={{ fontSize: 13, color: "#9aa6bd", marginBottom: 20, lineHeight: 1.5 }}>
               Congé <strong style={{ color: confirmDelete.color }}>{confirmDelete.label}</strong> de <strong style={{ color: "#f1f5f9" }}>{confirmDelete.agent.name}</strong><br />
               {formatDate(confirmDelete.start)}{confirmDelete.start !== confirmDelete.end ? ` → ${formatDate(confirmDelete.end)}` : ""}
             </div>
