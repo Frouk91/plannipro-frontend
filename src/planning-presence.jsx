@@ -471,7 +471,7 @@ const GLOBAL_STYLE = `
      STATS CARDS
   ═══════════════════════════════════════════════ */
   .stats-card {
-    background: linear-gradient(160deg, #1b2744 0%, #1f2c4a 100%);
+    background: linear-gradient(160deg, #222226 0%, #2a2a2f 100%);
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: var(--r-xl);
     padding: 26px 24px;
@@ -1110,7 +1110,7 @@ function PopupSelect({ value, onChange, options, placeholder = "Sélectionner…
 function Modal({ title, children }) {
   return (
     <div style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000, backdropFilter: "blur(6px)", animation: "fadeIn 0.2s ease" }}>
-      <div style={{ background: "linear-gradient(145deg,#0f172a,#1e293b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: 32, width: 480, maxWidth: "95vw", boxShadow: "0 30px 80px rgba(0,0,0,0.6)", maxHeight: "90vh", overflowY: "auto", animation: "popIn 0.35s cubic-bezier(0.34,1.56,0.64,1)" }}>
+      <div style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: 32, width: 480, maxWidth: "95vw", boxShadow: "0 30px 80px rgba(0,0,0,0.6)", maxHeight: "90vh", overflowY: "auto", animation: "popIn 0.35s cubic-bezier(0.34,1.56,0.64,1)" }}>
         <h2 style={{ margin: "0 0 20px", fontSize: 18, fontWeight: 700, color: "#f1f5f9", animation: "fadeInUp 0.4s ease 0.1s both" }}>{title}</h2>
         {children}
       </div>
@@ -1157,7 +1157,7 @@ function ColorPicker({ selected, onChange }) {
       {COLORS.map(c => (
         <button key={c} type="button" onClick={() => onChange(c)} style={{
           width: 18, height: 18, borderRadius: "50%", background: c, cursor: "pointer",
-          border: selected === c ? "3px solid #1e293b" : "2px solid transparent",
+          border: selected === c ? "3px solid #26262b" : "2px solid transparent",
           boxShadow: selected === c ? "0 0 0 2px #fff inset" : "none",
           flexShrink: 0, transition: "transform 0.1s"
         }} />
@@ -1215,7 +1215,7 @@ function CustomSelect({ label, value, onChange, options, placeholder = "Sélecti
           fontSize: 13,
           fontWeight: 500,
           color: "#e2e8f0",
-          background: "linear-gradient(135deg, #1b2744, #1b2744)",
+          background: "linear-gradient(135deg, #222226, #222226)",
           cursor: "pointer",
           outline: "none",
           transition: "all 0.2s ease",
@@ -1260,7 +1260,7 @@ function CustomSelect({ label, value, onChange, options, placeholder = "Sélecti
                   ? "linear-gradient(135deg, #5A92C8, #A9CCEC)"
                   : highlightedIndex === idx
                     ? "#334155"
-                    : "#1e293b",
+                    : "#26262b",
                 color: "#f1f5f9",
                 cursor: "pointer",
                 fontSize: 13,
@@ -1287,7 +1287,7 @@ function LeaveTypeEditRow({ lt, onSave, onCancel }) {
   const [label, setLabel] = useState(lt.label);
   const [color, setColor] = useState(lt.color);
   return (
-    <div style={{ padding: "12px 16px", background: "#1b2744" }}>
+    <div style={{ padding: "12px 16px", background: "#222226" }}>
       <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8 }}>
         <div style={{ width: 10, height: 10, borderRadius: "50%", background: color, flexShrink: 0 }} />
         <input
@@ -1301,8 +1301,8 @@ function LeaveTypeEditRow({ lt, onSave, onCancel }) {
         <ColorPicker selected={color} onChange={setColor} />
       </div>
       <div style={{ display: "flex", gap: 6 }}>
-        <button type="button" onClick={() => onSave(label, color)} style={{ flex: 1, padding: "5px", borderRadius: 6, border: "none", background: "#1e293b", color: "#fff", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>Enregistrer</button>
-        <button type="button" onClick={onCancel} style={{ flex: 1, padding: "5px", borderRadius: 6, border: "1px solid rgba(255,255,255,0.08)", background: "#1b2744", cursor: "pointer", fontSize: 11, color: "#9aa6bd" }}>Annuler</button>
+        <button type="button" onClick={() => onSave(label, color)} style={{ flex: 1, padding: "5px", borderRadius: 6, border: "none", background: "#26262b", color: "#fff", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>Enregistrer</button>
+        <button type="button" onClick={onCancel} style={{ flex: 1, padding: "5px", borderRadius: 6, border: "1px solid rgba(255,255,255,0.08)", background: "#222226", cursor: "pointer", fontSize: 11, color: "#9aa6bd" }}>Annuler</button>
       </div>
     </div>
   );
@@ -1374,19 +1374,19 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
   return (
     <div style={adminStyle}>
       {/* ── Onglets ── */}
-      <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "12px 16px", marginBottom: 20, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+      <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "12px 16px", marginBottom: 20, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
         <div style={{ display: "flex", gap: 6 }}>
           {TAB_CONFIG.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)} style={{
               padding: "5px 13px", borderRadius: 9, border: `2px solid ${tab === t.id ? t.color : "rgba(255,255,255,0.08)"}`,
-              background: tab === t.id ? t.color : "#1b2744",
+              background: tab === t.id ? t.color : "#222226",
               color: tab === t.id ? "#fff" : "#9aa6bd",
               cursor: "pointer", fontSize: 11, fontWeight: tab === t.id ? 700 : 500,
               boxShadow: tab === t.id ? `0 3px 12px ${t.color}40` : "none",
               transition: "all 0.15s"
             }}
-              onMouseEnter={e => { if (tab !== t.id) { e.currentTarget.style.borderColor = t.color; e.currentTarget.style.color = t.color; e.currentTarget.style.background = "#1b2744"; } }}
-              onMouseLeave={e => { if (tab !== t.id) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#9aa6bd"; e.currentTarget.style.background = "#1b2744"; } }}>
+              onMouseEnter={e => { if (tab !== t.id) { e.currentTarget.style.borderColor = t.color; e.currentTarget.style.color = t.color; e.currentTarget.style.background = "#222226"; } }}
+              onMouseLeave={e => { if (tab !== t.id) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#9aa6bd"; e.currentTarget.style.background = "#222226"; } }}>
               {t.label}
             </button>
           ))}
@@ -1395,8 +1395,8 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
       {tab === "agents" && (
         <div>
           {/* Barre de recherche et filtres */}
-          <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", marginBottom: 16 }}>
-            <div style={{ padding: "14px 18px", background: "linear-gradient(135deg,#1b2744,#1b2744)", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
+          <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", marginBottom: 16 }}>
+            <div style={{ padding: "14px 18px", background: "linear-gradient(135deg,#222226,#222226)", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {/* Champ Rechercher */}
                 <input
@@ -1456,15 +1456,15 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                         padding: "8px 14px",
                         borderRadius: 7,
                         border: "1.5px solid rgba(255,255,255,0.08)",
-                        background: "#1b2744",
+                        background: "#222226",
                         color: "#9aa6bd",
                         cursor: "pointer",
                         fontSize: 12,
                         fontWeight: 600,
                         transition: "all 0.15s"
                       }}
-                      onMouseEnter={e => { e.currentTarget.style.background = "#1b2744"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = "#1b2744"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}
+                      onMouseEnter={e => { e.currentTarget.style.background = "#222226"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}
+                      onMouseLeave={e => { e.currentTarget.style.background = "#222226"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}
                     >
                       ✕ Réinitialiser
                     </button>
@@ -1475,8 +1475,8 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
           </div>
 
           {/* Liste des agents filtrée */}
-          <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
-            <div style={{ padding: "12px 18px", background: "linear-gradient(135deg,#1b2744,#1b2744)", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+            <div style={{ padding: "12px 18px", background: "linear-gradient(135deg,#222226,#222226)", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: 13, fontWeight: 700, color: "#3F76AE" }}>👥 {agents.filter(a => {
                 const matchSearch = searchQuery === "" || a.name.toLowerCase().includes(searchQuery.toLowerCase()) || a.email.toLowerCase().includes(searchQuery.toLowerCase());
                 const matchTeam = filterTeam === "all" || a.team === filterTeam;
@@ -1507,15 +1507,15 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                 return matchSearch && matchTeam && matchRole;
               }).map((a, i, filtered) => (
                 <div key={a.id} style={{ display: "grid", gridTemplateColumns: "40px 1fr auto", alignItems: "center", gap: 14, padding: "11px 16px", borderBottom: i < filtered.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none", transition: "background 0.1s" }}
-                  onMouseEnter={e => e.currentTarget.style.background = "#1b2744"}
+                  onMouseEnter={e => e.currentTarget.style.background = "#222226"}
                   onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
                   <div style={{ width: 36, height: 36, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 12, fontWeight: 700 }}>{a.avatar}</div>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                       <span style={{ fontWeight: 600, fontSize: 13, color: a.is_active !== false ? "#e2e8f0" : "#94a3b8" }}>{a.name}</span>
                       {a.is_active === false && <span style={{ background: "rgba(229,188,25,0.14)", color: "#d97706", padding: "1px 7px", borderRadius: 4, fontSize: 10, fontWeight: 700, border: "1px solid rgba(229,188,25,0.35)" }}>⏸ Inactif</span>}
-                      <span style={{ background: a.role === "admin" ? "rgba(229,188,25,0.14)" : a.role === "manager" ? "#1b2744" : a.role === "coordinator" ? "#1b2744" : "#1b2744", color: a.role === "admin" ? "#92400e" : a.role === "manager" ? "#A9CCEC" : a.role === "coordinator" ? "#0369a1" : "#9aa6bd", padding: "1px 7px", borderRadius: 4, fontSize: 10, fontWeight: 600 }}>{a.role === "admin" ? "Admin" : a.role === "manager" ? "Manager" : a.role === "coordinator" ? "Coordinateur" : "Agent"}</span>
-                      {a.role === "agent" && a.can_book_presence_sites && <span style={{ background: "#1b2744", color: "#0369a1", padding: "1px 7px", borderRadius: 4, fontSize: 10, fontWeight: 600 }}>🏢 Présences</span>}
+                      <span style={{ background: a.role === "admin" ? "rgba(229,188,25,0.14)" : a.role === "manager" ? "#222226" : a.role === "coordinator" ? "#222226" : "#222226", color: a.role === "admin" ? "#92400e" : a.role === "manager" ? "#A9CCEC" : a.role === "coordinator" ? "#0369a1" : "#9aa6bd", padding: "1px 7px", borderRadius: 4, fontSize: 10, fontWeight: 600 }}>{a.role === "admin" ? "Admin" : a.role === "manager" ? "Manager" : a.role === "coordinator" ? "Coordinateur" : "Agent"}</span>
+                      {a.role === "agent" && a.can_book_presence_sites && <span style={{ background: "#222226", color: "#0369a1", padding: "1px 7px", borderRadius: 4, fontSize: 10, fontWeight: 600 }}>🏢 Présences</span>}
                     </div>
                     <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 1 }}>{a.email}{a.team && <span style={{ marginLeft: 8, color: "#9aa6bd" }}>· {a.team}</span>}</div>
                   </div>
@@ -1530,9 +1530,9 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                           showNotif(newVal ? "Agent réactivé ✅" : "Agent désactivé ⏸");
                         } catch { showNotif("Erreur", "error"); }
                       }}
-                      style={{ padding: "5px 10px", borderRadius: 7, border: `1.5px solid ${a.is_active !== false ? "rgba(255,255,255,0.08)" : "#fcd34d"}`, background: a.is_active !== false ? "#1b2744" : "rgba(229,188,25,0.14)", cursor: "pointer", fontSize: 12, color: a.is_active !== false ? "#94a3b8" : "#d97706", fontWeight: 600, transition: "all 0.15s" }}
+                      style={{ padding: "5px 10px", borderRadius: 7, border: `1.5px solid ${a.is_active !== false ? "rgba(255,255,255,0.08)" : "#fcd34d"}`, background: a.is_active !== false ? "#222226" : "rgba(229,188,25,0.14)", cursor: "pointer", fontSize: 12, color: a.is_active !== false ? "#94a3b8" : "#d97706", fontWeight: 600, transition: "all 0.15s" }}
                       onMouseEnter={e => { e.currentTarget.style.background = a.is_active !== false ? "rgba(229,188,25,0.14)" : "#f59e0b"; e.currentTarget.style.color = a.is_active !== false ? "#d97706" : "#fff"; e.currentTarget.style.borderColor = "#f59e0b"; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = a.is_active !== false ? "#1b2744" : "rgba(229,188,25,0.14)"; e.currentTarget.style.color = a.is_active !== false ? "#94a3b8" : "#d97706"; e.currentTarget.style.borderColor = a.is_active !== false ? "rgba(255,255,255,0.08)" : "#fcd34d"; }}>
+                      onMouseLeave={e => { e.currentTarget.style.background = a.is_active !== false ? "#222226" : "rgba(229,188,25,0.14)"; e.currentTarget.style.color = a.is_active !== false ? "#94a3b8" : "#d97706"; e.currentTarget.style.borderColor = a.is_active !== false ? "rgba(255,255,255,0.08)" : "#fcd34d"; }}>
                       {a.is_active !== false ? "⏸" : "▶"}
                     </button>
                     <button onClick={() => { const parts = a.name.split(" "); setEditModal(a); setEditData({ first_name: parts[0] || "", last_name: parts.slice(1).join(" ") || "", email: a.email, team: a.team, role: a.role, password: "", can_book_presence_sites: a.can_book_presence_sites || false }); }} className="btn-edit">✏️ Modifier</button>
@@ -1560,7 +1560,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                 return (
                   <div key={t.id || t.name}
                     onClick={() => setSelectedTeam(t)}
-                    style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, padding: "18px 16px", cursor: "pointer", boxShadow: "0 2px 10px rgba(0,0,0,0.05)", transition: "all 0.18s", position: "relative", overflow: "hidden" }}
+                    style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, padding: "18px 16px", cursor: "pointer", boxShadow: "0 2px 10px rgba(0,0,0,0.05)", transition: "all 0.18s", position: "relative", overflow: "hidden" }}
                     onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 6px 24px rgba(13,148,136,0.15)"; e.currentTarget.style.borderColor = "#0d9488"; e.currentTarget.style.transform = "translateY(-2px)"; }}
                     onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 2px 10px rgba(0,0,0,0.05)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; e.currentTarget.style.transform = "translateY(0)"; }}>
                     <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: teamGradient(t.name), borderRadius: "14px 14px 0 0" }} />
@@ -1569,7 +1569,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                         <div key={a.id} style={{ width: 28, height: 28, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, border: "2px solid rgba(255,255,255,0.08)", marginLeft: i === 0 ? 0 : -8, flexShrink: 0, zIndex: 4 - i }}>{a.avatar}</div>
                       ))}
                       {tAgents.length > 4 && (
-                        <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#1b2744", display: "flex", alignItems: "center", justifyContent: "center", color: "#9aa6bd", fontSize: 9, fontWeight: 700, border: "2px solid rgba(255,255,255,0.08)", marginLeft: -8, flexShrink: 0 }}>+{tAgents.length - 4}</div>
+                        <div style={{ width: 28, height: 28, borderRadius: "50%", background: "#222226", display: "flex", alignItems: "center", justifyContent: "center", color: "#9aa6bd", fontSize: 9, fontWeight: 700, border: "2px solid rgba(255,255,255,0.08)", marginLeft: -8, flexShrink: 0 }}>+{tAgents.length - 4}</div>
                       )}
                     </div>
                     <div style={{ fontSize: 13, fontWeight: 700, color: "#e2e8f0", marginBottom: 4 }}>{t.name}</div>
@@ -1580,7 +1580,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                           const on = (t.astreinte_slot || null) === o.v;
                           return (
                             <button key={String(o.v)} onClick={() => handleSetAstreinteSlot(t, o.v)}
-                              style={{ minWidth: 24, padding: "2px 7px", borderRadius: 6, border: on ? "1.5px solid #f59e0b" : "1.5px solid rgba(255,255,255,0.08)", background: on ? "rgba(229,188,25,0.14)" : "#1b2744", color: on ? "#b45309" : "#94a3b8", cursor: "pointer", fontSize: 10, fontWeight: on ? 800 : 600 }}>{o.l}</button>
+                              style={{ minWidth: 24, padding: "2px 7px", borderRadius: 6, border: on ? "1.5px solid #f59e0b" : "1.5px solid rgba(255,255,255,0.08)", background: on ? "rgba(229,188,25,0.14)" : "#222226", color: on ? "#b45309" : "#94a3b8", cursor: "pointer", fontSize: 10, fontWeight: on ? 800 : 600 }}>{o.l}</button>
                           );
                         })}
                       </div>
@@ -1589,16 +1589,16 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                       <span style={{ fontSize: 11, color: "#94a3b8" }}>{tAgents.length} agent{tAgents.length !== 1 ? "s" : ""}</span>
                       <div style={{ display: "flex", gap: 5 }}>
                         <button onClick={e => { e.stopPropagation(); setRenameTeam({ id: t.id, name: t.name, newName: t.name }); }}
-                          style={{ padding: "2px 8px", borderRadius: 6, border: "1.5px solid rgba(255,255,255,0.08)", background: "#1b2744", cursor: "pointer", fontSize: 10, color: "#3F76AE", fontWeight: 600, transition: "all 0.15s" }}
+                          style={{ padding: "2px 8px", borderRadius: 6, border: "1.5px solid rgba(255,255,255,0.08)", background: "#222226", cursor: "pointer", fontSize: 10, color: "#3F76AE", fontWeight: 600, transition: "all 0.15s" }}
                           onMouseEnter={e => { e.currentTarget.style.background = "#5A92C8"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "#5A92C8"; }}
-                          onMouseLeave={e => { e.currentTarget.style.background = "#1b2744"; e.currentTarget.style.color = "#3F76AE"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}>
+                          onMouseLeave={e => { e.currentTarget.style.background = "#222226"; e.currentTarget.style.color = "#3F76AE"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}>
                           ✏️
                         </button>
                         {t.name !== "Admin" && (
                           <button onClick={e => { e.stopPropagation(); handleDeleteTeam(t); }}
-                            style={{ padding: "2px 8px", borderRadius: 6, border: "1.5px solid rgba(229,25,25,0.35)", background: "#1b2744", cursor: "pointer", fontSize: 10, color: "#ef4444", fontWeight: 600, transition: "all 0.15s" }}
+                            style={{ padding: "2px 8px", borderRadius: 6, border: "1.5px solid rgba(229,25,25,0.35)", background: "#222226", cursor: "pointer", fontSize: 10, color: "#ef4444", fontWeight: 600, transition: "all 0.15s" }}
                             onMouseEnter={e => { e.currentTarget.style.background = "#ef4444"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "rgba(229,25,25,0.35)"; }}
-                            onMouseLeave={e => { e.currentTarget.style.background = "#1b2744"; e.currentTarget.style.color = "#ef4444"; e.currentTarget.style.borderColor = "rgba(229,25,25,0.35)"; }}>
+                            onMouseLeave={e => { e.currentTarget.style.background = "#222226"; e.currentTarget.style.color = "#ef4444"; e.currentTarget.style.borderColor = "rgba(229,25,25,0.35)"; }}>
                             🗑
                           </button>
                         )}
@@ -1623,8 +1623,8 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                   {agents.filter(a => a.team === selectedTeam.name && a.role !== "admin").length} agent{agents.filter(a => a.team === selectedTeam.name && a.role !== "admin").length !== 1 ? "s" : ""}
                 </span>
               </div>
-              <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden", boxShadow: "0 4px 16px rgba(0,0,0,0.07)" }}>
-                <div style={{ padding: "10px 16px", background: "linear-gradient(135deg,rgba(25,229,182,0.14),#1b2744)", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden", boxShadow: "0 4px 16px rgba(0,0,0,0.07)" }}>
+                <div style={{ padding: "10px 16px", background: "linear-gradient(135deg,rgba(25,229,182,0.14),#222226)", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                   <span style={{ fontSize: 12, fontWeight: 700, color: "#0d9488" }}>Membres</span>
                   {agents.filter(a => a.role !== "admin" && a.team !== selectedTeam.name).length > 0 && (
                     <PopupSelect variant="compact" value="" placeholder="＋ Ajouter un agent..."
@@ -1637,20 +1637,20 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                 )}
                 {agents.filter(a => a.team === selectedTeam.name && a.role !== "admin").map((a, i, arr) => (
                   <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 16px", borderBottom: i < arr.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none", transition: "background 0.1s" }}
-                    onMouseEnter={e => e.currentTarget.style.background = "#1b2744"}
+                    onMouseEnter={e => e.currentTarget.style.background = "#222226"}
                     onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
                     <div style={{ width: 34, height: 34, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 11, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontSize: 13, fontWeight: 700, color: "#e2e8f0" }}>{a.name}</div>
                       <div style={{ fontSize: 11, color: "#94a3b8" }}>{a.email}</div>
                     </div>
-                    <span style={{ background: a.role === "manager" ? "#1b2744" : a.role === "coordinator" ? "#1b2744" : "#1b2744", color: a.role === "manager" ? "#A9CCEC" : a.role === "coordinator" ? "#0369a1" : "#9aa6bd", padding: "2px 8px", borderRadius: 5, fontSize: 10, fontWeight: 600 }}>
+                    <span style={{ background: a.role === "manager" ? "#222226" : a.role === "coordinator" ? "#222226" : "#222226", color: a.role === "manager" ? "#A9CCEC" : a.role === "coordinator" ? "#0369a1" : "#9aa6bd", padding: "2px 8px", borderRadius: 5, fontSize: 10, fontWeight: 600 }}>
                       {a.role === "manager" ? "Manager" : a.role === "coordinator" ? "Coordinateur" : "Agent"}
                     </span>
                     <button onClick={() => handleAssignAgentTeam(a.id, "")}
-                      style={{ padding: "4px 10px", borderRadius: 7, border: "1.5px solid rgba(255,255,255,0.08)", background: "#1b2744", cursor: "pointer", fontSize: 11, color: "#9aa6bd", fontWeight: 500, transition: "all 0.15s" }}
-                      onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(229,25,25,0.35)"; e.currentTarget.style.color = "#ef4444"; e.currentTarget.style.background = "#1b2744"; }}
-                      onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#9aa6bd"; e.currentTarget.style.background = "#1b2744"; }}>
+                      style={{ padding: "4px 10px", borderRadius: 7, border: "1.5px solid rgba(255,255,255,0.08)", background: "#222226", cursor: "pointer", fontSize: 11, color: "#9aa6bd", fontWeight: 500, transition: "all 0.15s" }}
+                      onMouseEnter={e => { e.currentTarget.style.borderColor = "rgba(229,25,25,0.35)"; e.currentTarget.style.color = "#ef4444"; e.currentTarget.style.background = "#222226"; }}
+                      onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#9aa6bd"; e.currentTarget.style.background = "#222226"; }}>
                       ↩ Retirer
                     </button>
                   </div>
@@ -1660,7 +1660,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
           )}
           {renameTeam && (
             <div onClick={() => setRenameTeam(null)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, backdropFilter: "blur(6px)" }}>
-              <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#0f172a,#1e293b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "28px 28px 24px", width: 380, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "slideIn 0.2s ease" }}>
+              <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "28px 28px 24px", width: 380, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "slideIn 0.2s ease" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
                   <div style={{ width: 36, height: 36, borderRadius: 10, background: "linear-gradient(135deg,#5A92C8,#A9CCEC)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>✏️</div>
                   <div>
@@ -1689,7 +1689,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
           {teamModal && (
             <div style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, backdropFilter: "blur(6px)" }}
               onClick={() => setTeamModal(false)}>
-              <div style={{ background: "linear-gradient(145deg,#0f172a,#1e293b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "28px 28px 24px", width: 360, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "slideIn 0.2s ease" }}
+              <div style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "28px 28px 24px", width: 360, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "slideIn 0.2s ease" }}
                 onClick={e => e.stopPropagation()}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
                   <div style={{ width: 36, height: 36, borderRadius: 10, background: "linear-gradient(135deg,#0d9488,#14b8a6)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>🏷</div>
@@ -1743,31 +1743,31 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
           const colorD1 = "#2563eb", colorD2 = "#0284c7";
           const bgD1 = "#eff6ff", bgD2 = "#f0f9ff";
           return (
-            <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 12px", background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, transition: "all 0.15s", boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}
+            <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 12px", background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, transition: "all 0.15s", boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}
               onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 3px 12px rgba(0,0,0,0.08)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}
               onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 1px 4px rgba(0,0,0,0.04)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}>
               <div style={{ width: 32, height: 32, borderRadius: "50%", background: "linear-gradient(135deg,#3b82f6,#60a5fa)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 11, fontWeight: 700, flexShrink: 0 }}>{agent.avatar}</div>
               <span style={{ flex: 1, fontSize: 13, fontWeight: 600, color: "#e2e8f0" }}>{agent.name}</span>
               <div style={{ display: "flex", gap: 5 }}>
                 <button onClick={() => assignAgent(agent.id, "Equipe Digital 1")}
-                  style={{ padding: "4px 10px", borderRadius: 7, border: `1.5px solid ${subTeam === "Equipe Digital 1" ? colorD1 : "#e2e8f0"}`, background: subTeam === "Equipe Digital 1" ? bgD1 : "#1b2744", color: subTeam === "Equipe Digital 1" ? colorD1 : "#94a3b8", cursor: "pointer", fontSize: 11, fontWeight: subTeam === "Equipe Digital 1" ? 700 : 400, transition: "all 0.12s" }}>D1</button>
+                  style={{ padding: "4px 10px", borderRadius: 7, border: `1.5px solid ${subTeam === "Equipe Digital 1" ? colorD1 : "#e2e8f0"}`, background: subTeam === "Equipe Digital 1" ? bgD1 : "#222226", color: subTeam === "Equipe Digital 1" ? colorD1 : "#94a3b8", cursor: "pointer", fontSize: 11, fontWeight: subTeam === "Equipe Digital 1" ? 700 : 400, transition: "all 0.12s" }}>D1</button>
                 <button onClick={() => assignAgent(agent.id, "Equipe Digital 2")}
-                  style={{ padding: "4px 10px", borderRadius: 7, border: `1.5px solid ${subTeam === "Equipe Digital 2" ? colorD2 : "#e2e8f0"}`, background: subTeam === "Equipe Digital 2" ? bgD2 : "#1b2744", color: subTeam === "Equipe Digital 2" ? colorD2 : "#94a3b8", cursor: "pointer", fontSize: 11, fontWeight: subTeam === "Equipe Digital 2" ? 700 : 400, transition: "all 0.12s" }}>D2</button>
+                  style={{ padding: "4px 10px", borderRadius: 7, border: `1.5px solid ${subTeam === "Equipe Digital 2" ? colorD2 : "#e2e8f0"}`, background: subTeam === "Equipe Digital 2" ? bgD2 : "#222226", color: subTeam === "Equipe Digital 2" ? colorD2 : "#94a3b8", cursor: "pointer", fontSize: 11, fontWeight: subTeam === "Equipe Digital 2" ? 700 : 400, transition: "all 0.12s" }}>D2</button>
                 {subTeam && <button onClick={() => assignAgent(agent.id, null)}
-                  style={{ padding: "4px 8px", borderRadius: 7, border: "1.5px solid rgba(229,25,25,0.35)", background: "#1b2744", color: "#ef4444", cursor: "pointer", fontSize: 11, fontWeight: 600, transition: "all 0.12s" }}>✕</button>}
+                  style={{ padding: "4px 8px", borderRadius: 7, border: "1.5px solid rgba(229,25,25,0.35)", background: "#222226", color: "#ef4444", cursor: "pointer", fontSize: 11, fontWeight: 600, transition: "all 0.12s" }}>✕</button>}
               </div>
             </div>
           );
         }
         return (
           <div>
-            <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "12px 16px", marginBottom: 18, fontSize: 12, color: "#A9CCEC", display: "flex", alignItems: "flex-start", gap: 10 }}>
+            <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 10, padding: "12px 16px", marginBottom: 18, fontSize: 12, color: "#A9CCEC", display: "flex", alignItems: "flex-start", gap: 10 }}>
               <span style={{ fontSize: 18, flexShrink: 0 }}>💡</span>
               <span>Assignez les agents CSS Digital à <strong>Equipe Digital 1</strong> ou <strong>Equipe Digital 2</strong>. L'assignation est enregistrée localement et se reflète immédiatement dans le planning. Les agents non assignés restent dans le groupe principal <em>CSS Digital</em>.</span>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 16 }}>
-              {[{ label: "Equipe Digital 1", key: "Equipe Digital 1", color: "#2563eb", bg: "#1b2744", border: "rgba(255,255,255,0.08)", agents: sub1 },
-                { label: "Equipe Digital 2", key: "Equipe Digital 2", color: "#0284c7", bg: "#1b2744", border: "rgba(255,255,255,0.08)", agents: sub2 }].map(col => (
+              {[{ label: "Equipe Digital 1", key: "Equipe Digital 1", color: "#2563eb", bg: "#222226", border: "rgba(255,255,255,0.08)", agents: sub1 },
+                { label: "Equipe Digital 2", key: "Equipe Digital 2", color: "#0284c7", bg: "#222226", border: "rgba(255,255,255,0.08)", agents: sub2 }].map(col => (
                 <div key={col.key} style={{ background: col.bg, border: `2px solid ${col.border}`, borderRadius: 12, overflow: "hidden" }}>
                   <div style={{ padding: "10px 14px", borderBottom: `1px solid ${col.border}`, display: "flex", alignItems: "center", gap: 8 }}>
                     <div style={{ width: 10, height: 10, borderRadius: "50%", background: col.color }} />
@@ -1782,10 +1782,10 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
               ))}
             </div>
             {unassigned.length > 0 && (
-              <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden" }}>
+              <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden" }}>
                 <div style={{ padding: "10px 14px", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", gap: 8 }}>
                   <span style={{ fontSize: 13, fontWeight: 700, color: "#9aa6bd" }}>Non assignés</span>
-                  <span style={{ marginLeft: "auto", fontSize: 11, color: "#9aa6bd", background: "#1b2744", padding: "1px 8px", borderRadius: 99, fontWeight: 700 }}>{unassigned.length}</span>
+                  <span style={{ marginLeft: "auto", fontSize: 11, color: "#9aa6bd", background: "#222226", padding: "1px 8px", borderRadius: 99, fontWeight: 700 }}>{unassigned.length}</span>
                 </div>
                 <div style={{ padding: 10, display: "flex", flexDirection: "column", gap: 6 }}>
                   {unassigned.map(a => <AgentCard key={a.id} agent={a} subTeam={null} />)}
@@ -1809,7 +1809,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
           {/* POPUP AJOUT TYPE DE CONGÉ */}
           {showAddLTModal && (
             <div onClick={() => setShowAddLTModal(false)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", backdropFilter: "blur(6px)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", animation: "fadeIn 0.2s ease" }}>
-              <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#0f172a,#1e293b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: "32px 28px", width: 420, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "popIn 0.4s cubic-bezier(0.34,1.56,0.64,1)" }}>
+              <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: "32px 28px", width: 420, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "popIn 0.4s cubic-bezier(0.34,1.56,0.64,1)" }}>
                 {/* Header */}
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 28 }}>
                   <div style={{ width: 42, height: 42, borderRadius: 12, background: `linear-gradient(135deg,${newLT.color},${newLT.color}99)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, boxShadow: `0 4px 16px ${newLT.color}60`, transition: "all 0.2s" }}>🏷</div>
@@ -1864,7 +1864,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                 <div style={{ marginBottom: 20, padding: "12px 14px", borderRadius: 10, background: newLT.is_exceptional ? `${newLT.color}18` : "rgba(255,255,255,0.03)", border: `1.5px solid ${newLT.is_exceptional ? newLT.color + "55" : "rgba(255,255,255,0.08)"}`, display: "flex", alignItems: "center", gap: 12, cursor: "pointer", transition: "all 0.2s" }}
                   onClick={() => setNewLT(p => ({ ...p, is_exceptional: !p.is_exceptional }))}>
                   <div style={{ width: 36, height: 20, borderRadius: 99, background: newLT.is_exceptional ? newLT.color : "rgba(255,255,255,0.12)", position: "relative", flexShrink: 0, transition: "background 0.22s ease", boxShadow: newLT.is_exceptional ? `0 0 10px ${newLT.color}60` : "none" }}>
-                    <div style={{ position: "absolute", top: 2, left: newLT.is_exceptional ? 18 : 2, width: 16, height: 16, borderRadius: "50%", background: "#1b2744", transition: "left 0.22s cubic-bezier(0.34,1.56,0.64,1)", boxShadow: "0 1px 4px rgba(0,0,0,0.3)" }} />
+                    <div style={{ position: "absolute", top: 2, left: newLT.is_exceptional ? 18 : 2, width: 16, height: 16, borderRadius: "50%", background: "#222226", transition: "left 0.22s cubic-bezier(0.34,1.56,0.64,1)", boxShadow: "0 1px 4px rgba(0,0,0,0.3)" }} />
                   </div>
                   <div>
                     <div style={{ fontSize: 12, fontWeight: 700, color: newLT.is_exceptional ? newLT.color : "#94a3b8" }}>🎯 Congé exceptionnel</div>
@@ -1888,7 +1888,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
           {/* POPUP ÉDITION TYPE DE CONGÉ */}
           {editLTModal && (
             <div onClick={() => setEditLTModal(null)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", backdropFilter: "blur(6px)", zIndex: 99999, display: "flex", alignItems: "center", justifyContent: "center", animation: "fadeIn 0.15s ease" }}>
-              <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#0f172a,#1e293b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: "32px 28px", width: 420, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "modalPop 0.2s ease" }}>
+              <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, padding: "32px 28px", width: 420, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "modalPop 0.2s ease" }}>
                 {/* Header */}
                 <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 28 }}>
                   <div style={{ width: 42, height: 42, borderRadius: 12, background: `linear-gradient(135deg,${editLTModal.color},${editLTModal.color}99)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, boxShadow: `0 4px 16px ${editLTModal.color}60`, transition: "all 0.2s" }}>✏️</div>
@@ -1949,17 +1949,17 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
               </div>
             </div>
           )}
-          <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+          <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
             {sortLeaveTypes(leaveTypes).map((lt, i) => (
               <div key={lt.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 16px", borderBottom: i < leaveTypes.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none", transition: "background 0.1s" }}
-                onMouseEnter={e => e.currentTarget.style.background = "#1b2744"}
+                onMouseEnter={e => e.currentTarget.style.background = "#222226"}
                 onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
                 <div style={{ width: 12, height: 12, borderRadius: "50%", background: lt.color, flexShrink: 0 }} />
                 <span style={{ flex: 1, fontWeight: 600, fontSize: 13, color: "#e2e8f0" }}>{lt.label}</span>
                 <div style={{ fontSize: 10, color: "#9aa6bd", background: hexToLight(lt.color), padding: "2px 8px", borderRadius: 4, fontWeight: 700 }}>{leaveAbbr(lt.label)}</div>
                 <div style={{ display: "flex", gap: 4 }}>
-                  <button type="button" onClick={() => setEditLTModal({ lt, label: lt.label, color: lt.color })} style={{ padding: "4px 11px", borderRadius: 7, border: "1.5px solid rgba(255,255,255,0.08)", background: "#1b2744", cursor: "pointer", fontSize: 11, color: "#3F76AE", fontWeight: 600, transition: "all 0.15s" }} onMouseEnter={e => { e.currentTarget.style.background = "#5A92C8"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "#5A92C8"; }} onMouseLeave={e => { e.currentTarget.style.background = "#1b2744"; e.currentTarget.style.color = "#3F76AE"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}>✏️ Modifier</button>
-                  <button type="button" onClick={() => handleDeleteLT(lt)} style={{ padding: "4px 9px", borderRadius: 7, border: "1.5px solid rgba(229,25,25,0.35)", background: "#1b2744", cursor: "pointer", fontSize: 12, color: "#ef4444", fontWeight: 700, transition: "all 0.15s" }} onMouseEnter={e => { e.currentTarget.style.background = "#ef4444"; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { e.currentTarget.style.background = "#1b2744"; e.currentTarget.style.color = "#ef4444"; }}>✕</button>
+                  <button type="button" onClick={() => setEditLTModal({ lt, label: lt.label, color: lt.color })} style={{ padding: "4px 11px", borderRadius: 7, border: "1.5px solid rgba(255,255,255,0.08)", background: "#222226", cursor: "pointer", fontSize: 11, color: "#3F76AE", fontWeight: 600, transition: "all 0.15s" }} onMouseEnter={e => { e.currentTarget.style.background = "#5A92C8"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "#5A92C8"; }} onMouseLeave={e => { e.currentTarget.style.background = "#222226"; e.currentTarget.style.color = "#3F76AE"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; }}>✏️ Modifier</button>
+                  <button type="button" onClick={() => handleDeleteLT(lt)} style={{ padding: "4px 9px", borderRadius: 7, border: "1.5px solid rgba(229,25,25,0.35)", background: "#222226", cursor: "pointer", fontSize: 12, color: "#ef4444", fontWeight: 700, transition: "all 0.15s" }} onMouseEnter={e => { e.currentTarget.style.background = "#ef4444"; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { e.currentTarget.style.background = "#222226"; e.currentTarget.style.color = "#ef4444"; }}>✕</button>
                 </div>
               </div>
             ))}
@@ -1970,9 +1970,9 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
       {/* ── ONGLET ANNONCE ── */}
       {tab === "announcement" && (() => {
         const levelStyle = {
-          info: { bg: "#1b2744", border: "#3b82f6", text: "#3F76AE", light: "rgba(255,255,255,0.08)", icon: "ℹ️", label: "Info", grad: "linear-gradient(135deg,#3F76AE,#3b82f6)" },
+          info: { bg: "#222226", border: "#3b82f6", text: "#3F76AE", light: "rgba(255,255,255,0.08)", icon: "ℹ️", label: "Info", grad: "linear-gradient(135deg,#3F76AE,#3b82f6)" },
           warning: { bg: "rgba(229,188,25,0.14)", border: "#f59e0b", text: "#92400e", light: "rgba(229,188,25,0.35)", icon: "⚠️", label: "Attention", grad: "linear-gradient(135deg,#92400e,#f59e0b)" },
-          urgent: { bg: "#1b2744", border: "#ef4444", text: "#991b1b", light: "rgba(229,25,25,0.35)", icon: "🚨", label: "Urgent", grad: "linear-gradient(135deg,#991b1b,#ef4444)" },
+          urgent: { bg: "#222226", border: "#ef4444", text: "#991b1b", light: "rgba(229,25,25,0.35)", icon: "🚨", label: "Urgent", grad: "linear-gradient(135deg,#991b1b,#ef4444)" },
         };
         const ls = levelStyle[announceLevel];
         const currentLs = announcement ? (levelStyle[announcement.level] || levelStyle.info) : null;
@@ -2001,7 +2001,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                 </div>
               </div>
             ) : (
-              <div style={{ marginBottom: 24, padding: "16px 20px", borderRadius: 12, border: "1.5px dashed rgba(255,255,255,0.08)", background: "#1b2744", display: "flex", alignItems: "center", gap: 12 }}>
+              <div style={{ marginBottom: 24, padding: "16px 20px", borderRadius: 12, border: "1.5px dashed rgba(255,255,255,0.08)", background: "#222226", display: "flex", alignItems: "center", gap: 12 }}>
                 <span style={{ fontSize: 24, opacity: 0.4 }}>📢</span>
                 <span style={{ fontSize: 13, color: "#94a3b8", fontStyle: "italic" }}>Aucune annonce active pour le moment.</span>
               </div>
@@ -2009,7 +2009,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
 
             {/* Formulaire création/édition */}
             {(!announcement || showAnnounceForm) && (
-              <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "24px", boxShadow: "0 2px 10px rgba(0,0,0,0.06)" }}>
+              <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "24px", boxShadow: "0 2px 10px rgba(0,0,0,0.06)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
                   <div style={{ width: 38, height: 38, borderRadius: 10, background: ls.grad, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, boxShadow: `0 4px 12px ${ls.border}40` }}>{ls.icon}</div>
                   <div>
@@ -2028,7 +2028,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                       return (
                         <button key={l} onClick={() => setAnnounceLevel(l)} style={{
                           flex: 1, padding: "10px 8px", borderRadius: 10, border: `2px solid ${active ? s.border : "rgba(255,255,255,0.08)"}`,
-                          background: active ? s.bg : "#1b2744", cursor: "pointer", transition: "all 0.15s",
+                          background: active ? s.bg : "#222226", cursor: "pointer", transition: "all 0.15s",
                           boxShadow: active ? `0 2px 12px ${s.border}30` : "none"
                         }}>
                           <div style={{ fontSize: 20, marginBottom: 4 }}>{s.icon}</div>
@@ -2046,7 +2046,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                 <div style={{ marginBottom: 20 }}>
                   <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#9aa6bd", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 8 }}>Message</label>
                   <textarea value={announceMsg} onChange={e => setAnnounceMsg(e.target.value)} placeholder="Rédigez votre annonce ici..."
-                    rows={4} style={{ width: "100%", padding: "12px 14px", borderRadius: 10, border: `1.5px solid ${announceMsg ? ls.border : "rgba(255,255,255,0.08)"}`, fontSize: 13, color: "#e2e8f0", resize: "vertical", outline: "none", boxSizing: "border-box", fontFamily: "'Outfit',sans-serif", lineHeight: 1.6, transition: "border 0.15s", background: announceMsg ? ls.bg : "#1b2744" }}
+                    rows={4} style={{ width: "100%", padding: "12px 14px", borderRadius: 10, border: `1.5px solid ${announceMsg ? ls.border : "rgba(255,255,255,0.08)"}`, fontSize: 13, color: "#e2e8f0", resize: "vertical", outline: "none", boxSizing: "border-box", fontFamily: "'Outfit',sans-serif", lineHeight: 1.6, transition: "border 0.15s", background: announceMsg ? ls.bg : "#222226" }}
                     onFocus={e => e.target.style.borderColor = ls.border}
                     onBlur={e => e.target.style.borderColor = announceMsg ? ls.border : "rgba(255,255,255,0.08)"} />
                   {announceMsg && (
@@ -2059,9 +2059,9 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                 {/* Boutons */}
                 <div style={{ display: "flex", gap: 10 }}>
                   {showAnnounceForm && <button onClick={() => setShowAnnounceForm(false)}
-                    style={{ flex: 1, padding: "11px", borderRadius: 10, border: "1.5px solid rgba(255,255,255,0.08)", background: "#1b2744", color: "#9aa6bd", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>Annuler</button>}
+                    style={{ flex: 1, padding: "11px", borderRadius: 10, border: "1.5px solid rgba(255,255,255,0.08)", background: "#222226", color: "#9aa6bd", cursor: "pointer", fontSize: 13, fontWeight: 600 }}>Annuler</button>}
                   <button onClick={handlePostAnnouncement} disabled={!announceMsg.trim()}
-                    style={{ flex: 3, padding: "11px", borderRadius: 10, border: "none", background: announceMsg.trim() ? ls.grad : "#1b2744", color: announceMsg.trim() ? "#fff" : "#94a3b8", cursor: announceMsg.trim() ? "pointer" : "default", fontSize: 13, fontWeight: 700, boxShadow: announceMsg.trim() ? `0 4px 16px ${ls.border}50` : "none", transition: "all 0.2s" }}>
+                    style={{ flex: 3, padding: "11px", borderRadius: 10, border: "none", background: announceMsg.trim() ? ls.grad : "#222226", color: announceMsg.trim() ? "#fff" : "#94a3b8", cursor: announceMsg.trim() ? "pointer" : "default", fontSize: 13, fontWeight: 700, boxShadow: announceMsg.trim() ? `0 4px 16px ${ls.border}50` : "none", transition: "all 0.2s" }}>
                     📢 {showAnnounceForm ? "Mettre à jour" : "Publier l'annonce"}
                   </button>
                 </div>
@@ -3506,7 +3506,7 @@ function PlanningApp({ currentUser, onLogout }) {
       {/* ══════════════════════════════════
            MAIN CONTENT AREA
       ══════════════════════════════════ */}
-      <main id="main-scroll" style={{ flex:1, overflow:"auto", background:"linear-gradient(180deg,rgba(6,8,24,0.5) 0%,rgba(10,14,34,0.35) 100%)" }}>
+      <main id="main-scroll" style={{ flex:1, overflow:"auto", background: view === "planning" ? "linear-gradient(180deg,rgba(6,8,24,0.5) 0%,rgba(10,14,34,0.35) 100%)" : "#18181b" }}>
 
         {/* ── BANDEAU ANNONCE ── */}
         {announcement && (() => {
@@ -4873,7 +4873,7 @@ function PlanningApp({ currentUser, onLogout }) {
                 }
 
                 return (
-                  <div style={{ background: "linear-gradient(145deg,#1b2744,#1f2c4a)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "16px 20px", marginBottom: 20, boxShadow: "0 4px 20px rgba(63,118,174,0.06), 0 1px 3px rgba(0,0,0,0.04)", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }} onClick={e => e.stopPropagation()}>
+                  <div style={{ background: "linear-gradient(145deg,#222226,#2a2a2f)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "16px 20px", marginBottom: 20, boxShadow: "0 4px 20px rgba(63,118,174,0.06), 0 1px 3px rgba(0,0,0,0.04)", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }} onClick={e => e.stopPropagation()}>
 
                     {/* ── Sélecteur agent (managers uniquement) ── */}
                     {isManager && (<>
@@ -4882,7 +4882,7 @@ function PlanningApp({ currentUser, onLogout }) {
                           <span style={{ width: 3, height: 11, background: "linear-gradient(180deg,#3F76AE,#5A92C8)", borderRadius: 2, display: "inline-block" }} /> Agent
                         </div>
                         <div onClick={() => { setStatsAgentDropOpen(p => !p); setStatsAgentSearch(""); }}
-                          style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 12, border: statsAgentDropOpen ? "1.5px solid #3F76AE" : "1.5px solid rgba(255,255,255,0.08)", background: statsAgentDropOpen ? "rgba(63,118,174,0.18)" : "#1b2744", cursor: "pointer", boxShadow: statsAgentDropOpen ? "0 0 0 4px rgba(63,118,174,0.1)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s ease", userSelect: "none", minWidth: 210 }}>
+                          style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", borderRadius: 12, border: statsAgentDropOpen ? "1.5px solid #3F76AE" : "1.5px solid rgba(255,255,255,0.08)", background: statsAgentDropOpen ? "rgba(63,118,174,0.18)" : "#222226", cursor: "pointer", boxShadow: statsAgentDropOpen ? "0 0 0 4px rgba(63,118,174,0.1)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s ease", userSelect: "none", minWidth: 210 }}>
                           {selAgent ? (<>
                             <div style={{ width: 24, height: 24, borderRadius: "50%", background: teamGradient(selAgent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0, boxShadow: "0 2px 6px rgba(0,0,0,0.15)" }}>{selAgent.avatar}</div>
                             <div style={{ flex: 1, minWidth: 0 }}>
@@ -4907,7 +4907,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                   <path d="M13 13l3.5 3.5" stroke="#7f8cab" strokeWidth="2" strokeLinecap="round" />
                                 </svg>
                                 <input autoFocus value={statsAgentSearch} onChange={e => setStatsAgentSearch(e.target.value)} placeholder="Rechercher un agent ou une équipe..."
-                                  style={{ width: "100%", padding: "9px 34px 9px 34px", border: "1.5px solid #c7d0e2", borderRadius: 10, background: "#e2e8f0", fontSize: 12, color: "#1f2c4a", outline: "none", boxSizing: "border-box", transition: "border-color 0.15s" }}
+                                  style={{ width: "100%", padding: "9px 34px 9px 34px", border: "1.5px solid #c7d0e2", borderRadius: 10, background: "#e2e8f0", fontSize: 12, color: "#2a2a2f", outline: "none", boxSizing: "border-box", transition: "border-color 0.15s" }}
                                   onFocus={e => e.target.style.borderColor = "#3F76AE"}
                                   onBlur={e => e.target.style.borderColor = "#c7d0e2"}
                                 />
@@ -4924,7 +4924,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                   onMouseLeave={e => { if (selectedAgentForStats) e.currentTarget.style.background = "none"; }}>
                                   <div style={{ width: 30, height: 30, borderRadius: "50%", background: teamGradient(currentUser.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>{currentUser.avatar}</div>
                                   <div style={{ flex: 1, textAlign: "left" }}>
-                                    <div style={{ fontSize: 11, fontWeight: 600, color: "#1f2c4a" }}>{currentUser.first_name} {currentUser.last_name}</div>
+                                    <div style={{ fontSize: 11, fontWeight: 600, color: "#2a2a2f" }}>{currentUser.first_name} {currentUser.last_name}</div>
                                     <div style={{ fontSize: 10, color: "#9aa6bd" }}>Mon profil</div>
                                   </div>
                                   {!selectedAgentForStats && <span style={{ color: "#3F76AE", fontSize: 13, fontWeight: 700 }}>✓</span>}
@@ -4937,7 +4937,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                   onMouseLeave={e => { if (selectedAgentForStats !== a.id) e.currentTarget.style.background = selectedAgentForStats === a.id ? "rgba(63,118,174,0.25)" : "none"; }}>
                                   <div style={{ width: 30, height: 30, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                                   <div style={{ flex: 1, textAlign: "left" }}>
-                                    <div style={{ fontSize: 12, fontWeight: 600, color: "#1f2c4a" }}>{a.name}</div>
+                                    <div style={{ fontSize: 12, fontWeight: 600, color: "#2a2a2f" }}>{a.name}</div>
                                     <div style={{ fontSize: 10, color: "#9aa6bd" }}>{a.team}</div>
                                   </div>
                                   {selectedAgentForStats === a.id && <span style={{ color: "#3F76AE", fontSize: 13, fontWeight: 700 }}>✓</span>}
@@ -4954,7 +4954,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                         onMouseLeave={e => { if (selectedAgentForStats !== a.id) e.currentTarget.style.background = selectedAgentForStats === a.id ? "rgba(63,118,174,0.25)" : "none"; }}>
                                         <div style={{ width: 30, height: 30, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                                         <div style={{ flex: 1, textAlign: "left" }}>
-                                          <div style={{ fontSize: 12, fontWeight: 600, color: "#1f2c4a" }}>{a.name}</div>
+                                          <div style={{ fontSize: 12, fontWeight: 600, color: "#2a2a2f" }}>{a.name}</div>
                                         </div>
                                         {selectedAgentForStats === a.id && <span style={{ color: "#3F76AE", fontSize: 13, fontWeight: 700 }}>✓</span>}
                                       </button>
@@ -4977,9 +4977,9 @@ function PlanningApp({ currentUser, onLogout }) {
                         <span style={{ width: 3, height: 11, background: "linear-gradient(180deg,#3F76AE,#5A92C8)", borderRadius: 2, display: "inline-block" }} /> Période
                       </div>
                       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <div style={{ display: "flex", alignItems: "center", background: "#1b2744", borderRadius: 12, border: !isYearMode ? "1.5px solid #3F76AE" : "1.5px solid rgba(255,255,255,0.08)", overflow: "visible", boxShadow: !isYearMode ? "0 2px 12px rgba(63,118,174,0.16)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s" }}>
+                        <div style={{ display: "flex", alignItems: "center", background: "#222226", borderRadius: 12, border: !isYearMode ? "1.5px solid #3F76AE" : "1.5px solid rgba(255,255,255,0.08)", overflow: "visible", boxShadow: !isYearMode ? "0 2px 12px rgba(63,118,174,0.16)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s" }}>
                           <button onClick={navPrev} title="Mois précédent"
-                            style={{ padding: "7px 11px", border: "none", borderRight: "1px solid #1f2c4a", background: "none", cursor: "pointer", color: !isYearMode ? "#3F76AE" : "#4a5678", fontSize: 15, fontWeight: 700, lineHeight: 1, userSelect: "none", borderRadius: "10px 0 0 10px", transition: "background 0.15s" }}
+                            style={{ padding: "7px 11px", border: "none", borderRight: "1px solid #2a2a2f", background: "none", cursor: "pointer", color: !isYearMode ? "#3F76AE" : "#4a5678", fontSize: 15, fontWeight: 700, lineHeight: 1, userSelect: "none", borderRadius: "10px 0 0 10px", transition: "background 0.15s" }}
                             onMouseEnter={e => { if (!isYearMode) e.currentTarget.style.background = "rgba(63,118,174,0.18)"; }}
                             onMouseLeave={e => e.currentTarget.style.background = "none"}>‹</button>
                           <div style={{ position: "relative" }} onClick={e => e.stopPropagation()}>
@@ -4995,7 +4995,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                 {yearsAvailable.map(yr => (
                                   <div key={yr}>
                                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px 9px", borderBottom: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", borderRadius: yr === yearsAvailable[0] ? "18px 18px 0 0" : 0 }}>
-                                      <span style={{ fontSize: 13, fontWeight: 800, color: "#1f2c4a" }}>{yr}</span>
+                                      <span style={{ fontSize: 13, fontWeight: 800, color: "#2a2a2f" }}>{yr}</span>
                                       <span style={{ fontSize: 9.5, color: "#9aa6bd", fontWeight: 600 }}>{Object.values(monthsWithLeaves).filter(x => x.year === yr).length} mois actifs</span>
                                     </div>
                                     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 5, padding: "11px 13px 13px" }}>
@@ -5024,7 +5024,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             )}
                           </div>
                           <button onClick={navNext} title="Mois suivant"
-                            style={{ padding: "7px 11px", border: "none", borderLeft: "1px solid #1f2c4a", background: "none", cursor: "pointer", color: !isYearMode ? "#3F76AE" : "#4a5678", fontSize: 15, fontWeight: 700, lineHeight: 1, userSelect: "none", borderRadius: "0 10px 10px 0", transition: "background 0.15s" }}
+                            style={{ padding: "7px 11px", border: "none", borderLeft: "1px solid #2a2a2f", background: "none", cursor: "pointer", color: !isYearMode ? "#3F76AE" : "#4a5678", fontSize: 15, fontWeight: 700, lineHeight: 1, userSelect: "none", borderRadius: "0 10px 10px 0", transition: "background 0.15s" }}
                             onMouseEnter={e => { if (!isYearMode) e.currentTarget.style.background = "rgba(63,118,174,0.18)"; }}
                             onMouseLeave={e => e.currentTarget.style.background = "none"}>›</button>
                         </div>
@@ -5035,9 +5035,9 @@ function PlanningApp({ currentUser, onLogout }) {
                         {/* ── Bouton Année ── */}
                         <button
                           onClick={() => { setStatsFilter(isYearMode ? "month" : "year"); setStatsPickerOpen(false); }}
-                          style={{ padding: "7px 14px", borderRadius: 11, border: isYearMode ? "1.5px solid #3F76AE" : "1.5px solid rgba(255,255,255,0.08)", background: isYearMode ? "linear-gradient(135deg,#3F76AE,#5A92C8)" : "#1b2744", color: isYearMode ? "#fff" : "#9aa6bd", cursor: "pointer", fontSize: 12, fontWeight: 700, boxShadow: isYearMode ? "0 4px 14px rgba(63,118,174,0.38)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s", whiteSpace: "nowrap", letterSpacing: "0.1px", display: "flex", alignItems: "center", gap: 6 }}
+                          style={{ padding: "7px 14px", borderRadius: 11, border: isYearMode ? "1.5px solid #3F76AE" : "1.5px solid rgba(255,255,255,0.08)", background: isYearMode ? "linear-gradient(135deg,#3F76AE,#5A92C8)" : "#222226", color: isYearMode ? "#fff" : "#9aa6bd", cursor: "pointer", fontSize: 12, fontWeight: 700, boxShadow: isYearMode ? "0 4px 14px rgba(63,118,174,0.38)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s", whiteSpace: "nowrap", letterSpacing: "0.1px", display: "flex", alignItems: "center", gap: 6 }}
                           onMouseEnter={e => { if (!isYearMode) { e.currentTarget.style.borderColor = "#3F76AE"; e.currentTarget.style.color = "#A9CCEC"; e.currentTarget.style.background = "rgba(63,118,174,0.18)"; } }}
-                          onMouseLeave={e => { if (!isYearMode) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#9aa6bd"; e.currentTarget.style.background = "#1b2744"; } }}>
+                          onMouseLeave={e => { if (!isYearMode) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#9aa6bd"; e.currentTarget.style.background = "#222226"; } }}>
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                           Année {navYear}
                         </button>
@@ -5051,7 +5051,7 @@ function PlanningApp({ currentUser, onLogout }) {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18 }}>
                 {loadingYearStats && (statsFilter === "year" || statsFilter === "custom") && (
                   <div style={{ gridColumn: "1 / -1", padding: 28, textAlign: "center" }}>
-                    <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "13px 20px", background: "linear-gradient(135deg,rgba(63,118,174,0.18),#1f2c4a)", border: "1px solid rgba(63,118,174,0.45)", borderRadius: 14, boxShadow: "0 4px 16px rgba(63,118,174,0.1)" }}>
+                    <div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "13px 20px", background: "linear-gradient(135deg,rgba(63,118,174,0.18),#2a2a2f)", border: "1px solid rgba(63,118,174,0.45)", borderRadius: 14, boxShadow: "0 4px 16px rgba(63,118,174,0.1)" }}>
                       <div style={{ width: 16, height: 16, border: "2.5px solid #3F76AE", borderTop: "2.5px solid transparent", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
                       <span style={{ fontSize: 12, color: "#A9CCEC", fontWeight: 600 }}>Chargement des statistiques de l'année…</span>
                     </div>
@@ -5082,13 +5082,13 @@ function PlanningApp({ currentUser, onLogout }) {
                     <>
                       {/* Bandeau agent si manager */}
                       {isManager && selectedAgentForStats && (
-                        <div style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 12, padding: "12px 18px", background: "linear-gradient(135deg,#1f2c4a,#1f2c4a)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, marginBottom: 4, boxShadow: "0 2px 10px rgba(0,0,0,0.03)" }}>
+                        <div style={{ gridColumn: "1 / -1", display: "flex", alignItems: "center", gap: 12, padding: "12px 18px", background: "linear-gradient(135deg,#2a2a2f,#2a2a2f)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, marginBottom: 4, boxShadow: "0 2px 10px rgba(0,0,0,0.03)" }}>
                           <div style={{ width: 32, height: 32, borderRadius: "50%", background: teamGradient(displayAgent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 11, fontWeight: 700, boxShadow: "0 2px 8px rgba(0,0,0,0.15)" }}>{displayAgent.avatar}</div>
                           <div>
                             <div style={{ fontSize: 13, fontWeight: 700, color: "#e2e8f0" }}>{displayAgent.name}</div>
                             <div style={{ fontSize: 11, color: "#7f8cab" }}>{displayAgent.team} · {periodLabel}</div>
                           </div>
-                          <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6, padding: "5px 12px", background: "#1b2744", borderRadius: 99, border: "1px solid rgba(255,255,255,0.08)" }}>
+                          <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6, padding: "5px 12px", background: "#222226", borderRadius: 99, border: "1px solid rgba(255,255,255,0.08)" }}>
                             <span style={{ fontSize: 14, fontWeight: 800, color: "#A9CCEC" }}>{totalDays.toLocaleString("fr-FR", { minimumFractionDigits: totalDays % 1 === 0 ? 0 : 1, maximumFractionDigits: 1 })}</span>
                             <span style={{ fontSize: 11, fontWeight: 600, color: "#7f8cab" }}>jours au total</span>
                           </div>
@@ -5613,7 +5613,7 @@ const STATUS_META = {
 };
 
 function RequestRow({ req, isManager, onApprove, onReject }) {
-  const meta = STATUS_META[req.status] || { label: req.status, dot: "#7f8cab", text: "#9aa6bd", bg: "#1f2c4a", border: "rgba(255,255,255,0.08)", icon: "●" };
+  const meta = STATUS_META[req.status] || { label: req.status, dot: "#7f8cab", text: "#9aa6bd", bg: "#2a2a2f", border: "rgba(255,255,255,0.08)", icon: "●" };
   const period = req.start === req.end ? formatDate(req.start) : `${formatDate(req.start)} – ${formatDate(req.end)}`;
   return (
     <div style={{ display: "grid", gridTemplateColumns: "42px 1fr auto", alignItems: "center", gap: 14, padding: "14px 20px", borderBottom: "1px solid rgba(255,255,255,0.08)", transition: "background 0.15s", animation: "slideInLeft2 0.4s ease-out forwards", opacity: 0 }}
@@ -5625,7 +5625,7 @@ function RequestRow({ req, isManager, onApprove, onReject }) {
       <div style={{ minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap", marginBottom: 4 }}>
           <span style={{ fontWeight: 700, fontSize: 13, color: "#e2e8f0" }}>{req.agentName}</span>
-          {req.agentTeam && <span style={{ fontSize: 10, color: "#9aa6bd", background: "#1f2c4a", padding: "2px 8px", borderRadius: 99, fontWeight: 600, border: "1px solid rgba(255,255,255,0.08)" }}>{req.agentTeam}</span>}
+          {req.agentTeam && <span style={{ fontSize: 10, color: "#9aa6bd", background: "#2a2a2f", padding: "2px 8px", borderRadius: 99, fontWeight: 600, border: "1px solid rgba(255,255,255,0.08)" }}>{req.agentTeam}</span>}
           <span style={{ display: "inline-flex", alignItems: "center", gap: 4, background: meta.bg, color: meta.text, border: `1px solid ${meta.border}`, borderRadius: 99, padding: "2px 9px", fontSize: 10, fontWeight: 800, letterSpacing: "0.3px", animation: req.status === "pending" ? "badgePulse 2s ease-in-out infinite" : "none" }}>
             <span style={{ fontSize: 11 }}>{meta.icon}</span>
             {meta.label}
@@ -5666,7 +5666,7 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
   const counts = { all: sourceList.length, pending: pending.length, approved: history.filter(r => r.status === "approved").length, rejected: history.filter(r => r.status === "rejected").length };
   return (
     <div style={{ padding: 24, maxWidth: 820, animation: "viewSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)" }}>
-      <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "12px 16px", marginBottom: 18, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+      <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "12px 16px", marginBottom: 18, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
         {/* Ligne 1 : filtres statut */}
         <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: isManager ? 10 : 0 }}>
           {[
@@ -5678,7 +5678,7 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
             <button key={f.id} onClick={() => setStatusFilter(f.id)} style={{
               padding: "6px 14px", borderRadius: 99,
               border: `1.5px solid ${statusFilter === f.id ? f.color : "rgba(255,255,255,0.08)"}`,
-              background: statusFilter === f.id ? f.bg : "#1b2744",
+              background: statusFilter === f.id ? f.bg : "#222226",
               color: statusFilter === f.id ? f.color : "#7f8cab",
               cursor: "pointer", fontSize: 12, fontWeight: statusFilter === f.id ? 700 : 500,
               boxShadow: statusFilter === f.id ? `0 2px 10px ${f.color}20` : "none",
@@ -5686,10 +5686,10 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
               letterSpacing: "0.2px"
             }}
               onMouseEnter={e => { if (statusFilter !== f.id) { e.currentTarget.style.borderColor = f.color; e.currentTarget.style.color = f.color; e.currentTarget.style.background = f.bg; } }}
-              onMouseLeave={e => { if (statusFilter !== f.id) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#7f8cab"; e.currentTarget.style.background = "#1b2744"; } }}>
+              onMouseLeave={e => { if (statusFilter !== f.id) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#7f8cab"; e.currentTarget.style.background = "#222226"; } }}>
               <span style={{ fontSize: 13 }}>{f.icon}</span>
               {f.label}
-              {counts[f.id] > 0 && <span style={{ background: statusFilter === f.id ? f.color : "#1f2c4a", color: statusFilter === f.id ? "#fff" : "#9aa6bd", borderRadius: 99, padding: "1px 7px", fontSize: 10, fontWeight: 800, minWidth: 18, textAlign: "center", animation: f.id === "pending" && counts[f.id] > 0 ? "badgePulse 2s ease-in-out infinite" : "none" }}>{counts[f.id]}</span>}
+              {counts[f.id] > 0 && <span style={{ background: statusFilter === f.id ? f.color : "#2a2a2f", color: statusFilter === f.id ? "#fff" : "#9aa6bd", borderRadius: 99, padding: "1px 7px", fontSize: 10, fontWeight: 800, minWidth: 18, textAlign: "center", animation: f.id === "pending" && counts[f.id] > 0 ? "badgePulse 2s ease-in-out infinite" : "none" }}>{counts[f.id]}</span>}
             </button>
           ))}
 
@@ -5740,7 +5740,7 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
         </div>
       )}
       {filtered.length === 0 ? (
-        <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "48px 0", textAlign: "center", color: "#7f8cab", fontSize: 13, boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
+        <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "48px 0", textAlign: "center", color: "#7f8cab", fontSize: 13, boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
           <div style={{ fontSize: 40, marginBottom: 12, opacity: 0.4 }}>📋</div>
           <div style={{ fontWeight: 600, color: "#9aa6bd" }}>Aucune demande</div>
           <div style={{ fontSize: 11, color: "#7f8cab", marginTop: 4 }}>Rien à afficher pour le moment</div>
@@ -5748,7 +5748,7 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
       ) : (
         <>
           {(statusFilter === "all" || statusFilter === "pending") && pending.length > 0 && (
-            <div style={{ background: "#1b2744", border: "1px solid rgba(245,158,11,0.3)", borderRadius: 14, overflow: "hidden", marginBottom: 14, boxShadow: "0 4px 16px rgba(245,158,11,0.1)" }}>
+            <div style={{ background: "#222226", border: "1px solid rgba(245,158,11,0.3)", borderRadius: 14, overflow: "hidden", marginBottom: 14, boxShadow: "0 4px 16px rgba(245,158,11,0.1)" }}>
               <div style={{ padding: "14px 20px", background: "linear-gradient(135deg,rgba(245,158,11,0.12),rgba(245,158,11,0.08))", borderBottom: "1px solid rgba(245,158,11,0.3)", display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#f59e0b,#fbbf24)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, boxShadow: "0 4px 10px rgba(245,158,11,0.35)", animation: "badgeBounce 1.5s ease-in-out infinite" }}>⏳</div>
                 <div>
@@ -5762,8 +5762,8 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
             </div>
           )}
           {showHistory && (statusFilter === "all" || statusFilter === "approved" || statusFilter === "rejected") && history.filter(r => statusFilter === "all" || r.status === statusFilter).length > 0 && (
-            <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-              <div style={{ padding: "14px 20px", background: "linear-gradient(135deg,#1f2c4a,#1f2c4a)", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", gap: 12 }}>
+            <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
+              <div style={{ padding: "14px 20px", background: "linear-gradient(135deg,#2a2a2f,#2a2a2f)", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#475569,#9aa6bd)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, boxShadow: "0 3px 8px rgba(71,85,105,0.25)" }}>📋</div>
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 800, color: "#c7d0e2" }}>Historique</div>
@@ -5836,12 +5836,12 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
     <div style={{ padding: 24, maxWidth: 860, animation: "viewFadeIn 0.4s cubic-bezier(0.34,1.56,0.64,1)" }}>
 
       {/* ── Filtres ── */}
-      <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, padding: "16px 20px", marginBottom: 20, boxShadow: "0 2px 12px rgba(0,0,0,0.06)", display: "flex", gap: 14, flexWrap: "wrap", alignItems: "flex-end" }}>
+      <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, padding: "16px 20px", marginBottom: 20, boxShadow: "0 2px 12px rgba(0,0,0,0.06)", display: "flex", gap: 14, flexWrap: "wrap", alignItems: "flex-end" }}>
 
         {/* Agent picker */}
         <div style={{ flex: "1 1 220px", position: "relative" }} onClick={e => e.stopPropagation()}>
           <label style={{ display: "block", fontSize: 10, fontWeight: 700, color: "#9aa6bd", textTransform: "uppercase", letterSpacing: "0.8px", marginBottom: 6 }}>Agent</label>
-          <div onClick={() => setSearchAgentDrop(p => !p)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${searchAgentDrop ? "#5A92C8" : "rgba(255,255,255,0.08)"}`, background: "#1b2744", cursor: "pointer", transition: "all 0.15s", boxShadow: searchAgentDrop ? "0 0 0 3px rgba(63,118,174,0.12)" : "none" }}>
+          <div onClick={() => setSearchAgentDrop(p => !p)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${searchAgentDrop ? "#5A92C8" : "rgba(255,255,255,0.08)"}`, background: "#222226", cursor: "pointer", transition: "all 0.15s", boxShadow: searchAgentDrop ? "0 0 0 3px rgba(63,118,174,0.12)" : "none" }}>
             {selAgent ? (
               <>
                 <div style={{ width: 22, height: 22, borderRadius: "50%", background: teamGradient(selAgent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0 }}>{selAgent.avatar}</div>
@@ -5856,7 +5856,7 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
           {searchAgentDrop && (
             <div style={{ position: "absolute", top: "calc(100% + 5px)", left: 0, right: 0, ...POPUP_SURFACE, borderRadius: 12, zIndex: 9999, overflow: "hidden", animation: "slideIn 0.15s ease" }}>
               <div style={{ padding: "8px 10px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-                <input autoFocus value={searchAgent} onChange={e => setSearchAgent(e.target.value)} placeholder="🔍 Rechercher..." style={{ width: "100%", padding: "6px 10px", borderRadius: 7, border: "1.5px solid rgba(255,255,255,0.15)", background: "#0f172a", color: "#f1f5f9", fontSize: 12, outline: "none", boxSizing: "border-box" }} />
+                <input autoFocus value={searchAgent} onChange={e => setSearchAgent(e.target.value)} placeholder="🔍 Rechercher..." style={{ width: "100%", padding: "6px 10px", borderRadius: 7, border: "1.5px solid rgba(255,255,255,0.15)", background: "#1c1c20", color: "#f1f5f9", fontSize: 12, outline: "none", boxSizing: "border-box" }} />
               </div>
               <div style={{ maxHeight: 220, overflowY: "auto" }}>
                 <button onClick={() => { setSelectedAgent(null); setSearchAgentDrop(false); setSearchAgent(""); }} style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "9px 12px", border: "none", background: !selectedAgent ? "rgba(63,118,174,0.2)" : "none", cursor: "pointer", color: "#f1f5f9", fontSize: 12 }}>Tous les agents</button>
@@ -5888,9 +5888,9 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
 
         {/* Reset */}
         {(selectedAgent || dateFrom || dateTo) && (
-          <button onClick={() => { setSelectedAgent(null); setDateFrom(""); setDateTo(""); }} style={{ alignSelf: "flex-end", padding: "9px 14px", borderRadius: 9, border: "1.5px solid rgba(255,255,255,0.08)", background: "#1b2744", color: "#9aa6bd", cursor: "pointer", fontSize: 12, fontWeight: 600, transition: "all 0.15s", flexShrink: 0 }}
-            onMouseEnter={e => { e.currentTarget.style.background = "#1b2744"; }}
-            onMouseLeave={e => { e.currentTarget.style.background = "#1b2744"; }}>
+          <button onClick={() => { setSelectedAgent(null); setDateFrom(""); setDateTo(""); }} style={{ alignSelf: "flex-end", padding: "9px 14px", borderRadius: 9, border: "1.5px solid rgba(255,255,255,0.08)", background: "#222226", color: "#9aa6bd", cursor: "pointer", fontSize: 12, fontWeight: 600, transition: "all 0.15s", flexShrink: 0 }}
+            onMouseEnter={e => { e.currentTarget.style.background = "#222226"; }}
+            onMouseLeave={e => { e.currentTarget.style.background = "#222226"; }}>
             ✕ Réinitialiser
           </button>
         )}
@@ -5909,8 +5909,8 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
       )}
 
       {/* ── Résultats ── */}
-      <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
-        <div style={{ padding: "12px 20px", background: "linear-gradient(135deg,#1b2744,#1b2744)", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", gap: 12 }}>
+      <div style={{ background: "#222226", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+        <div style={{ padding: "12px 20px", background: "linear-gradient(135deg,#222226,#222226)", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", gap: 12 }}>
           <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#3F76AE,#A9CCEC)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>🎯</div>
           <div>
             <div style={{ fontSize: 13, fontWeight: 800, color: "#A9CCEC" }}>Congés exceptionnels</div>
@@ -5927,7 +5927,7 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
         ) : (
           filtered.map((e, i) => (
             <div key={e.leaveId} style={{ display: "grid", gridTemplateColumns: "42px 1fr auto", alignItems: "center", gap: 14, padding: "13px 20px", borderBottom: i < filtered.length - 1 ? "1px solid rgba(255,255,255,0.08)" : "none", transition: "background 0.12s", animation: `slideInLeft2 0.4s cubic-bezier(0.34,1.56,0.64,1) ${i * 0.04}s both` }}
-              onMouseEnter={el => el.currentTarget.style.background = "#1b2744"}
+              onMouseEnter={el => el.currentTarget.style.background = "#222226"}
               onMouseLeave={el => el.currentTarget.style.background = "transparent"}>
               {/* Avatar */}
               <div style={{ width: 40, height: 40, borderRadius: "50%", background: teamGradient(e.agent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 13, fontWeight: 700, flexShrink: 0 }}>{e.agent.avatar}</div>
@@ -5935,7 +5935,7 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4, flexWrap: "wrap" }}>
                   <span style={{ fontWeight: 700, fontSize: 13, color: "#e2e8f0" }}>{e.agent.name}</span>
-                  {e.agent.team && <span style={{ fontSize: 10, color: "#9aa6bd", background: "#1b2744", padding: "2px 8px", borderRadius: 99, fontWeight: 600 }}>{e.agent.team}</span>}
+                  {e.agent.team && <span style={{ fontSize: 10, color: "#9aa6bd", background: "#222226", padding: "2px 8px", borderRadius: 99, fontWeight: 600 }}>{e.agent.team}</span>}
                   <span style={{ display: "inline-flex", alignItems: "center", gap: 5, background: e.color + "18", color: e.color, border: `1px solid ${e.color}35`, borderRadius: 99, padding: "2px 10px", fontSize: 11, fontWeight: 700 }}>
                     <div style={{ width: 8, height: 8, borderRadius: 2, background: e.color, flexShrink: 0 }} />
                     {e.label}
@@ -5954,9 +5954,9 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
                 </div>
               </div>
               {/* Delete */}
-              <button onClick={() => setConfirmDelete(e)} style={{ padding: "6px 12px", borderRadius: 8, border: "1.5px solid rgba(229,25,25,0.35)", background: "#1b2744", color: "#ef4444", cursor: "pointer", fontSize: 12, fontWeight: 700, transition: "all 0.15s", flexShrink: 0 }}
+              <button onClick={() => setConfirmDelete(e)} style={{ padding: "6px 12px", borderRadius: 8, border: "1.5px solid rgba(229,25,25,0.35)", background: "#222226", color: "#ef4444", cursor: "pointer", fontSize: 12, fontWeight: 700, transition: "all 0.15s", flexShrink: 0 }}
                 onMouseEnter={el => { el.currentTarget.style.background = "#ef4444"; el.currentTarget.style.color = "#fff"; }}
-                onMouseLeave={el => { el.currentTarget.style.background = "#1b2744"; el.currentTarget.style.color = "#ef4444"; }}>
+                onMouseLeave={el => { el.currentTarget.style.background = "#222226"; el.currentTarget.style.color = "#ef4444"; }}>
                 🗑
               </button>
             </div>
@@ -5967,7 +5967,7 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
       {/* Confirm delete modal */}
       {confirmDelete && (
         <div onClick={() => setConfirmDelete(null)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 9999, backdropFilter: "blur(6px)", animation: "fadeIn 0.2s ease" }}>
-          <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#0f172a,#1e293b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "28px 28px 22px", width: 380, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "popIn 0.3s cubic-bezier(0.34,1.56,0.64,1)" }}>
+          <div onClick={e => e.stopPropagation()} style={{ background: "linear-gradient(145deg,#1c1c20,#26262b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 18, padding: "28px 28px 22px", width: 380, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", animation: "popIn 0.3s cubic-bezier(0.34,1.56,0.64,1)" }}>
             <div style={{ fontSize: 15, fontWeight: 800, color: "#f1f5f9", marginBottom: 8 }}>🗑 Supprimer ce congé ?</div>
             <div style={{ fontSize: 13, color: "#9aa6bd", marginBottom: 20, lineHeight: 1.5 }}>
               Congé <strong style={{ color: confirmDelete.color }}>{confirmDelete.label}</strong> de <strong style={{ color: "#f1f5f9" }}>{confirmDelete.agent.name}</strong><br />
