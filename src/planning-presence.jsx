@@ -877,131 +877,13 @@ function LoginPage({ onLogin }) {
         }} />
       ))}
 
-      <div style={{ width: "100%", maxWidth: "960px", padding: "20px 40px", position: "relative", zIndex: 10, display: "flex", alignItems: "center", gap: 0, minHeight: "100vh" }}>
-
-        {/* COLONNE GAUCHE — Illustration */}
-        <div style={{ flex: "0 0 45%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "40px 48px 40px 0", borderRight: "1px solid rgba(165,180,252,0.1)", minHeight: "60vh" }}>
-
-          {/* En-tête + Illustration */}
-          <div style={{ marginBottom: "28px", textAlign: "center", animation: "slideInUp 0.7s ease both" }}>
-
-            {/* Illustration SVG */}
-            <div style={{ display: "inline-block", animation: "floatIllus 5s ease-in-out infinite", marginBottom: 32, filter: "drop-shadow(0 20px 50px rgba(99,102,241,0.4))" }}>
-              <svg width="280" height="195" viewBox="0 0 240 165" fill="none" xmlns="http://www.w3.org/2000/svg">
-
-                {/* ── CALENDRIER ── */}
-                {/* Ombre portée calendrier */}
-                <ellipse cx="110" cy="152" rx="65" ry="7" fill="rgba(0,0,0,0.25)" />
-                {/* Corps */}
-                <rect x="48" y="30" width="114" height="112" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(99,102,241,0.6)" strokeWidth="2" />
-                <rect x="48" y="30" width="114" height="112" rx="10" fill="url(#calGrad)" />
-                {/* En-tête calendrier */}
-                <rect x="48" y="30" width="114" height="28" rx="10" fill="rgba(99,102,241,0.75)" />
-                <rect x="48" y="44" width="114" height="14" fill="rgba(99,102,241,0.75)" />
-                {/* Anneaux calendrier */}
-                <rect x="75" y="22" width="8" height="16" rx="4" fill="rgba(99,102,241,0.9)" />
-                <rect x="127" y="22" width="8" height="16" rx="4" fill="rgba(99,102,241,0.9)" />
-                {/* Texte mois */}
-                {/* Jour de la semaine */}
-                <text x="110" y="42" textAnchor="middle" fontSize="7.5" fontWeight="400" fill="rgba(255,255,255,0.7)" fontFamily="'Space Grotesk', sans-serif" letterSpacing="2.5">{new Date().toLocaleDateString("fr-FR", { weekday: "long" }).toUpperCase()}</text>
-                {/* Jour numéro + mois */}
-                <text x="110" y="52" textAnchor="middle" fontSize="10" fontWeight="700" fill="rgba(255,255,255,0.98)" fontFamily="'Space Grotesk', sans-serif" letterSpacing="1">{new Date().getDate() + " " + new Date().toLocaleDateString("fr-FR", { month: "long" }).toUpperCase() + " " + new Date().getFullYear()}</text>
-
-                {/* Grille jours */}
-                {/* Ligne 1 */}
-                <rect x="56" y="66" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="74" y="66" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="92" y="66" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="110" y="66" width="14" height="14" rx="3" fill="rgba(99,102,241,0.5)" />
-                <rect x="128" y="66" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="146" y="66" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                {/* Croix rouge l1 */}
-                <line x1="58" y1="68" x2="68" y2="78" stroke="rgba(239,68,68,0.8)" strokeWidth="2" strokeLinecap="round" />
-                <line x1="68" y1="68" x2="58" y2="78" stroke="rgba(239,68,68,0.8)" strokeWidth="2" strokeLinecap="round" />
-                <line x1="94" y1="68" x2="104" y2="78" stroke="rgba(239,68,68,0.8)" strokeWidth="2" strokeLinecap="round" />
-                <line x1="104" y1="68" x2="94" y2="78" stroke="rgba(239,68,68,0.8)" strokeWidth="2" strokeLinecap="round" />
-                <circle cx="135" cy="73" r="5" fill="rgba(99,102,241,0.7)" style={{ animation: "markPop 2.5s ease-in-out infinite", animationDelay: "0.3s" }} />
-                {/* Ligne 2 */}
-                <rect x="56" y="84" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="74" y="84" width="14" height="14" rx="3" fill="rgba(6,182,212,0.35)" />
-                <rect x="92" y="84" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="110" y="84" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="128" y="84" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="146" y="84" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <line x1="130" y1="86" x2="140" y2="96" stroke="rgba(239,68,68,0.8)" strokeWidth="2" strokeLinecap="round" />
-                <line x1="140" y1="86" x2="130" y2="96" stroke="rgba(239,68,68,0.8)" strokeWidth="2" strokeLinecap="round" />
-                {/* Ligne 3 */}
-                <rect x="56" y="102" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="74" y="102" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="92" y="102" width="14" height="14" rx="3" fill="rgba(245,158,11,0.5)" />
-                <rect x="110" y="102" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="128" y="102" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="146" y="102" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <circle cx="81" cy="109" r="5" fill="rgba(6,182,212,0.8)" style={{ animation: "markPop 2.5s ease-in-out infinite", animationDelay: "1s" }} />
-                <line x1="58" y1="104" x2="68" y2="114" stroke="rgba(239,68,68,0.8)" strokeWidth="2" strokeLinecap="round" />
-                <line x1="68" y1="104" x2="58" y2="114" stroke="rgba(239,68,68,0.8)" strokeWidth="2" strokeLinecap="round" />
-                {/* Ligne 4 */}
-                <rect x="56" y="120" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="74" y="120" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="92" y="120" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <rect x="110" y="120" width="14" height="14" rx="3" fill="rgba(99,102,241,0.5)" />
-                <rect x="128" y="120" width="14" height="14" rx="3" fill="rgba(255,255,255,0.06)" />
-                <circle cx="146" cy="121" r="5" fill="rgba(245,158,11,0.8)" style={{ animation: "markPop 2.5s ease-in-out infinite", animationDelay: "1.7s" }} />
-
-                {/* ── RÉVEIL (animation ring) ── */}
-                <g style={{ transformOrigin: "34px 98px", animation: "clockRing 4s ease-in-out infinite", animationDelay: "2s" }}>
-                  {/* Ombre */}
-                  <ellipse cx="34" cy="118" rx="20" ry="4" fill="rgba(0,0,0,0.2)" />
-                  {/* Clochettes */}
-                  <g style={{ animation: "bellBounce 0.2s ease-in-out infinite", animationDelay: "2s" }}>
-                    <circle cx="18" cy="82" r="5" fill="rgba(99,102,241,0.8)" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-                    <circle cx="50" cy="82" r="5" fill="rgba(99,102,241,0.8)" stroke="rgba(255,255,255,0.2)" strokeWidth="1" />
-                    {/* Marteaux */}
-                    <rect x="13" y="84" width="5" height="3" rx="1.5" fill="rgba(165,180,252,0.9)" transform="rotate(-20,13,84)" />
-                    <rect x="50" y="84" width="5" height="3" rx="1.5" fill="rgba(165,180,252,0.9)" transform="rotate(20,50,84)" />
-                  </g>
-                  {/* Corps réveil */}
-                  <circle cx="34" cy="100" r="22" fill="rgba(30,41,59,0.9)" stroke="rgba(99,102,241,0.7)" strokeWidth="2.5" />
-                  <circle cx="34" cy="100" r="18" fill="rgba(15,23,42,0.95)" stroke="rgba(99,102,241,0.3)" strokeWidth="1" />
-                  {/* Graduations */}
-                  {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg, i) => {
-                    const r1 = i % 3 === 0 ? 14 : 15.5, r2 = 17;
-                    const rad = (deg - 90) * Math.PI / 180;
-                    return <line key={deg} x1={34 + r1 * Math.cos(rad)} y1={100 + r1 * Math.sin(rad)} x2={34 + r2 * Math.cos(rad)} y2={100 + r2 * Math.sin(rad)} stroke={i % 3 === 0 ? "rgba(165,180,252,0.8)" : "rgba(148,163,184,0.3)"} strokeWidth={i % 3 === 0 ? 1.5 : 1} />;
-                  })}
-                  {/* Aiguille minutes */}
-                  <line x1="34" y1="100" x2="34" y2="86" stroke="rgba(165,180,252,0.95)" strokeWidth="1.5" strokeLinecap="round" style={{ transformOrigin: "34px 100px", animation: "handTickMin 60s linear infinite" }} />
-                  {/* Aiguille heures */}
-                  <line x1="34" y1="100" x2="40" y2="94" stroke="rgba(255,255,255,0.9)" strokeWidth="2" strokeLinecap="round" style={{ transformOrigin: "34px 100px", animation: "handTick 12s linear infinite" }} />
-                  {/* Aiguille secondes */}
-                  <line x1="34" y1="104" x2="34" y2="85" stroke="rgba(239,68,68,0.9)" strokeWidth="1" strokeLinecap="round" style={{ transformOrigin: "34px 100px", animation: "handTick 1s linear infinite" }} />
-                  {/* Centre */}
-                  <circle cx="34" cy="100" r="2.5" fill="rgba(239,68,68,0.9)" />
-                  {/* Pied */}
-                  <path d="M26,120 Q34,124 42,120" stroke="rgba(99,102,241,0.7)" strokeWidth="2" fill="none" strokeLinecap="round" />
-                </g>
-
-
-
-                {/* Lignes ondulées décoratives (traits de texte) */}
-                <line x1="56" y1="57" x2="90" y2="57" stroke="rgba(165,180,252,0.4)" strokeWidth="1.5" strokeLinecap="round" />
-                <line x1="56" y1="61" x2="78" y2="61" stroke="rgba(165,180,252,0.25)" strokeWidth="1" strokeLinecap="round" />
-
-                {/* Dégradé fond calendrier */}
-                <defs>
-                  <linearGradient id="calGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="rgba(15,23,42,0.85)" />
-                    <stop offset="100%" stopColor="rgba(30,41,59,0.7)" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-
-            <h1 style={{
+      <div style={{ width: "100%", maxWidth: 440, padding: "32px 16px", position: "relative", zIndex: 10, boxSizing: "border-box" }}>
+        <div style={{ animation: "slideInUp 0.6s ease both" }}>
+          <h1 style={{
               fontFamily: "'Space Grotesk', sans-serif",
               fontSize: "52px",
               fontWeight: "800",
-              margin: "0 0 10px",
+              margin: "0 0 28px", textAlign: "center",
               letterSpacing: "-3px",
               background: "linear-gradient(135deg, #ffffff 0%, #e0e7ff 40%, #a5b4fc 70%, #818cf8 100%)",
               WebkitBackgroundClip: "text",
@@ -1010,23 +892,7 @@ function LoginPage({ onLogin }) {
               filter: "drop-shadow(0 0 20px rgba(165,180,252,0.4))",
               lineHeight: 1.1
             }}>Planning</h1>
-            <p style={{ margin: "10px 0 0", animation: "slideInUp 0.7s ease 0.15s both", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-              <span style={{ display: "inline-block", width: 28, height: 1, background: "linear-gradient(90deg,transparent,rgba(165,180,252,0.5))" }} />
-              <span style={{ color: "rgba(165,180,252,0.7)", fontSize: "12px", fontWeight: 500, letterSpacing: "2px", textTransform: "uppercase", fontFamily: "'Space Grotesk', sans-serif" }}>Présences & Congés</span>
-              <span style={{ display: "inline-block", width: 28, height: 1, background: "linear-gradient(90deg,rgba(165,180,252,0.5),transparent)" }} />
-            </p>
-          </div>
-
-        </div>{/* fin colonne gauche */}
-
-        {/* COLONNE DROITE — Formulaire */}
-        <div style={{ flex: "0 0 55%", padding: "40px 0 40px 48px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-
-          {/* Titre colonne droite */}
-          <div style={{ marginBottom: 28, animation: "slideInUp 0.6s ease both" }}>
-            <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 26, fontWeight: 800, color: "#fff", margin: "0 0 6px", letterSpacing: "-0.5px" }}>Bienvenue 👋</h2>
-            <p style={{ fontSize: 13, color: "rgba(148,163,184,0.7)", margin: 0 }}>Connectez-vous pour accéder à votre espace</p>
-          </div>
+        </div>
 
           {/* Formulaire */}
           <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(165,180,252,0.15)", borderRadius: "28px", padding: "40px 36px 32px", backdropFilter: "blur(32px)", animation: "slideInUp 0.7s ease 0.25s both, glowPulse 4s ease-in-out infinite", boxShadow: "0 0 0 1px rgba(255,255,255,0.04) inset" }}>
@@ -1095,8 +961,6 @@ function LoginPage({ onLogin }) {
               ) : "Se connecter →"}
             </button>
           </div>
-
-        </div>{/* fin colonne droite */}
 
       </div>
     </div>
