@@ -452,11 +452,11 @@ const GLOBAL_STYLE = `
   .btn-conge-expand {
     display: flex; align-items: center; justify-content: flex-start;
     width: 32px; height: 32px; padding: 0 9px;
-    background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-light));
+    background: linear-gradient(135deg, #3F76AE, #5A92C8);
     color: white; border: none; border-radius: var(--r-full);
     cursor: pointer; overflow: hidden;
     transition: width 0.32s var(--ease-spring), box-shadow 0.2s ease;
-    box-shadow: var(--shadow-brand); flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(63,118,174,0.35); flex-shrink: 0;
   }
   .btn-conge-expand svg { flex-shrink: 0; width: 14px; height: 14px; }
   .btn-conge-expand .btn-label {
@@ -464,7 +464,7 @@ const GLOBAL_STYLE = `
     white-space: nowrap; opacity: 0;
     transition: opacity 0.15s ease-out 0.1s; margin-left: 7px;
   }
-  .btn-conge-expand:hover { width: 178px; box-shadow: var(--shadow-brand-lg); }
+  .btn-conge-expand:hover { width: 178px; box-shadow: 0 8px 22px rgba(63,118,174,0.4); }
   .btn-conge-expand:hover .btn-label { opacity: 1; }
 
   /* ═══════════════════════════════════════════════
@@ -3712,12 +3712,12 @@ function PlanningApp({ currentUser, onLogout }) {
                 </div>
                 {/* Navigation date */}
                 <div style={{ display: "flex", alignItems: "center", gap: 2, position: "relative" }}>
-                  <button onClick={() => { if (planView === "month") { if (month === 0) { setMonth(11); setYear(y => y - 1); } else setMonth(m => m - 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() - 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#10192d", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(99,102,241,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#10192d"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)"; }}>‹</button>
-                  <button onClick={() => setShowMonthPicker(p => !p)} style={{ background: "#1b2744", border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`, cursor: "pointer", padding: "5px 12px", fontSize: 13, fontWeight: 700, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "#a5b4fc", minWidth: planView === "month" ? 130 : 180, textAlign: "center", borderRadius: 8, transition: "all 0.15s", boxShadow: filterMode === "presence" ? "0 1px 6px rgba(13,148,136,0.2)" : filterMode === "astreinte" ? "0 1px 6px rgba(245,158,11,0.2)" : "0 1px 6px rgba(99,102,241,0.2)" }}
-                    onMouseEnter={e => { e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(99,102,241,0.18)"; }} onMouseLeave={e => { e.currentTarget.style.background = "#1b2744"; }}>
+                  <button onClick={() => { if (planView === "month") { if (month === 0) { setMonth(11); setYear(y => y - 1); } else setMonth(m => m - 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() - 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#10192d", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#10192d"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)"; }}>‹</button>
+                  <button onClick={() => setShowMonthPicker(p => !p)} style={{ background: "#1b2744", border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, cursor: "pointer", padding: "5px 12px", fontSize: 13, fontWeight: 700, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "#A9CCEC", minWidth: planView === "month" ? 130 : 180, textAlign: "center", borderRadius: 8, transition: "all 0.15s", boxShadow: filterMode === "presence" ? "0 1px 6px rgba(13,148,136,0.2)" : filterMode === "astreinte" ? "0 1px 6px rgba(245,158,11,0.2)" : "0 1px 6px rgba(63,118,174,0.2)" }}
+                    onMouseEnter={e => { e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; }} onMouseLeave={e => { e.currentTarget.style.background = "#1b2744"; }}>
                     {planView === "month" ? `${MONTHS_FR[month]} ${year}` : weekLabel()} <span style={{ fontSize: 9, color: "#94a3b8" }}>▾</span>
                   </button>
-                  <button onClick={() => { if (planView === "month") { if (month === 11) { setMonth(0); setYear(y => y + 1); } else setMonth(m => m + 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() + 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#10192d", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(99,102,241,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#10192d"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)"; }}>›</button>
+                  <button onClick={() => { if (planView === "month") { if (month === 11) { setMonth(0); setYear(y => y + 1); } else setMonth(m => m + 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() + 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "#10192d", border: "1px solid rgba(255,255,255,0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "#10192d"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)"; }}>›</button>
                   {showMonthPicker && (
                     <div style={{ position: "absolute", top: "calc(100% + 6px)", left: "50%", transform: "translateX(-50%)", ...POPUP_SURFACE, borderRadius: 14, zIndex: 9999, padding: 12, width: 250, animation: "slideIn 0.18s cubic-bezier(0.34,1.56,0.64,1)" }}>
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10, paddingBottom: 8, borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
@@ -3732,13 +3732,13 @@ function PlanningApp({ currentUser, onLogout }) {
                           return (
                             <button key={m_idx} onClick={() => { setMonth(m_idx); setShowMonthPicker(false); }} style={{
                               padding: "7px 4px", borderRadius: 8, border: "none",
-                              background: isCurrent ? "linear-gradient(135deg,#6366f1,#818cf8)" : isNow ? "rgba(99,102,241,0.2)" : "transparent",
-                              color: isCurrent ? "#fff" : isNow ? "#a5b4fc" : "#4a5878",
+                              background: isCurrent ? "linear-gradient(135deg,#3F76AE,#5A92C8)" : isNow ? "rgba(63,118,174,0.2)" : "transparent",
+                              color: isCurrent ? "#fff" : isNow ? "#A9CCEC" : "#4a5878",
                               cursor: "pointer", fontSize: 11, fontWeight: isCurrent || isNow ? 700 : 400,
                               transition: "background 0.1s"
                             }}
                               onMouseEnter={e => { if (!isCurrent) e.target.style.background = "rgba(255,255,255,0.08)"; }}
-                              onMouseLeave={e => { if (!isCurrent) e.target.style.background = isNow ? "rgba(99,102,241,0.2)" : "transparent"; }}>
+                              onMouseLeave={e => { if (!isCurrent) e.target.style.background = isNow ? "rgba(63,118,174,0.2)" : "transparent"; }}>
                               {m_label.slice(0, 3)}
                             </button>
                           );
@@ -3747,7 +3747,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     </div>
                   )}
                 </div>
-                <button onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth()); setWeekAnchor(new Date(now.getFullYear(), now.getMonth(), now.getDate())); }} style={{ padding: "2px 10px", borderRadius: 7, border: `1.5px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"}`, background: filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(99,102,241,0.18)", cursor: "pointer", fontSize: 11, fontWeight: 600, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "#a5b4fc", transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#6366f1"; e.currentTarget.style.background = c; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { const bg = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(99,102,241,0.18)"; const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#6366f1"; e.currentTarget.style.background = bg; e.currentTarget.style.color = c; }}>Aujourd'hui</button>
+                <button onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth()); setWeekAnchor(new Date(now.getFullYear(), now.getMonth(), now.getDate())); }} style={{ padding: "2px 10px", borderRadius: 7, border: `1.5px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, background: filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)", cursor: "pointer", fontSize: 11, fontWeight: 600, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "#A9CCEC", transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = c; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { const bg = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#3F76AE"; e.currentTarget.style.background = bg; e.currentTarget.style.color = c; }}>Aujourd'hui</button>
 
                 {/* Filtres équipe - masqués en mode astreinte */}
                 {filterMode !== "astreinte" && filterMode === "all" && (
@@ -3786,7 +3786,7 @@ function PlanningApp({ currentUser, onLogout }) {
                 <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
                   {allTeams.map(t => {
                     const on = filterTeam === t;
-                    const acc = t === "Tous" ? "#6366f1" : teamPalette(t).accent;
+                    const acc = t === "Tous" ? "#3F76AE" : teamPalette(t).accent;
                     return (
                       <button key={t} onClick={() => setFilterTeam(t)} style={{
                         padding: "5px 14px", borderRadius: 99, border: "1.5px solid",
