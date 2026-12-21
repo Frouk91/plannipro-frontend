@@ -3128,8 +3128,6 @@ function PlanningApp({ currentUser, onLogout }) {
       `}</style>
 
       {/* Auroras */}
-      <div style={{ position: "absolute", top: "-20%", left: "-15%", width: "60vw", height: "60vw", background: "radial-gradient(ellipse,rgba(99,102,241,0.3) 0%,transparent 65%)", borderRadius: "50%", filter: "blur(60px)", animation: "auroraL 16s ease-in-out infinite" }} />
-      <div style={{ position: "absolute", bottom: "-20%", right: "-15%", width: "55vw", height: "55vw", background: "radial-gradient(ellipse,rgba(6,182,212,0.22) 0%,transparent 65%)", borderRadius: "50%", filter: "blur(70px)", animation: "auroraR 20s ease-in-out infinite" }} />
       {/* Grille */}
 
       <div style={{ textAlign: "center", position: "relative", zIndex: 10, animation: "fadeUp 0.7s ease both" }}>
@@ -3205,9 +3203,6 @@ function PlanningApp({ currentUser, onLogout }) {
       <PlanningTooltip />
 
       {/* ── Background ambiance ── */}
-      <div style={{ position:"fixed", top:"-30%", left:"-20%", width:"65vw", height:"65vw", background:"radial-gradient(ellipse,rgba(99,102,241,0.14) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(80px)", pointerEvents:"none", zIndex:0 }} />
-      <div style={{ position:"fixed", bottom:"-25%", right:"-15%", width:"55vw", height:"55vw", background:"radial-gradient(ellipse,rgba(6,182,212,0.09) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(90px)", pointerEvents:"none", zIndex:0 }} />
-      <div style={{ position:"fixed", top:"35%", right:"8%", width:"30vw", height:"30vw", background:"radial-gradient(ellipse,rgba(139,92,246,0.07) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(70px)", pointerEvents:"none", zIndex:0 }} />
 
       {/* ── TOAST NOTIFICATION ── */}
       {notification && (
@@ -3355,7 +3350,6 @@ function PlanningApp({ currentUser, onLogout }) {
         position: "relative", zIndex: 20,
       }}>
         {/* Subtle inner glow top */}
-        <div style={{ position:"absolute", top:0, left:0, right:0, height:180, background:"radial-gradient(ellipse at 50% 0%, rgba(99,102,241,0.1) 0%, transparent 70%)", pointerEvents:"none" }} />
 
         {/* ── LOGO ── */}
         <div style={{ padding: "22px 20px 18px", borderBottom: "1px solid rgba(255,255,255,0.06)", position:"relative" }}>
