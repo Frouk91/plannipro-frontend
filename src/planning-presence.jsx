@@ -3131,7 +3131,6 @@ function PlanningApp({ currentUser, onLogout }) {
       <div style={{ position: "absolute", top: "-20%", left: "-15%", width: "60vw", height: "60vw", background: "radial-gradient(ellipse,rgba(99,102,241,0.3) 0%,transparent 65%)", borderRadius: "50%", filter: "blur(60px)", animation: "auroraL 16s ease-in-out infinite" }} />
       <div style={{ position: "absolute", bottom: "-20%", right: "-15%", width: "55vw", height: "55vw", background: "radial-gradient(ellipse,rgba(6,182,212,0.22) 0%,transparent 65%)", borderRadius: "50%", filter: "blur(70px)", animation: "auroraR 20s ease-in-out infinite" }} />
       {/* Grille */}
-      <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px)", backgroundSize: "48px 48px" }} />
 
       <div style={{ textAlign: "center", position: "relative", zIndex: 10, animation: "fadeUp 0.7s ease both" }}>
 
@@ -3209,7 +3208,6 @@ function PlanningApp({ currentUser, onLogout }) {
       <div style={{ position:"fixed", top:"-30%", left:"-20%", width:"65vw", height:"65vw", background:"radial-gradient(ellipse,rgba(99,102,241,0.14) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(80px)", pointerEvents:"none", zIndex:0 }} />
       <div style={{ position:"fixed", bottom:"-25%", right:"-15%", width:"55vw", height:"55vw", background:"radial-gradient(ellipse,rgba(6,182,212,0.09) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(90px)", pointerEvents:"none", zIndex:0 }} />
       <div style={{ position:"fixed", top:"35%", right:"8%", width:"30vw", height:"30vw", background:"radial-gradient(ellipse,rgba(139,92,246,0.07) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(70px)", pointerEvents:"none", zIndex:0 }} />
-      <div style={{ position:"fixed", inset:0, backgroundImage:"linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px)", backgroundSize:"52px 52px", pointerEvents:"none", zIndex:0 }} />
 
       {/* ── TOAST NOTIFICATION ── */}
       {notification && (
