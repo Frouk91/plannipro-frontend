@@ -2170,13 +2170,13 @@ function MiniCalendarPicker({ value, onChange, minDate }) {
             <button key={i} onClick={() => !isDisabled && onChange(dateStr)}
               style={{
                 width: "100%", aspectRatio: "1", borderRadius: 8, border: "none", cursor: isDisabled ? "not-allowed" : "pointer", fontSize: 12, fontWeight: isSelected ? 700 : 400,
-                background: isSelected ? "#6366f1" : isToday ? "rgba(99,102,241,0.2)" : "transparent",
+                background: isSelected ? "#3F76AE" : isToday ? "rgba(63,118,174,0.2)" : "transparent",
                 color: isDisabled ? "#334155" : isSelected ? "#fff" : isWe ? "#475569" : "#e2e8f0",
-                outline: isToday && !isSelected ? "1.5px solid #6366f1" : "none",
+                outline: isToday && !isSelected ? "1.5px solid #3F76AE" : "none",
                 transition: "all 0.1s"
               }}
               onMouseEnter={e => { if (!isDisabled && !isSelected) e.currentTarget.style.background = "rgba(255,255,255,0.08)"; }}
-              onMouseLeave={e => { if (!isSelected) e.currentTarget.style.background = isToday ? "rgba(99,102,241,0.2)" : "transparent"; }}>
+              onMouseLeave={e => { if (!isSelected) e.currentTarget.style.background = isToday ? "rgba(63,118,174,0.2)" : "transparent"; }}>
               {d}
             </button>
           );
@@ -2184,7 +2184,7 @@ function MiniCalendarPicker({ value, onChange, minDate }) {
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", marginTop: 10, paddingTop: 8, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
         <button onClick={() => onChange("")} style={{ fontSize: 11, color: "#475569", background: "none", border: "none", cursor: "pointer", padding: "2px 6px", borderRadius: 6 }}>Effacer</button>
-        <button onClick={() => onChange(fmt(today.getFullYear(), today.getMonth(), today.getDate()))} style={{ fontSize: 11, color: "#818cf8", background: "none", border: "none", cursor: "pointer", fontWeight: 600, padding: "2px 6px", borderRadius: 6 }}>Aujourd'hui</button>
+        <button onClick={() => onChange(fmt(today.getFullYear(), today.getMonth(), today.getDate()))} style={{ fontSize: 11, color: "#5A92C8", background: "none", border: "none", cursor: "pointer", fontWeight: 600, padding: "2px 6px", borderRadius: 6 }}>Aujourd'hui</button>
       </div>
     </div>
   );
@@ -5360,7 +5360,7 @@ function PlanningApp({ currentUser, onLogout }) {
             <>
               <div onClick={() => setAddLeaveModal(false)} style={{ position: "fixed", inset: 0, background: "rgba(2,6,23,0.75)", zIndex: 99998, backdropFilter: "blur(6px)" }} />
               <div onClick={e => e.stopPropagation()} style={{ position: "fixed", top: "50%", left: "50%", background: "linear-gradient(145deg,#0f172a,#1e293b)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 20, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", zIndex: 99999, width: 440, maxWidth: "95vw", animation: "modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards" }}>
-                <div className="modal-header">
+                <div className="modal-header" style={{ background: "transparent", color: "#e2e8f0", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                     <div>
                       <div style={{ fontSize: 16, fontWeight: 800, marginBottom: 2 }}>📅 Poser un congé</div>
@@ -5375,7 +5375,7 @@ function PlanningApp({ currentUser, onLogout }) {
                       <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#475569", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 6 }}>Agent</label>
                       <div style={{ position: "relative" }} onClick={e => e.stopPropagation()}>
                         <div onClick={() => { setAlShowAgentDrop(p => !p); setAlSearchQuery(""); }}
-                          style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 12px", borderRadius: 9, border: "`1.5px solid ${alShowAgentDrop ? \"#6366f1\" : \"rgba(255,255,255,0.12)\"}`", background: "rgba(255,255,255,0.05)", cursor: "pointer" }}>
+                          style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 12px", borderRadius: 9, border: "`1.5px solid ${alShowAgentDrop ? \"#3F76AE\" : \"rgba(255,255,255,0.12)\"}`", background: "rgba(255,255,255,0.05)", cursor: "pointer" }}>
                           {selectedAlAgent ? (
                             <>
                               <div style={{ width: 26, height: 26, borderRadius: "50%", background: teamGradient(selectedAlAgent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0 }}>{selectedAlAgent.avatar}</div>
@@ -5395,13 +5395,13 @@ function PlanningApp({ currentUser, onLogout }) {
                             <div style={{ maxHeight: 220, overflowY: "auto" }}>
                               {agents.filter(a => a.role !== "admin" && (!alSearchQuery || a.name.toLowerCase().includes(alSearchQuery.toLowerCase()) || (a.team || "").toLowerCase().includes(alSearchQuery.toLowerCase()))).map(a => (
                                 <button key={a.id} onClick={() => { setAddLeaveForm(f => ({ ...f, agentId: a.id })); setAlShowAgentDrop(false); }}
-                                  style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px 12px", border: "none", background: addLeaveForm.agentId === a.id ? "rgba(99,102,241,0.2)" : "none", cursor: "pointer" }}
+                                  style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "8px 12px", border: "none", background: addLeaveForm.agentId === a.id ? "rgba(63,118,174,0.2)" : "none", cursor: "pointer" }}
                                   onMouseEnter={e => { if (addLeaveForm.agentId !== a.id) e.currentTarget.style.background = "rgba(255,255,255,0.06)"; }}
                                   onMouseLeave={e => { if (addLeaveForm.agentId !== a.id) e.currentTarget.style.background = "none"; }}>
                                   <div style={{ width: 26, height: 26, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                                   <span style={{ flex: 1, fontSize: 12, fontWeight: 500, color: "#f1f5f9", textAlign: "left" }}>{a.name}</span>
                                   <span style={{ fontSize: 10, color: "#64748b" }}>{a.team}</span>
-                                  {addLeaveForm.agentId === a.id && <span style={{ color: "#6366f1" }}>✓</span>}
+                                  {addLeaveForm.agentId === a.id && <span style={{ color: "#3F76AE" }}>✓</span>}
                                 </button>
                               ))}
                             </div>
@@ -5414,7 +5414,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     <div style={{ position: "relative" }} onClick={e => e.stopPropagation()}>
                       <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#475569", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 6 }}>Date de début</label>
                       <button onClick={() => { setAlShowStartCal(p => !p); setAlShowEndCal(false); }}
-                        style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${alShowStartCal ? "#6366f1" : "rgba(255,255,255,0.12)"}`, background: "rgba(255,255,255,0.05)", cursor: "pointer", fontSize: 13, color: addLeaveForm.startDate ? "#f1f5f9" : "#475569", textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                        style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${alShowStartCal ? "#3F76AE" : "rgba(255,255,255,0.12)"}`, background: "rgba(255,255,255,0.05)", cursor: "pointer", fontSize: 13, color: addLeaveForm.startDate ? "#f1f5f9" : "#475569", textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                         <span>{addLeaveForm.startDate ? new Date(addLeaveForm.startDate + "T00:00:00").toLocaleDateString("fr-FR") : "Choisir..."}</span>
                         <span style={{ fontSize: 14 }}>📅</span>
                       </button>
@@ -5427,7 +5427,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     <div style={{ position: "relative" }} onClick={e => e.stopPropagation()}>
                       <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#475569", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 6 }}>Date de fin</label>
                       <button onClick={() => { setAlShowEndCal(p => !p); setAlShowStartCal(false); }}
-                        style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${alShowEndCal ? "#6366f1" : "rgba(255,255,255,0.12)"}`, background: "rgba(255,255,255,0.05)", cursor: "pointer", fontSize: 13, color: addLeaveForm.endDate ? "#f1f5f9" : "#475569", textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                        style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${alShowEndCal ? "#3F76AE" : "rgba(255,255,255,0.12)"}`, background: "rgba(255,255,255,0.05)", cursor: "pointer", fontSize: 13, color: addLeaveForm.endDate ? "#f1f5f9" : "#475569", textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                         <span>{addLeaveForm.endDate ? new Date(addLeaveForm.endDate + "T00:00:00").toLocaleDateString("fr-FR") : "Choisir..."}</span>
                         <span style={{ fontSize: 14 }}>📅</span>
                       </button>
@@ -5502,7 +5502,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#475569", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 6 }}>Raison <span style={{ fontWeight: 400, color: "#475569", textTransform: "none" }}>(optionnel)</span></label>
                     <input value={addLeaveForm.reason} onChange={e => setAddLeaveForm(f => ({ ...f, reason: e.target.value }))} placeholder="Motif du congé..."
                       style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(255,255,255,0.12)", fontSize: 13, color: "#f1f5f9", background: "rgba(255,255,255,0.05)", outline: "none", boxSizing: "border-box" }}
-                      onFocus={e => e.target.style.borderColor = "#6366f1"} onBlur={e => e.target.style.borderColor = "rgba(255,255,255,0.12)"} />
+                      onFocus={e => e.target.style.borderColor = "#3F76AE"} onBlur={e => e.target.style.borderColor = "rgba(255,255,255,0.12)"} />
                   </div>
                 </div>
                 {(() => {
@@ -5545,7 +5545,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     const isWE = (d) => { const day = new Date(d).getDay(); return day === 0 || day === 6; };
                     return !addLeaveForm.startDate || !addLeaveForm.endDate || (isManager && !addLeaveForm.agentId) || isWE(addLeaveForm.startDate) || isWE(addLeaveForm.endDate);
                   })()}
-                    className="btn-primary" style={{ flex: 2, padding: "10px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#6366f1,#818cf8)", color: "#fff", cursor: "pointer", fontSize: 13, fontWeight: 700, boxShadow: "0 4px 14px rgba(99,102,241,0.35)", opacity: (() => { const isWE = (d) => { const day = new Date(d).getDay(); return day === 0 || day === 6; }; return (!addLeaveForm.startDate || !addLeaveForm.endDate || (isManager && !addLeaveForm.agentId) || isWE(addLeaveForm.startDate) || isWE(addLeaveForm.endDate)) ? 0.5 : 1; })() }}>
+                    className="btn-primary" style={{ flex: 2, padding: "10px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#3F76AE,#5A92C8)", color: "#fff", cursor: "pointer", fontSize: 13, fontWeight: 700, boxShadow: "0 4px 14px rgba(63,118,174,0.35)", opacity: (() => { const isWE = (d) => { const day = new Date(d).getDay(); return day === 0 || day === 6; }; return (!addLeaveForm.startDate || !addLeaveForm.endDate || (isManager && !addLeaveForm.agentId) || isWE(addLeaveForm.startDate) || isWE(addLeaveForm.endDate)) ? 0.5 : 1; })() }}>
                     ✅ Valider le congé
                   </button>
                 </div>
