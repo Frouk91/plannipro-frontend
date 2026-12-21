@@ -5609,36 +5609,36 @@ function PlanningApp({ currentUser, onLogout }) {
 
 // ─── VALIDATIONS ───
 const STATUS_META = {
-  pending: { label: "En attente", dot: "#f59e0b", text: "#92400e", bg: "#fffbeb", border: "#fde68a", icon: "⏳" },
-  approved: { label: "Approuvée", dot: "#10b981", text: "#065f46", bg: "#f0fdf4", border: "#bbf7d0", icon: "✅" },
-  rejected: { label: "Refusée", dot: "#ef4444", text: "#991b1b", bg: "#fef2f2", border: "#fecaca", icon: "❌" },
+  pending: { label: "En attente", dot: "#f59e0b", text: "#fbbf24", bg: "rgba(245,158,11,0.12)", border: "rgba(245,158,11,0.3)", icon: "⏳" },
+  approved: { label: "Approuvée", dot: "#10b981", text: "#6ee7b7", bg: "rgba(16,185,129,0.12)", border: "rgba(16,185,129,0.35)", icon: "✅" },
+  rejected: { label: "Refusée", dot: "#ef4444", text: "#fca5a5", bg: "rgba(239,68,68,0.12)", border: "rgba(239,68,68,0.35)", icon: "❌" },
 };
 
 function RequestRow({ req, isManager, onApprove, onReject }) {
-  const meta = STATUS_META[req.status] || { label: req.status, dot: "#94a3b8", text: "#64748b", bg: "#f8fafc", border: "#e2e8f0", icon: "●" };
+  const meta = STATUS_META[req.status] || { label: req.status, dot: "#7f8cab", text: "#9aa6bd", bg: "#1f2c4a", border: "rgba(255,255,255,0.08)", icon: "●" };
   const period = req.start === req.end ? formatDate(req.start) : `${formatDate(req.start)} – ${formatDate(req.end)}`;
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "42px 1fr auto", alignItems: "center", gap: 14, padding: "14px 20px", borderBottom: "1px solid #f1f5f9", transition: "background 0.15s", animation: "slideInLeft2 0.4s ease-out forwards", opacity: 0 }}
-      onMouseEnter={e => e.currentTarget.style.background = "#f8faff"}
+    <div style={{ display: "grid", gridTemplateColumns: "42px 1fr auto", alignItems: "center", gap: 14, padding: "14px 20px", borderBottom: "1px solid rgba(255,255,255,0.08)", transition: "background 0.15s", animation: "slideInLeft2 0.4s ease-out forwards", opacity: 0 }}
+      onMouseEnter={e => e.currentTarget.style.background = "rgba(255,255,255,0.04)"}
       onMouseLeave={e => e.currentTarget.style.background = "transparent"}>
       {/* Avatar */}
       <div style={{ width: 40, height: 40, borderRadius: "50%", background: teamGradient(req.agentTeam), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 13, fontWeight: 700, flexShrink: 0, boxShadow: "0 3px 10px rgba(0,0,0,0.12)" }}>{req.agentAvatar}</div>
       {/* Infos */}
       <div style={{ minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap", marginBottom: 4 }}>
-          <span style={{ fontWeight: 700, fontSize: 13, color: "#1e293b" }}>{req.agentName}</span>
-          {req.agentTeam && <span style={{ fontSize: 10, color: "#64748b", background: "#f1f5f9", padding: "2px 8px", borderRadius: 99, fontWeight: 600, border: "1px solid #e2e8f0" }}>{req.agentTeam}</span>}
+          <span style={{ fontWeight: 700, fontSize: 13, color: "#e2e8f0" }}>{req.agentName}</span>
+          {req.agentTeam && <span style={{ fontSize: 10, color: "#9aa6bd", background: "#1f2c4a", padding: "2px 8px", borderRadius: 99, fontWeight: 600, border: "1px solid rgba(255,255,255,0.08)" }}>{req.agentTeam}</span>}
           <span style={{ display: "inline-flex", alignItems: "center", gap: 4, background: meta.bg, color: meta.text, border: `1px solid ${meta.border}`, borderRadius: 99, padding: "2px 9px", fontSize: 10, fontWeight: 800, letterSpacing: "0.3px", animation: req.status === "pending" ? "badgePulse 2s ease-in-out infinite" : "none" }}>
             <span style={{ fontSize: 11 }}>{meta.icon}</span>
             {meta.label}
           </span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 11, color: "#64748b", fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}>📅 <span style={{ color: "#374151" }}>{period}</span></span>
-          <span style={{ width: 3, height: 3, borderRadius: "50%", background: "#d1d5db", display: "inline-block" }} />
-          <span style={{ fontSize: 11, fontWeight: 700, color: req.leaveType?.color || "#6366f1", background: req.leaveType?.color ? req.leaveType.color + "15" : "#eef2ff", padding: "2px 9px", borderRadius: 99, border: `1px solid ${req.leaveType?.color ? req.leaveType.color + "30" : "#c7d2fe"}` }}>{req.leaveType?.label}</span>
-          {req.reason && <span style={{ fontSize: 11, color: "#94a3b8", fontStyle: "italic", maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>"{req.reason}"</span>}
-          {req.comment && <span style={{ fontSize: 11, color: "#ef4444", background: "#fef2f2", padding: "2px 8px", borderRadius: 99, fontWeight: 600, border: "1px solid #fecaca" }}>↳ {req.comment}</span>}
+          <span style={{ fontSize: 11, color: "#9aa6bd", fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}>📅 <span style={{ color: "#c7d0e2" }}>{period}</span></span>
+          <span style={{ width: 3, height: 3, borderRadius: "50%", background: "#4a5678", display: "inline-block" }} />
+          <span style={{ fontSize: 11, fontWeight: 700, color: req.leaveType?.color || "#3F76AE", background: req.leaveType?.color ? req.leaveType.color + "15" : "rgba(63,118,174,0.18)", padding: "2px 9px", borderRadius: 99, border: `1px solid ${req.leaveType?.color ? req.leaveType.color + "30" : "rgba(63,118,174,0.45)"}` }}>{req.leaveType?.label}</span>
+          {req.reason && <span style={{ fontSize: 11, color: "#7f8cab", fontStyle: "italic", maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>"{req.reason}"</span>}
+          {req.comment && <span style={{ fontSize: 11, color: "#ef4444", background: "rgba(239,68,68,0.12)", padding: "2px 8px", borderRadius: 99, fontWeight: 600, border: "1px solid rgba(239,68,68,0.35)" }}>↳ {req.comment}</span>}
         </div>
       </div>
       {/* Actions */}
@@ -5649,9 +5649,9 @@ function RequestRow({ req, isManager, onApprove, onReject }) {
             onMouseEnter={e => { e.currentTarget.style.boxShadow = "0 5px 18px rgba(16,185,129,0.45)"; e.currentTarget.style.transform = "translateY(-1px)"; }}
             onMouseLeave={e => { e.currentTarget.style.boxShadow = "0 3px 12px rgba(16,185,129,0.3)"; e.currentTarget.style.transform = "none"; }}>✓ Approuver</button>
           <button onClick={onReject}
-            style={{ padding: "7px 14px", borderRadius: 9, border: "1.5px solid #fecaca", background: "#fef2f2", color: "#ef4444", cursor: "pointer", fontSize: 12, fontWeight: 700, transition: "all 0.18s", display: "flex", alignItems: "center", gap: 5, letterSpacing: "0.2px" }}
+            style={{ padding: "7px 14px", borderRadius: 9, border: "1.5px solid rgba(239,68,68,0.35)", background: "rgba(239,68,68,0.12)", color: "#ef4444", cursor: "pointer", fontSize: 12, fontWeight: 700, transition: "all 0.18s", display: "flex", alignItems: "center", gap: 5, letterSpacing: "0.2px" }}
             onMouseEnter={e => { e.currentTarget.style.background = "linear-gradient(135deg,#dc2626,#ef4444)"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "#ef4444"; e.currentTarget.style.transform = "translateY(-1px)"; e.currentTarget.style.boxShadow = "0 5px 16px rgba(239,68,68,0.4)"; }}
-            onMouseLeave={e => { e.currentTarget.style.background = "#fef2f2"; e.currentTarget.style.color = "#ef4444"; e.currentTarget.style.borderColor = "#fecaca"; e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}>✕ Refuser</button>
+            onMouseLeave={e => { e.currentTarget.style.background = "rgba(239,68,68,0.12)"; e.currentTarget.style.color = "#ef4444"; e.currentTarget.style.borderColor = "rgba(239,68,68,0.35)"; e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "none"; }}>✕ Refuser</button>
         </div>
       ) : <div />}
     </div>
@@ -5668,44 +5668,44 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
   const counts = { all: sourceList.length, pending: pending.length, approved: history.filter(r => r.status === "approved").length, rejected: history.filter(r => r.status === "rejected").length };
   return (
     <div style={{ padding: 24, maxWidth: 820, animation: "viewSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)" }}>
-      <div style={{ background: "#fff", border: "1px solid #e8edf5", borderRadius: 12, padding: "12px 16px", marginBottom: 18, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
+      <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "12px 16px", marginBottom: 18, boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
         {/* Ligne 1 : filtres statut */}
         <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginBottom: isManager ? 10 : 0 }}>
           {[
-            { id: "all", label: "Toutes", color: "#6366f1", bg: "#eef2ff", icon: "📋" },
-            { id: "pending", label: "En attente", color: "#f59e0b", bg: "#fffbeb", icon: "⏳" },
-            { id: "approved", label: "Approuvées", color: "#10b981", bg: "#f0fdf4", icon: "✅" },
-            { id: "rejected", label: "Refusées", color: "#ef4444", bg: "#fef2f2", icon: "❌" },
+            { id: "all", label: "Toutes", color: "#3F76AE", bg: "rgba(63,118,174,0.18)", icon: "📋" },
+            { id: "pending", label: "En attente", color: "#f59e0b", bg: "rgba(245,158,11,0.12)", icon: "⏳" },
+            { id: "approved", label: "Approuvées", color: "#10b981", bg: "rgba(16,185,129,0.12)", icon: "✅" },
+            { id: "rejected", label: "Refusées", color: "#ef4444", bg: "rgba(239,68,68,0.12)", icon: "❌" },
           ].map(f => (
             <button key={f.id} onClick={() => setStatusFilter(f.id)} style={{
               padding: "6px 14px", borderRadius: 99,
-              border: `1.5px solid ${statusFilter === f.id ? f.color : "#e8edf5"}`,
-              background: statusFilter === f.id ? f.bg : "#fff",
-              color: statusFilter === f.id ? f.color : "#94a3b8",
+              border: `1.5px solid ${statusFilter === f.id ? f.color : "rgba(255,255,255,0.08)"}`,
+              background: statusFilter === f.id ? f.bg : "#1b2744",
+              color: statusFilter === f.id ? f.color : "#7f8cab",
               cursor: "pointer", fontSize: 12, fontWeight: statusFilter === f.id ? 700 : 500,
               boxShadow: statusFilter === f.id ? `0 2px 10px ${f.color}20` : "none",
               transition: "all 0.18s", display: "flex", alignItems: "center", gap: 6,
               letterSpacing: "0.2px"
             }}
               onMouseEnter={e => { if (statusFilter !== f.id) { e.currentTarget.style.borderColor = f.color; e.currentTarget.style.color = f.color; e.currentTarget.style.background = f.bg; } }}
-              onMouseLeave={e => { if (statusFilter !== f.id) { e.currentTarget.style.borderColor = "#e8edf5"; e.currentTarget.style.color = "#94a3b8"; e.currentTarget.style.background = "#fff"; } }}>
+              onMouseLeave={e => { if (statusFilter !== f.id) { e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#7f8cab"; e.currentTarget.style.background = "#1b2744"; } }}>
               <span style={{ fontSize: 13 }}>{f.icon}</span>
               {f.label}
-              {counts[f.id] > 0 && <span style={{ background: statusFilter === f.id ? f.color : "#f1f5f9", color: statusFilter === f.id ? "#fff" : "#64748b", borderRadius: 99, padding: "1px 7px", fontSize: 10, fontWeight: 800, minWidth: 18, textAlign: "center", animation: f.id === "pending" && counts[f.id] > 0 ? "badgePulse 2s ease-in-out infinite" : "none" }}>{counts[f.id]}</span>}
+              {counts[f.id] > 0 && <span style={{ background: statusFilter === f.id ? f.color : "#1f2c4a", color: statusFilter === f.id ? "#fff" : "#9aa6bd", borderRadius: 99, padding: "1px 7px", fontSize: 10, fontWeight: 800, minWidth: 18, textAlign: "center", animation: f.id === "pending" && counts[f.id] > 0 ? "badgePulse 2s ease-in-out infinite" : "none" }}>{counts[f.id]}</span>}
             </button>
           ))}
 
           {/* Bouton historique aligné à droite */}
           <button onClick={() => setShowHistory(h => !h)} style={{
             marginLeft: "auto", padding: "6px 14px", borderRadius: 99,
-            border: `1.5px solid ${showHistory ? "#6366f1" : "#e8edf5"}`,
-            background: showHistory ? "#eef2ff" : "#fff",
-            color: showHistory ? "#4338ca" : "#94a3b8",
+            border: `1.5px solid ${showHistory ? "#3F76AE" : "rgba(255,255,255,0.08)"}`,
+            background: showHistory ? "rgba(63,118,174,0.18)" : "#fff",
+            color: showHistory ? "#A9CCEC" : "#7f8cab",
             cursor: "pointer", fontSize: 12, fontWeight: 600,
             display: "flex", alignItems: "center", gap: 6, transition: "all 0.18s"
           }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = "#6366f1"; e.currentTarget.style.color = "#4338ca"; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = showHistory ? "#6366f1" : "#e8edf5"; e.currentTarget.style.color = showHistory ? "#4338ca" : "#94a3b8"; }}>
+            onMouseEnter={e => { e.currentTarget.style.borderColor = "#3F76AE"; e.currentTarget.style.color = "#A9CCEC"; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = showHistory ? "#3F76AE" : "rgba(255,255,255,0.08)"; e.currentTarget.style.color = showHistory ? "#A9CCEC" : "#7f8cab"; }}>
             <span style={{ fontSize: 12, transform: showHistory ? "rotate(180deg)" : "none", transition: "transform 0.2s", display: "inline-block" }}>▾</span>
             {showHistory ? "Masquer l'historique" : "Voir l'historique"}
           </button>
@@ -5713,49 +5713,49 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
 
         {/* Ligne 2 : actions admin (séparée) */}
         {history.length > 0 && isManager && (
-          <div style={{ display: "flex", gap: 8, paddingTop: 10, borderTop: "1px solid #f1f5f9" }}>
+          <div style={{ display: "flex", gap: 8, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
             <button onClick={() => { if (window.confirm("Effacer l'historique des demandes refusées ?\n\nLes demandes approuvées resteront dans le planning.")) onClearHistory(); }} style={{
-              padding: "5px 13px", borderRadius: 8, border: "1.5px solid #fca5a5",
-              background: "#fef2f2", color: "#ef4444", cursor: "pointer", fontSize: 12, fontWeight: 600,
+              padding: "5px 13px", borderRadius: 8, border: "1.5px solid rgba(239,68,68,0.45)",
+              background: "rgba(239,68,68,0.12)", color: "#ef4444", cursor: "pointer", fontSize: 12, fontWeight: 600,
               display: "flex", alignItems: "center", gap: 6, transition: "all 0.15s"
             }}
               onMouseEnter={e => { e.currentTarget.style.background = "#ef4444"; e.currentTarget.style.color = "#fff"; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "#fef2f2"; e.currentTarget.style.color = "#ef4444"; }}>
+              onMouseLeave={e => { e.currentTarget.style.background = "rgba(239,68,68,0.12)"; e.currentTarget.style.color = "#ef4444"; }}>
               🗂 Effacer l'historique
             </button>
             {isAdmin && <button onClick={() => { if (window.confirm("⚠️ ATTENTION ⚠️\n\nCette action supprimera TOUTES les données du planning.\n\nContinuer ?")) onClearPlanningData(); }} style={{
-              padding: "5px 13px", borderRadius: 8, border: "1.5px solid #fcd34d",
-              background: "#fffbeb", color: "#b45309", cursor: "pointer", fontSize: 12, fontWeight: 600,
+              padding: "5px 13px", borderRadius: 8, border: "1.5px solid rgba(245,158,11,0.4)",
+              background: "rgba(245,158,11,0.12)", color: "#fbbf24", cursor: "pointer", fontSize: 12, fontWeight: 600,
               display: "flex", alignItems: "center", gap: 6, transition: "all 0.15s"
             }}
               onMouseEnter={e => { e.currentTarget.style.background = "#f59e0b"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "#f59e0b"; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "#fffbeb"; e.currentTarget.style.color = "#b45309"; e.currentTarget.style.borderColor = "#fcd34d"; }}>
+              onMouseLeave={e => { e.currentTarget.style.background = "rgba(245,158,11,0.12)"; e.currentTarget.style.color = "#fbbf24"; e.currentTarget.style.borderColor = "rgba(245,158,11,0.4)"; }}>
               🗑 Vider le planning
             </button>}
           </div>
         )}
       </div>
       {!isManager && (
-        <div style={{ fontSize: 12, color: "#6366f1", background: "linear-gradient(135deg,#eef2ff,#f0f4ff)", border: "1px solid #c7d2fe", borderRadius: 12, padding: "12px 18px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12, boxShadow: "0 2px 8px rgba(99,102,241,0.1)" }}>
+        <div style={{ fontSize: 12, color: "#3F76AE", background: "linear-gradient(135deg,rgba(63,118,174,0.18),rgba(63,118,174,0.12))", border: "1px solid rgba(63,118,174,0.45)", borderRadius: 12, padding: "12px 18px", marginBottom: 16, display: "flex", alignItems: "center", gap: 12, boxShadow: "0 2px 8px rgba(63,118,174,0.1)" }}>
           <span style={{ fontSize: 20 }}>💡</span>
-          <span style={{ fontWeight: 600, color: "#4338ca" }}>Sélectionnez des dates dans le planning pour déposer une demande de congé.</span>
+          <span style={{ fontWeight: 600, color: "#A9CCEC" }}>Sélectionnez des dates dans le planning pour déposer une demande de congé.</span>
         </div>
       )}
       {filtered.length === 0 ? (
-        <div style={{ background: "#fff", border: "1px solid #f1f5f9", borderRadius: 12, padding: "48px 0", textAlign: "center", color: "#94a3b8", fontSize: 13, boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
+        <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 12, padding: "48px 0", textAlign: "center", color: "#7f8cab", fontSize: 13, boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
           <div style={{ fontSize: 40, marginBottom: 12, opacity: 0.4 }}>📋</div>
-          <div style={{ fontWeight: 600, color: "#64748b" }}>Aucune demande</div>
-          <div style={{ fontSize: 11, color: "#94a3b8", marginTop: 4 }}>Rien à afficher pour le moment</div>
+          <div style={{ fontWeight: 600, color: "#9aa6bd" }}>Aucune demande</div>
+          <div style={{ fontSize: 11, color: "#7f8cab", marginTop: 4 }}>Rien à afficher pour le moment</div>
         </div>
       ) : (
         <>
           {(statusFilter === "all" || statusFilter === "pending") && pending.length > 0 && (
-            <div style={{ background: "#fff", border: "1px solid #fde68a", borderRadius: 14, overflow: "hidden", marginBottom: 14, boxShadow: "0 4px 16px rgba(245,158,11,0.1)" }}>
-              <div style={{ padding: "14px 20px", background: "linear-gradient(135deg,#fffbeb,#fef9e7)", borderBottom: "1px solid #fde68a", display: "flex", alignItems: "center", gap: 12 }}>
+            <div style={{ background: "#1b2744", border: "1px solid rgba(245,158,11,0.3)", borderRadius: 14, overflow: "hidden", marginBottom: 14, boxShadow: "0 4px 16px rgba(245,158,11,0.1)" }}>
+              <div style={{ padding: "14px 20px", background: "linear-gradient(135deg,rgba(245,158,11,0.12),rgba(245,158,11,0.08))", borderBottom: "1px solid rgba(245,158,11,0.3)", display: "flex", alignItems: "center", gap: 12 }}>
                 <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#f59e0b,#fbbf24)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, boxShadow: "0 4px 10px rgba(245,158,11,0.35)", animation: "badgeBounce 1.5s ease-in-out infinite" }}>⏳</div>
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 800, color: "#92400e" }}>En attente de validation</div>
-                  <div style={{ fontSize: 11, color: "#b45309" }}>{pending.length} demande{pending.length > 1 ? "s" : ""} à traiter</div>
+                  <div style={{ fontSize: 13, fontWeight: 800, color: "#fbbf24" }}>En attente de validation</div>
+                  <div style={{ fontSize: 11, color: "#fbbf24" }}>{pending.length} demande{pending.length > 1 ? "s" : ""} à traiter</div>
                 </div>
               </div>
               {pending.map(req => (
@@ -5764,12 +5764,12 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
             </div>
           )}
           {showHistory && (statusFilter === "all" || statusFilter === "approved" || statusFilter === "rejected") && history.filter(r => statusFilter === "all" || r.status === statusFilter).length > 0 && (
-            <div style={{ background: "#fff", border: "1px solid #e8edf5", borderRadius: 14, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
-              <div style={{ padding: "14px 20px", background: "linear-gradient(135deg,#f8fafc,#f1f5f9)", borderBottom: "1px solid #e8edf5", display: "flex", alignItems: "center", gap: 12 }}>
-                <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#475569,#64748b)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, boxShadow: "0 3px 8px rgba(71,85,105,0.25)" }}>📋</div>
+            <div style={{ background: "#1b2744", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 14, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
+              <div style={{ padding: "14px 20px", background: "linear-gradient(135deg,#1f2c4a,#1f2c4a)", borderBottom: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", gap: 12 }}>
+                <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#475569,#9aa6bd)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, boxShadow: "0 3px 8px rgba(71,85,105,0.25)" }}>📋</div>
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 800, color: "#374151" }}>Historique</div>
-                  <div style={{ fontSize: 11, color: "#94a3b8" }}>{history.filter(r => statusFilter === "all" || r.status === statusFilter).length} demande{history.length > 1 ? "s" : ""}</div>
+                  <div style={{ fontSize: 13, fontWeight: 800, color: "#c7d0e2" }}>Historique</div>
+                  <div style={{ fontSize: 11, color: "#7f8cab" }}>{history.filter(r => statusFilter === "all" || r.status === statusFilter).length} demande{history.length > 1 ? "s" : ""}</div>
                 </div>
               </div>
               {history.filter(r => statusFilter === "all" || r.status === statusFilter).map(req => (
