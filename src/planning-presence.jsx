@@ -573,10 +573,10 @@ function HalfDayCell({ color, label, isMatin, size, fontSize, pad }) {
   var w = "calc(100% - " + (pad * 2) + "px)";
   var r = size === 24 ? 4 : 3;
   var m = "0 " + pad + "px";
-  var topBg = isMatin ? color : "#141e35";
-  var botBg = isMatin ? "#141e35" : color;
-  var topColor = isMatin ? "#fff" : color;
-  var botColor = isMatin ? color : "#fff";
+  var topBg = isMatin ? color : color + "40";
+  var botBg = isMatin ? color + "40" : color;
+  var topColor = "#fff";
+  var botColor = "#fff";
   return (
     <div style={{ width: w, height: size, margin: m, borderRadius: r, overflow: "hidden", background: "#141e35", border: "1px solid " + color }}>
       <div style={{ height: "50%", background: topBg, display: "flex", alignItems: "center", justifyContent: "center" }}>
