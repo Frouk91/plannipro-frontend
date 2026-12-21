@@ -52,12 +52,6 @@ function isExceptional(leave, leaveTypes) {
 }
 const PRESENCE_COLORS = { rueil: "#0d9488", paris: "#7c3aed" };
 const PRESENCE_MAX_PER_WEEK = 2;
-const DEMO_USERS = [
-  { email: "redouane@entreprise.fr", password: "admin1234" },
-  { email: "sophie@entreprise.fr", password: "sophie123" },
-  { email: "lucas@entreprise.fr", password: "lucas123" },
-  { email: "emma@entreprise.fr", password: "emma1234" },
-];
 
 const GLOBAL_STYLE = `
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
@@ -211,7 +205,7 @@ const GLOBAL_STYLE = `
   @keyframes badgeGlow { 0%,100%{box-shadow:0 0 8px rgba(245,158,11,0.4);} 50%{box-shadow:0 0 16px rgba(245,158,11,0.7);} }
 
   .badge-pending { animation: badgePulse 2s ease-in-out infinite; }
-  .badge-glow    { animation: badgeGlow 2.5s ease-in-out infinite; }
+  .badge-glow    { }
   .badge-bounce  { animation: badgeBounce 1.5s ease-in-out infinite; }
   .badge-shimmer { background: linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0.3) 50%,rgba(255,255,255,0) 100%); background-size:1000px 100%; animation:badgeShimmer 3s linear infinite; }
 
@@ -222,8 +216,8 @@ const GLOBAL_STYLE = `
   .request-animate   { animation: slideInLeft2 0.4s var(--ease-spring) forwards; opacity:0; }
   .card-animate      { animation: popIn 0.5s var(--ease-spring) forwards; opacity:0; }
 
-  .glow         { animation: glow 2s ease-in-out infinite; }
-  .pending-glow { animation: glowOrange 2s ease-in-out infinite; }
+  .glow         { }
+  .pending-glow { }
 
   /* ═══════════════════════════════════════════════
      SHOOTING STARS & STAR DOTS (Login page)
@@ -698,7 +692,7 @@ function PlanningTooltip() {
         const text = el.getAttribute('data-tip');
         if (text) {
           clearTimeout(timeoutId);
-          setTip({ text, x: e.clientX, y: e.clientY });
+          setTip(prev => prev && prev.text === text && Math.abs(prev.x - e.clientX) < 8 && Math.abs(prev.y - e.clientY) < 8 ? prev : { text, x: e.clientX, y: e.clientY });
           return;
         }
       }
@@ -827,9 +821,9 @@ function LoginPage({ onLogin }) {
       `}</style>
 
       {/* Aurora blobs */}
-      <div style={{ position: "absolute", top: "-20%", left: "-10%", width: "70vw", height: "70vw", background: "radial-gradient(ellipse,rgba(99,102,241,0.35) 0%,transparent 65%)", borderRadius: "50%", filter: "blur(60px)", animation: "aurora1 18s ease-in-out infinite", willChange: "transform" }} />
-      <div style={{ position: "absolute", bottom: "-20%", right: "-15%", width: "65vw", height: "65vw", background: "radial-gradient(ellipse,rgba(6,182,212,0.25) 0%,transparent 65%)", borderRadius: "50%", filter: "blur(70px)", animation: "aurora2 22s ease-in-out infinite", willChange: "transform" }} />
-      <div style={{ position: "absolute", top: "30%", right: "10%", width: "40vw", height: "40vw", background: "radial-gradient(ellipse,rgba(139,92,246,0.2) 0%,transparent 65%)", borderRadius: "50%", filter: "blur(50px)", animation: "aurora3 15s ease-in-out infinite", willChange: "transform" }} />
+      <div style={{ position: "absolute", top: "-20%", left: "-10%", width: "70vw", height: "70vw", background: "radial-gradient(ellipse,rgba(99,102,241,0.35) 0%,transparent 65%)", borderRadius: "50%", filter: "blur(60px)", willChange: "transform" }} />
+      <div style={{ position: "absolute", bottom: "-20%", right: "-15%", width: "65vw", height: "65vw", background: "radial-gradient(ellipse,rgba(6,182,212,0.25) 0%,transparent 65%)", borderRadius: "50%", filter: "blur(70px)", willChange: "transform" }} />
+      <div style={{ position: "absolute", top: "30%", right: "10%", width: "40vw", height: "40vw", background: "radial-gradient(ellipse,rgba(139,92,246,0.2) 0%,transparent 65%)", borderRadius: "50%", filter: "blur(50px)", willChange: "transform" }} />
 
       {/* Grille */}
       <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px)", backgroundSize: "48px 48px", animation: "gridPulse 8s ease-in-out infinite" }} />
@@ -895,7 +889,7 @@ function LoginPage({ onLogin }) {
         </div>
 
           {/* Formulaire */}
-          <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(165,180,252,0.15)", borderRadius: "28px", padding: "40px 36px 32px", backdropFilter: "blur(32px)", animation: "slideInUp 0.7s ease 0.25s both, glowPulse 4s ease-in-out infinite", boxShadow: "0 0 0 1px rgba(255,255,255,0.04) inset" }}>
+          <div style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(165,180,252,0.15)", borderRadius: "28px", padding: "40px 36px 32px", animation: "slideInUp 0.7s ease 0.25s both, glowPulse 4s ease-in-out infinite", boxShadow: "0 0 0 1px rgba(255,255,255,0.04) inset" }}>
 
             {/* Email */}
             <div style={{ marginBottom: "22px" }}>
@@ -2301,7 +2295,6 @@ function PlanningApp({ currentUser, onLogout }) {
             astreinteObj[key] = a;
           });
           setAstreintes(astreinteObj);
-          console.log('✅ Astreintes chargées depuis l\'API');
         } else {
           console.warn('⚠️ Erreur chargement astreintes:', response.status);
         }
@@ -2317,9 +2310,7 @@ function PlanningApp({ currentUser, onLogout }) {
 
   // ========== FONCTIONS HELPER ASTREINTES API ==========
   const saveAstreinte = useCallback(async (teamName, rowType, dateKey, agentId) => {
-    console.log('🔵 saveAstreinte appelée:', { teamName, rowType, dateKey, agentId, token: !!token });
     try {
-      console.log('📡 Envoi POST à:', `${API}/astreintes`);
       const response = await fetch(`${API}/astreintes`, {
         method: 'POST',
         headers: {
@@ -2334,13 +2325,11 @@ function PlanningApp({ currentUser, onLogout }) {
         })
       });
 
-      console.log('📥 Réponse status:', response.status);
 
       if (response.ok) {
         const data = await response.json();
         const key = `${teamName}|${rowType}|${dateKey}`;
         setAstreintes(prev => ({ ...prev, [key]: data }));
-        console.log('✅ Astreinte sauvegardée:', data);
         return data;
       } else {
         const error = await response.text();
@@ -2365,7 +2354,6 @@ function PlanningApp({ currentUser, onLogout }) {
           delete n[key];
           return n;
         });
-        console.log('🗑️ Astreinte supprimée');
       } else {
         console.error('❌ Erreur suppression astreinte:', response.status);
       }
@@ -2403,7 +2391,6 @@ function PlanningApp({ currentUser, onLogout }) {
             astreinteObj[key] = a;
           });
           setAstreintes(astreinteObj);
-          console.log('✅ Plage supprimée et rechargée');
         }
       } else {
         console.error('❌ Erreur suppression plage:', response.status);
@@ -2416,7 +2403,6 @@ function PlanningApp({ currentUser, onLogout }) {
   // ========== SAUVEGARDE ORDRE AGENTS EN BDD ==========
   const saveAgentOrder = useCallback(async (agentIds) => {
     try {
-      console.log('💾 Sauvegarde ordre:', agentIds);
 
       const response = await fetch(`${API}/agents/reorder`, {
         method: 'PATCH',
@@ -2430,7 +2416,6 @@ function PlanningApp({ currentUser, onLogout }) {
       if (response.ok) {
         // ✨ METTRE À JOUR JUSTE agentsOrder (pas agents!)
         setAgentsOrder(agentIds);
-        console.log('✅ Ordre sauvegardé en BDD');
       } else {
         console.error('❌ Erreur API:', response.status);
       }
@@ -2688,7 +2673,7 @@ function PlanningApp({ currentUser, onLogout }) {
         setLastSync(new Date());
       } catch { /* silencieux */ }
     };
-    pollingRef.current = setInterval(poll, 30000);
+    pollingRef.current = setInterval(() => { if (!document.hidden) poll(); }, 30000);
     return () => clearInterval(pollingRef.current);
   }, [dataLoaded, token, year, month, leaveTypes.length, statsFilter]);
 
@@ -2811,7 +2796,7 @@ function PlanningApp({ currentUser, onLogout }) {
   }
 
   useEffect(() => {
-    try { localStorage.setItem("astreintes", JSON.stringify(astreintes)); } catch { }
+    try { localStorage.removeItem("astreintes"); } catch { }
   }, [astreintes]);
 
   // Touche Échap pour annuler la sélection en cours
@@ -3221,9 +3206,9 @@ function PlanningApp({ currentUser, onLogout }) {
       <PlanningTooltip />
 
       {/* ── Background ambiance ── */}
-      <div style={{ position:"fixed", top:"-30%", left:"-20%", width:"65vw", height:"65vw", background:"radial-gradient(ellipse,rgba(99,102,241,0.14) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(80px)", animation:"aurora1 20s ease-in-out infinite", pointerEvents:"none", zIndex:0 }} />
-      <div style={{ position:"fixed", bottom:"-25%", right:"-15%", width:"55vw", height:"55vw", background:"radial-gradient(ellipse,rgba(6,182,212,0.09) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(90px)", animation:"aurora2 26s ease-in-out infinite", pointerEvents:"none", zIndex:0 }} />
-      <div style={{ position:"fixed", top:"35%", right:"8%", width:"30vw", height:"30vw", background:"radial-gradient(ellipse,rgba(139,92,246,0.07) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(70px)", animation:"aurora3 17s ease-in-out infinite", pointerEvents:"none", zIndex:0 }} />
+      <div style={{ position:"fixed", top:"-30%", left:"-20%", width:"65vw", height:"65vw", background:"radial-gradient(ellipse,rgba(99,102,241,0.14) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(80px)", pointerEvents:"none", zIndex:0 }} />
+      <div style={{ position:"fixed", bottom:"-25%", right:"-15%", width:"55vw", height:"55vw", background:"radial-gradient(ellipse,rgba(6,182,212,0.09) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(90px)", pointerEvents:"none", zIndex:0 }} />
+      <div style={{ position:"fixed", top:"35%", right:"8%", width:"30vw", height:"30vw", background:"radial-gradient(ellipse,rgba(139,92,246,0.07) 0%,transparent 62%)", borderRadius:"50%", filter:"blur(70px)", pointerEvents:"none", zIndex:0 }} />
       <div style={{ position:"fixed", inset:0, backgroundImage:"linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px)", backgroundSize:"52px 52px", pointerEvents:"none", zIndex:0 }} />
 
       {/* ── TOAST NOTIFICATION ── */}
@@ -4379,7 +4364,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             const rowBg = tp.row;
                             return (
                               <tr key={agent.id} style={{ height: 36, background: selectedAgentRow === agent.id ? tp.border + "18" : rowBg, transition: "all 0.25s ease", borderBottom: "1px solid " + tp.border + "40", opacity: selectedAgentRow && selectedAgentRow !== agent.id ? 0.55 : 1 }}>
-                                <td style={{ padding: "0 10px", verticalAlign: "middle", background: selectedAgentRow === agent.id ? tp.border + "12" : rowBg, fontSize: 12, position: "relative", cursor: "pointer", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + ", inset 3px 0 0 " + tp.border : "none" }}
+                                <td
                                   onClick={() => setSelectedAgentRow(selectedAgentRow === agent.id ? null : agent.id)}
                                   draggable={isAdmin || isManager}
                                   onDragStart={e => { if (!isAdmin && !isManager) return; e.stopPropagation(); setDragAgentId(agent.id); e.dataTransfer.effectAllowed = "move"; }}
@@ -4438,7 +4423,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                             background: leave.status === "pending" ? `repeating-linear-gradient(45deg,${leave.color}55,${leave.color}55 4px,${leave.color}22 4px,${leave.color}22 8px)` : leave.color,
                                             border: leave.status === "pending" ? `1.5px dashed ${leave.color}` : "none",
                                             boxShadow: leave.status === "pending" ? "none" : `0 1px 4px ${leave.color}60`,
-                                            animation: leave.status === "pending" ? "pulse 2s ease-in-out infinite" : "none",
+                                            
                                           }} />
                                         ) : filterMode === "presence" && isPresenceCode(leave.code, leave.label) ? (
                                           <div style={{
@@ -4446,7 +4431,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                             background: leave.status === "pending" ? "#141e35" : leave.color,
                                             border: `1.5px solid ${leave.color}`,
                                             boxShadow: leave.status === "pending" ? "0 0 8px rgba(255,255,255,0.5)" : `0 1px 3px ${leave.color}50`,
-                                            animation: leave.status === "pending" ? "pulse 2s ease-in-out infinite" : "none",
+                                            
                                             transition: "all 0.3s ease"
                                           }}>
                                             {leave.status !== "pending" && <div style={{ position: "absolute", inset: 0, background: "rgba(255,255,255,0.15)" }} />}
@@ -4634,7 +4619,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             const rowBg = tp.row;
                             return (
                               <tr key={agent.id} style={{ height: 38, background: selectedAgentRow === agent.id ? tp.border + "18" : rowBg, transition: "all 0.25s ease", borderBottom: "1px solid " + tp.border + "40", opacity: selectedAgentRow && selectedAgentRow !== agent.id ? 0.55 : 1 }}>
-                                <td style={{ padding: "0 10px", verticalAlign: "middle", background: selectedAgentRow === agent.id ? tp.border + "12" : rowBg, fontSize: 12, position: "relative", cursor: "pointer", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + ", inset 3px 0 0 " + tp.border : "none" }}
+                                <td
                                   onClick={() => setSelectedAgentRow(selectedAgentRow === agent.id ? null : agent.id)}
                                   draggable={isAdmin || isManager}
                                   onDragStart={e => { if (!isAdmin && !isManager) return; e.stopPropagation(); setDragAgentId(agent.id); e.dataTransfer.effectAllowed = "move"; }}
@@ -4680,7 +4665,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                           background: leave.status === "pending" ? `repeating-linear-gradient(45deg,${leave.color}55,${leave.color}55 5px,${leave.color}22 5px,${leave.color}22 10px)` : leave.color,
                                           border: leave.status === "pending" ? `1.5px dashed ${leave.color}` : "none",
                                           boxShadow: leave.status === "pending" ? "none" : `0 1px 4px ${leave.color}60`,
-                                          animation: leave.status === "pending" ? "pulse 2s ease-in-out infinite" : "none",
+                                          
                                         }} />
                                       ) : filterMode === "presence" && isPresenceCode(leave.code, leave.label) ? (
                                         <div style={{
@@ -6009,6 +5994,7 @@ export default function App() {
       if (saved) return JSON.parse(saved);
       // Fallback : nettoyer localStorage si présent (migration)
       localStorage.removeItem("plannipro_user");
+      Object.keys(sessionStorage).filter(k => k.startsWith("yearLeaves_")).forEach(k => sessionStorage.removeItem(k));
       return null;
     }
     catch { return null; }
@@ -6065,6 +6051,7 @@ export default function App() {
       sessionStorage.setItem(LS_LAST_ACTIVITY, Date.now().toString());
       // Nettoyer l'ancienne clé localStorage si elle existe
       localStorage.removeItem("plannipro_user");
+      Object.keys(sessionStorage).filter(k => k.startsWith("yearLeaves_")).forEach(k => sessionStorage.removeItem(k));
     } catch {}
     setCurrentUser(user);
   }
@@ -6074,6 +6061,7 @@ export default function App() {
       sessionStorage.removeItem("plannipro_user");
       sessionStorage.removeItem(LS_LAST_ACTIVITY);
       localStorage.removeItem("plannipro_user");
+      Object.keys(sessionStorage).filter(k => k.startsWith("yearLeaves_")).forEach(k => sessionStorage.removeItem(k));
     } catch {}
     setCurrentUser(null);
     setTimeout(() => {
