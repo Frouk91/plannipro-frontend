@@ -33,7 +33,7 @@ const COLORS = [
   "#6366f1", "#818cf8", "#3b82f6", "#0ea5e9", "#06b6d4", "#8b5cf6", "#a855f7", "#d946ef",
   "#10b981", "#14b8a6", "#22c55e", "#84cc16", "#65a30d",
   "#f59e0b", "#eab308", "#f97316", "#fb923c",
-  "#ef4444", "#dc2626", "#ec4899", "#f43f5e",
+  "#ef4444", "#dc2626", "#ec4899", "#f43f5e", "#DB6B97",
   "#64748b", "#475569", "#1e293b", "#78716c", "#92400e",
 ];
 const AGENT_ALLOWED_CODES = ["cp", "_cp", "rtt", "_rtt", "teletravail", "pont", "veille_de_cp", "veille_de_ferie"];
