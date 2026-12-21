@@ -826,7 +826,6 @@ function LoginPage({ onLogin }) {
       <div style={{ position: "absolute", top: "30%", right: "10%", width: "40vw", height: "40vw", background: "radial-gradient(ellipse,rgba(139,92,246,0.2) 0%,transparent 65%)", borderRadius: "50%", filter: "blur(50px)", willChange: "transform" }} />
 
       {/* Grille */}
-      <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px)", backgroundSize: "48px 48px", animation: "gridPulse 8s ease-in-out infinite" }} />
 
       {/* ── ÉTOILES FIXES (scintillantes) ── */}
       {[
@@ -852,24 +851,6 @@ function LoginPage({ onLogin }) {
       ))}
 
       {/* ── ÉTOILES FILANTES ── */}
-      {[
-        { top: "5%",   left: "90%", delay: "0s",    dur: "5s",   width: 140 },
-        { top: "18%",  left: "75%", delay: "2.5s",  dur: "6s",   width: 100 },
-        { top: "2%",   left: "60%", delay: "5s",    dur: "4.5s", width: 160 },
-        { top: "35%",  left: "98%", delay: "1.2s",  dur: "7s",   width: 90  },
-        { top: "10%",  left: "45%", delay: "8s",    dur: "5.5s", width: 120 },
-        { top: "25%",  left: "85%", delay: "3.8s",  dur: "6.5s", width: 80  },
-        { top: "8%",   left: "30%", delay: "11s",   dur: "5s",   width: 150 },
-        { top: "40%",  left: "70%", delay: "6.5s",  dur: "4s",   width: 110 },
-      ].map((s, i) => (
-        <div key={`shooting-${i}`} className="shooting-star" style={{
-          top: s.top, left: s.left,
-          width: s.width,
-          animationDelay: s.delay,
-          animationDuration: s.dur,
-          opacity: 0,
-        }} />
-      ))}
 
       <div style={{ width: "100%", maxWidth: 440, padding: "32px 16px", position: "relative", zIndex: 10, boxSizing: "border-box" }}>
         <div style={{ animation: "slideInUp 0.6s ease both" }}>
@@ -1408,9 +1389,10 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                     width: "100%",
                     padding: "10px 14px",
                     borderRadius: 8,
+                    background: "#222226",
+                    color: "#e2e8f0",
                     border: "1.5px solid rgba(255,255,255,0.08)",
                     fontSize: 13,
-                    color: "#e2e8f0",
                     outline: "none",
                     boxSizing: "border-box",
                     transition: "border 0.15s"
@@ -5776,6 +5758,18 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
 }
 
 // ─── CONGÉS EXCEPTIONNELS VIEW ───
+function DateField({ value, onChange, minDate }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div>
+      <button type="button" onClick={() => setOpen(o => !o)} style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${open ? "#5A92C8" : "rgba(255,255,255,0.08)"}`, background: "#222226", color: value ? "#e2e8f0" : "#7f8cab", fontSize: 13, textAlign: "left", cursor: "pointer" }}>
+        📅 {value ? value.split("-").reverse().join("/") : "Choisir une date"}
+      </button>
+      {open && <MiniCalendarPicker value={value} minDate={minDate} onChange={v => { onChange(v); setOpen(false); }} />}
+    </div>
+  );
+}
+
 function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, onDelete }) {
   const [searchAgent, setSearchAgent] = useState("");
   const [searchAgentDrop, setSearchAgentDrop] = useState(false);
@@ -5871,13 +5865,13 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
         {/* Date from */}
         <div style={{ flex: "1 1 150px" }}>
           <label style={{ display: "block", fontSize: 10, fontWeight: 700, color: "#9aa6bd", textTransform: "uppercase", letterSpacing: "0.8px", marginBottom: 6 }}>Du</label>
-          <input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)} style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(255,255,255,0.08)", fontSize: 13, color: "#e2e8f0", outline: "none", boxSizing: "border-box", transition: "border 0.15s" }} onFocus={e => e.target.style.borderColor = "#5A92C8"} onBlur={e => e.target.style.borderColor = "rgba(255,255,255,0.08)"} />
+          <DateField value={dateFrom} onChange={setDateFrom} />
         </div>
 
         {/* Date to */}
         <div style={{ flex: "1 1 150px" }}>
           <label style={{ display: "block", fontSize: 10, fontWeight: 700, color: "#9aa6bd", textTransform: "uppercase", letterSpacing: "0.8px", marginBottom: 6 }}>Au</label>
-          <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(255,255,255,0.08)", fontSize: 13, color: "#e2e8f0", outline: "none", boxSizing: "border-box", transition: "border 0.15s" }} onFocus={e => e.target.style.borderColor = "#5A92C8"} onBlur={e => e.target.style.borderColor = "rgba(255,255,255,0.08)"} />
+          <DateField value={dateTo} onChange={setDateTo} minDate={dateFrom} />
         </div>
 
         {/* Reset */}
