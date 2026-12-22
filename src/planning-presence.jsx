@@ -5082,11 +5082,11 @@ function PlanningApp({ currentUser, onLogout }) {
                   const absenceLT = leaveTypes.find(t => (t.code || "") === "absence" || (t.label || "").toLowerCase() === "absence");
                   const stats = [
                     { key: "cp", label: "Congés Payés", color: cpLT?.color || "#3F76AE", icon: "sun", days: counts.cp },
-                    { key: "rtt", label: "RTT", color: rttLT?.color || "#10b981", icon: "clock", days: counts.rtt },
-                    { key: "pont", label: "Ponts", color: pontLT?.color || "#f59e0b", icon: "bridge", days: counts.pont },
+                    { key: "rtt", quota: 10.5, label: "RTT", color: rttLT?.color || "#10b981", icon: "clock", days: counts.rtt },
+                    { key: "pont", quota: 2, label: "Ponts", color: pontLT?.color || "#f59e0b", icon: "bridge", days: counts.pont },
                     { key: "absence", label: "Absences", color: absenceLT?.color || "#ef4444", icon: "x", days: counts.absence },
-                    { key: "veille_cp", label: "Veille de CP", color: veilleCpLT?.color || "#4C86BD", icon: "moon", days: counts.veille_cp },
-                    { key: "veille_ferie", label: "Veille de Férié", color: veilleEFerieLT?.color || "#f97316", icon: "star", days: counts.veille_ferie },
+                    { key: "veille_cp", quota: 0.5, label: "Veille de CP", color: veilleCpLT?.color || "#4C86BD", icon: "moon", days: counts.veille_cp },
+                    { key: "veille_ferie", quota: 0.5, label: "Veille de Férié", color: veilleEFerieLT?.color || "#f97316", icon: "star", days: counts.veille_ferie },
                   ];
                   const periodLabel = statsFilter === "month" ? `${MONTHS_FR[month]} ${year}` : statsFilter === "custom" && statsCustomMonth ? `${MONTHS_FR[statsCustomMonth.month]} ${statsCustomMonth.year}` : `Année ${year}`;
                   const totalDays = stats.reduce((s, x) => s + x.days, 0);
@@ -5117,7 +5117,10 @@ function PlanningApp({ currentUser, onLogout }) {
                         const todayPeriodYear = (new Date().getMonth() >= 5) ? new Date().getFullYear() : new Date().getFullYear() - 1;
                         const periodCurrent = `Juin ${todayPeriodYear} → Mai ${todayPeriodYear + 1}`;
                         const periodNext = `Juin ${todayPeriodYear + 1} → Mai ${todayPeriodYear + 2}`;
-                        const pct = totalDays > 0 ? Math.round((s.days / totalDays) * 100) : 0;
+                        const quota = s.quota || 0;
+                        const pct = quota > 0 ? Math.min(100, Math.round((s.days / quota) * 100)) : 0;
+                        const over = quota > 0 && s.days > quota;
+                        const isYear = statsFilter !== "month" && statsFilter !== "custom";
                         return (
                           <div key={s.key} className={"sc" + ((isCp ? counts.cp_current + counts.cp_next : s.days) === 0 ? " sc-zero" : "")} style={{ "--c": s.color }}>
                             <div className="sc-top">
@@ -5138,8 +5141,21 @@ function PlanningApp({ currentUser, onLogout }) {
                             ) : (
                               <div>
                                 <div className={"sc-value" + (s.days === 0 ? " is-zero" : "")}>{fmtDays(s.days)}<span className="sc-unit">{s.days > 1 ? "jours" : "jour"}</span></div>
-                                <div className="sc-bar"><div className="sc-fill" style={{ width: pct + "%" }} /></div>
-                                <div className="sc-foot"><span>{pct} % du total</span><span>{periodLabel}</span></div>
+                                {quota > 0 ? (
+                                  <>
+                                    <div className="sc-bar" role="progressbar" aria-valuemin={0} aria-valuemax={quota} aria-valuenow={s.days}>
+                                      <div className="sc-fill" style={{ width: pct + "%", background: over ? "#ef4444" : undefined }} />
+                                    </div>
+                                    <div className="sc-foot">
+                                      <span style={over ? { color: "#ef4444", fontWeight: 700 } : undefined}>
+                                        {over ? `Dépassement de ${fmtDays(s.days - quota)} j` : isYear ? `Reste ${fmtDays(quota - s.days)} j` : `${pct} % du quota annuel`}
+                                      </span>
+                                      <span>Quota : {fmtDays(quota)} j / an</span>
+                                    </div>
+                                  </>
+                                ) : (
+                                  <div className="sc-foot" style={{ marginTop: 0 }}><span>{periodLabel}</span></div>
+                                )}
                               </div>
                             )}
                           </div>
