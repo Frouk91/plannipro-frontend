@@ -730,8 +730,8 @@ function PlanningTooltip() {
       top: tip.y + 16,
       left: tx,
       transform: 'translateX(-50%)',
-      background: 'rgba(var(--panel,24,24,28),0.97)',
-      color: '#fff',
+      background: 'var(--t2c2c30)',
+      color: 'var(--te2e8f0)',
       fontSize: 11,
       fontWeight: 600,
       fontFamily: "'Outfit', sans-serif",
@@ -740,8 +740,8 @@ function PlanningTooltip() {
       zIndex: 9999999,
       pointerEvents: 'none',
       whiteSpace: 'nowrap',
-      boxShadow: '0 8px 28px rgba(0,0,0,0.55)',
-      border: '1px solid rgba(var(--ink),0.12)',
+      boxShadow: '0 6px 18px rgba(0,0,0,0.22)',
+      border: '1px solid rgba(var(--ink),0.16)',
       letterSpacing: '0.2px',
     }}>
       <div style={{
