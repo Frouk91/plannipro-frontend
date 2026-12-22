@@ -5275,88 +5275,90 @@ function PlanningApp({ currentUser, onLogout }) {
           }
           return (
             <div onClick={e => e.stopPropagation()} style={{
-              position: "fixed", top: "50%", left: "50%",
-              background: "linear-gradient(160deg,var(--t1f1f23) 0%,var(--t2c2c30) 100%)", border: "1px solid rgba(var(--ink),0.1)", borderRadius: 18, boxShadow: "0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(var(--ink),0.05) inset",
-              zIndex: 99999, width: 320, overflow: "hidden", animation: "modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards"
+              position: "fixed", top: "50%", left: "50%", display: "flex", flexDirection: "column",
+              width: 360, maxWidth: "94vw", maxHeight: "calc(100vh - 32px)",
+              background: "var(--t222226)", border: "1px solid rgba(var(--ink),0.12)", borderRadius: 18,
+              boxShadow: "0 24px 60px rgba(0,0,0,0.35)", zIndex: 99999, overflow: "hidden",
+              animation: "modalIn 0.25s ease forwards"
             }}>
-              {/* Header */}
-              <div style={{ padding: "16px 18px 14px", borderBottom: "1px solid rgba(var(--ink),0.07)", background: "linear-gradient(135deg,rgba(99,102,241,0.15),rgba(6,182,212,0.08))" }}>
-                <div style={{ fontSize: 10, color: "#6366f1", fontWeight: 700, marginBottom: 4, textTransform: "uppercase", letterSpacing: "0.8px" }}>{isManager ? "📅 Poser un congé" : "📅 Nouvelle demande"}</div>
-                <div style={{ fontSize: 15, fontWeight: 800, color: "var(--tf1f5f9)", letterSpacing: "-0.3px" }}>
-                  {requestModal.start === requestModal.end ? formatDate(requestModal.start) : `${formatDate(requestModal.start)} → ${formatDate(requestModal.end)}`}
+              {/* En-tête fixe */}
+              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, padding: "16px 16px 14px 20px", borderBottom: "1px solid rgba(var(--ink),0.08)", flexShrink: 0 }}>
+                <div>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: "var(--t9aa6bd)", marginBottom: 3 }}>{isManager ? "Poser un congé" : "Nouvelle demande"}</div>
+                  <div style={{ fontSize: 17, fontWeight: 800, color: "var(--tf1f5f9)", letterSpacing: "-0.3px" }}>
+                    {requestModal.start === requestModal.end ? formatDate(requestModal.start) : `${formatDate(requestModal.start)} → ${formatDate(requestModal.end)}`}
+                  </div>
                 </div>
+                <button type="button" aria-label="Fermer" onClick={() => { setRequestModal(null); setExpandedLeaveType(null); setRequestReason(""); }}
+                  style={{ width: 30, height: 30, borderRadius: 9, border: "none", background: "rgba(var(--ink),0.06)", color: "var(--t9aa6bd)", cursor: "pointer", fontSize: 14, flexShrink: 0 }}>✕</button>
               </div>
-              {/* Liste des types */}
-              <div style={{ padding: "6px 0", background: "transparent" }}>
-                {displayTypes.map(t => {
-                  const isGrouped = isCpFamily(t) || isRttFamily(t) || isVeilleFamily(t);
-                  const isOpen = expandedLeaveType === t.id;
-                  return (
-                    <div key={t.id}>
-                      <button onClick={() => handleTypeClick(t)} style={{
-                        display: "flex", alignItems: "center", gap: 12, width: "100%", padding: "10px 16px",
-                        border: "none", background: isOpen ? t.color + "25" : "none", cursor: "pointer",
-                        textAlign: "left", transition: "background 0.1s"
-                      }}
-                        onMouseEnter={e => { if (!isOpen) e.currentTarget.style.background = "rgba(var(--ink),0.06)"; }}
-                        onMouseLeave={e => { if (!isOpen) e.currentTarget.style.background = "none"; }}>
-                        <div style={{ width: 12, height: 12, borderRadius: "50%", background: t.color, flexShrink: 0, boxShadow: `0 0 0 3px ${t.color}25` }} />
-                        <span style={{ fontSize: 13, fontWeight: 600, color: "var(--tf1f5f9)", flex: 1 }}>{t.label}</span>
-                        <span style={{ fontSize: 10, color: "#64748b", background: "rgba(var(--ink),0.08)", padding: "2px 7px", borderRadius: 4, fontWeight: 700 }}>{leaveAbbr(t.label)}</span>
-                        {isGrouped && <span style={{ fontSize: 10, color: t.color, marginLeft: 2, transition: "transform 0.2s", display: "inline-block", transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}>▾</span>}
-                      </button>
-                      {/* Sous-menu Matin / Après-midi / Journée */}
-                      {isGrouped && isOpen && (
-                        <div style={{ background: t.color + "20", borderTop: `1px solid ${t.color}40`, borderBottom: `1px solid ${t.color}40`, padding: "8px 16px 10px" }}>
-                          <div style={{ fontSize: 10, fontWeight: 700, color: t.color, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 7 }}>Choisir la période</div>
-                          <div style={{ display: "flex", gap: 7 }}>
+
+              {/* Corps défilant */}
+              <div style={{ overflowY: "auto", flex: 1, minHeight: 0 }}>
+                <div style={{ padding: "12px 16px 4px" }}>
+                  <input onChange={e => setRequestReason(e.target.value)} placeholder="Motif (optionnel), à saisir avant de choisir"
+                    style={{ width: "100%", height: 36, padding: "0 12px", borderRadius: 10, border: "1px solid rgba(var(--ink),0.12)", background: "rgba(var(--ink),0.04)", fontSize: 12, color: "var(--tf1f5f9)", outline: "none", boxSizing: "border-box" }} />
+                </div>
+
+                <div style={{ padding: "10px 16px 4px", fontSize: 10, fontWeight: 700, color: "var(--t9aa6bd)", textTransform: "uppercase", letterSpacing: "0.8px" }}>Type de congé</div>
+                <div style={{ padding: "0 8px 6px" }}>
+                  {displayTypes.map(t => {
+                    const isGrouped = isCpFamily(t) || isRttFamily(t) || isVeilleFamily(t);
+                    const isOpen = expandedLeaveType === t.id;
+                    return (
+                      <div key={t.id} style={{ borderRadius: 11, background: isOpen ? t.color + "14" : "transparent", marginBottom: 2 }}>
+                        <button onClick={() => handleTypeClick(t)} style={{
+                          display: "flex", alignItems: "center", gap: 11, width: "100%", padding: "8px 10px",
+                          border: "none", borderRadius: 11, background: "none", cursor: "pointer", textAlign: "left", transition: "background 0.12s"
+                        }}
+                          onMouseEnter={e => { if (!isOpen) e.currentTarget.style.background = "rgba(var(--ink),0.06)"; }}
+                          onMouseLeave={e => { e.currentTarget.style.background = "none"; }}>
+                          <span style={{ width: 10, height: 10, borderRadius: "50%", background: t.color, flexShrink: 0 }} />
+                          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--tf1f5f9)", flex: 1 }}>{t.label}</span>
+                          <span style={{ fontSize: 10, color: "var(--t9aa6bd)", background: "rgba(var(--ink),0.08)", padding: "2px 7px", borderRadius: 6, fontWeight: 700 }}>{leaveAbbr(t.label)}</span>
+                          {isGrouped && <span style={{ fontSize: 10, color: "var(--t9aa6bd)", display: "inline-block", transition: "transform 0.2s", transform: isOpen ? "rotate(180deg)" : "none" }}>▾</span>}
+                        </button>
+                        {isGrouped && isOpen && (
+                          <div style={{ display: "flex", gap: 6, padding: "2px 10px 10px 31px" }}>
                             {[
-                              { key: "journee", label: "☀️ Journée", sub: "complète" },
-                              { key: "matin", label: "Matin", sub: "½ journée" },
-                              { key: "apres-midi", label: "Après-midi", sub: "½ journée" },
+                              { key: "journee", label: "Journée" },
+                              { key: "matin", label: "Matin" },
+                              { key: "apres-midi", label: "Après-midi" },
                             ].filter(opt => isVeilleFamily(t) ? opt.key !== "journee" : true).map(opt => (
                               <button key={opt.key} onClick={() => submitPeriod(t, opt.key)} style={{
-                                flex: 1, padding: "8px 4px", borderRadius: 9, border: `1.5px solid ${t.color}50`,
-                                background: "rgba(var(--ink),0.05)", cursor: "pointer", textAlign: "center", transition: "all 0.15s"
+                                flex: 1, height: 32, borderRadius: 9, border: `1px solid ${t.color}66`, background: "rgba(var(--ink),0.04)",
+                                color: "var(--tf1f5f9)", fontSize: 12, fontWeight: 700, cursor: "pointer", transition: "all 0.15s"
                               }}
-                                onMouseEnter={e => { e.currentTarget.style.background = t.color; e.currentTarget.style.color = "#fff"; Array.from(e.currentTarget.querySelectorAll("span")).forEach(s => s.style.color = "rgba(var(--ink),0.8)"); }}
-                                onMouseLeave={e => { e.currentTarget.style.background = "rgba(var(--ink),0.05)"; e.currentTarget.style.color = ""; Array.from(e.currentTarget.querySelectorAll("span")).forEach(s => s.style.color = ""); }}>
-                                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--tf1f5f9)", lineHeight: 1.3 }}>{opt.label}</div>
-                                <span style={{ fontSize: 9, color: "var(--t94a3b8)", fontWeight: 500 }}>{opt.sub}</span>
-                              </button>
+                                onMouseEnter={e => { e.currentTarget.style.background = t.color; e.currentTarget.style.color = "#fff"; }}
+                                onMouseLeave={e => { e.currentTarget.style.background = "rgba(var(--ink),0.04)"; e.currentTarget.style.color = ""; }}>{opt.label}</button>
                             ))}
                           </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-              {/* Raison */}
-              <div style={{ padding: "8px 16px 14px", borderTop: "1px solid rgba(var(--ink),0.08)" }}>
-                {/* ── SECTION PRÉSENCES SITE ── */}
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
                 {presenceTypes.length > 0 && (
-                  <div style={{ borderTop: "1px solid rgba(var(--ink),0.07)", padding: "8px 0 4px" }}>
-                    <div style={{ padding: "4px 16px 6px", fontSize: 9, fontWeight: 800, color: "#475569", textTransform: "uppercase", letterSpacing: "1px" }}>🏢 Présence sur site</div>
-                    <div style={{ display: "flex", gap: 6, padding: "0 14px 6px" }}>
+                  <>
+                    <div style={{ padding: "8px 16px 6px", fontSize: 10, fontWeight: 700, color: "var(--t9aa6bd)", textTransform: "uppercase", letterSpacing: "0.8px", borderTop: "1px solid rgba(var(--ink),0.08)" }}>Présence sur site</div>
+                    <div style={{ display: "flex", gap: 8, padding: "0 16px 14px" }}>
                       {presenceTypes.map(t => (
                         <button key={t.id} onClick={() => { setRequestModal(null); setExpandedLeaveType(null); submitRequest(t, requestReason); }}
-                          style={{ flex: 1, padding: "9px 8px", borderRadius: 10, border: `2px solid ${t.color}`, background: t.color + "20", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 3, transition: "all 0.15s" }}
-                          onMouseEnter={e => { e.currentTarget.style.background = t.color; e.currentTarget.children[0].style.color = "#fff"; e.currentTarget.children[1].style.color = "#fff"; }}
-                          onMouseLeave={e => { e.currentTarget.style.background = t.color + "20"; e.currentTarget.children[0].style.color = t.color; e.currentTarget.children[1].style.color = "rgba(var(--ink),0.6)"; }}>
-                          <span style={{ fontSize: 18 }}>{(t.code || "").toLowerCase() === "rueil" || (t.label || "").toLowerCase() === "rueil" ? "🏢" : "🗼"}</span>
-                          <span style={{ fontSize: 12, fontWeight: 800, color: t.color, transition: "color 0.15s" }}>{t.label}</span>
-                          <span style={{ fontSize: 9, color: "rgba(var(--ink),0.5)", transition: "color 0.15s" }}>Présence site</span>
+                          style={{ flex: 1, height: 38, borderRadius: 10, border: `1.5px solid ${t.color}`, background: t.color + "18", color: "var(--tf1f5f9)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, fontSize: 13, fontWeight: 700, transition: "all 0.15s" }}
+                          onMouseEnter={e => { e.currentTarget.style.background = t.color; e.currentTarget.style.color = "#fff"; }}
+                          onMouseLeave={e => { e.currentTarget.style.background = t.color + "18"; e.currentTarget.style.color = ""; }}>
+                          <span style={{ fontSize: 15 }}>{(t.code || "").toLowerCase() === "rueil" || (t.label || "").toLowerCase() === "rueil" ? "🏢" : "🗼"}</span>{t.label}
                         </button>
                       ))}
                     </div>
-                  </div>
+                  </>
                 )}
-                <input onChange={e => setRequestReason(e.target.value)} placeholder="Raison (optionnel)..." style={{ width: "100%", padding: "8px 12px", borderRadius: 8, border: "1.5px solid rgba(var(--ink),0.1)", background: "rgba(var(--ink),0.05)", fontSize: 12, color: "var(--tcbd5e1)", outline: "none", boxSizing: "border-box" }} />
               </div>
-              <button onClick={() => { setRequestModal(null); setExpandedLeaveType(null); setRequestReason(""); }} style={{ width: "100%", padding: "11px", border: "none", borderTop: "1px solid rgba(var(--ink),0.07)", background: "rgba(var(--ink),0.02)", cursor: "pointer", fontSize: 12, color: "#64748b", fontWeight: 600, letterSpacing: "0.2px", transition: "all 0.15s" }}
-                onMouseEnter={e => { e.currentTarget.style.background = "rgba(var(--ink),0.05)"; e.currentTarget.style.color = "var(--t94a3b8)"; }}
-                onMouseLeave={e => { e.currentTarget.style.background = "rgba(var(--ink),0.02)"; e.currentTarget.style.color = "#64748b"; }}>✕ Annuler</button>
+
+              {/* Pied fixe */}
+              <button onClick={() => { setRequestModal(null); setExpandedLeaveType(null); setRequestReason(""); }}
+                style={{ flexShrink: 0, width: "100%", height: 42, border: "none", borderTop: "1px solid rgba(var(--ink),0.08)", background: "rgba(var(--ink),0.03)", cursor: "pointer", fontSize: 12.5, color: "var(--t9aa6bd)", fontWeight: 600 }}>Annuler</button>
             </div>
           );
         })()
