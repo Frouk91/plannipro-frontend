@@ -891,14 +891,14 @@ function LoginPage({ onLogin }) {
               fontFamily: "'Space Grotesk', sans-serif",
               fontSize: "52px",
               fontWeight: "800",
-              margin: "0 0 28px", textAlign: "center",
+              margin: "0 0 20px", textAlign: "center",
               letterSpacing: "-3px",
               background: "linear-gradient(135deg, #ffffff 0%, #e0e7ff 40%, #a5b4fc 70%, #818cf8 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
               backgroundClip: "text",
               filter: "drop-shadow(0 0 20px rgba(165,180,252,0.4))",
-              lineHeight: 1.1
+              lineHeight: 1.25, paddingBottom: "0.12em", overflow: "visible"
             }}>Planning</h1>
         </div>
 
@@ -5372,23 +5372,24 @@ function PlanningApp({ currentUser, onLogout }) {
           return (
             <>
               <div onClick={() => setAddLeaveModal(false)} style={{ position: "fixed", inset: 0, background: "rgba(var(--panel,18,18,22),0.75)", zIndex: 99998, backdropFilter: "blur(6px)" }} />
-              <div onClick={e => e.stopPropagation()} style={{ position: "fixed", top: "50%", left: "50%", background: "linear-gradient(145deg,var(--t222226),var(--t323236))", border: "1px solid rgba(var(--ink),0.08)", borderRadius: 20, boxShadow: "0 30px 80px rgba(0,0,0,0.6)", zIndex: 99999, width: 440, maxWidth: "95vw", animation: "modalIn 0.3s cubic-bezier(0.34,1.56,0.64,1) forwards" }}>
-                <div className="modal-header" style={{ background: "transparent", color: "var(--te2e8f0)", borderBottom: "1px solid rgba(var(--ink),0.08)" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <div>
-                      <div style={{ fontSize: 16, fontWeight: 800, marginBottom: 2 }}>📅 Poser un congé</div>
-                      <div style={{ fontSize: 11, opacity: 0.8 }}>Remplissez les informations ci-dessous</div>
-                    </div>
-                    <button onClick={() => setAddLeaveModal(false)} style={{ background: "rgba(var(--ink),0.2)", border: "none", borderRadius: 8, color: "#fff", cursor: "pointer", fontSize: 16, width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+              <div onClick={e => e.stopPropagation()} style={{ position: "fixed", top: "50%", left: "50%", display: "flex", flexDirection: "column", width: 440, maxWidth: "94vw", maxHeight: "calc(100vh - 32px)", background: "var(--t222226)", border: "1px solid rgba(var(--ink),0.12)", borderRadius: 20, boxShadow: "0 28px 70px rgba(0,0,0,0.38)", zIndex: 99999, overflow: "hidden", animation: "modalIn 0.25s ease forwards" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 20px 16px 24px", borderBottom: "1px solid rgba(var(--ink),0.08)", flexShrink: 0 }}>
+                  <div style={{ width: 42, height: 42, borderRadius: 13, display: "grid", placeItems: "center", background: "rgba(63,118,174,0.18)", color: "var(--tA9CCEC)", flexShrink: 0 }}>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3" /><path d="M8 2.5v4M16 2.5v4M3 10h18M12 13.5v5M9.5 16h5" /></svg>
                   </div>
+                  <div style={{ flex: 1 }}>
+                    <div style={{ fontSize: 17, fontWeight: 800, color: "var(--tf1f5f9)", letterSpacing: "-0.3px" }}>{isManager ? "Poser un congé" : "Demander un congé"}</div>
+                    <div style={{ fontSize: 12, color: "var(--t9aa6bd)", marginTop: 2 }}>Choisissez les dates et le type de congé</div>
+                  </div>
+                  <button type="button" aria-label="Fermer" onClick={() => setAddLeaveModal(false)} style={{ width: 32, height: 32, borderRadius: 10, border: "none", background: "rgba(var(--ink),0.06)", color: "var(--t9aa6bd)", cursor: "pointer", fontSize: 14, flexShrink: 0 }}>✕</button>
                 </div>
-                <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 16, background: "transparent" }}>
+                <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 18, overflowY: "auto", flex: 1, minHeight: 0 }}>
                   {isManager && (
                     <div>
-                      <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#475569", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 6 }}>Agent</label>
+                      <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", letterSpacing: "0.3px", marginBottom: 7 }}>Agent</label>
                       <div style={{ position: "relative" }} onClick={e => e.stopPropagation()}>
                         <div onClick={() => { setAlShowAgentDrop(p => !p); setAlSearchQuery(""); }}
-                          style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 12px", borderRadius: 9, border: "`1.5px solid ${alShowAgentDrop ? \"#3F76AE\" : \"rgba(var(--ink),0.12)\"}`", background: "rgba(var(--ink),0.05)", cursor: "pointer" }}>
+                          style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 42, padding: "6px 12px", borderRadius: 11, border: `1.5px solid ${alShowAgentDrop ? "#3F76AE" : "rgba(var(--ink),0.12)"}`, background: "rgba(var(--ink),0.05)", cursor: "pointer" }}>
                           {selectedAlAgent ? (
                             <>
                               <div style={{ width: 26, height: 26, borderRadius: "50%", background: teamGradient(selectedAlAgent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0 }}>{selectedAlAgent.avatar}</div>
@@ -5403,7 +5404,7 @@ function PlanningApp({ currentUser, onLogout }) {
                         {alShowAgentDrop && (
                           <div style={{ position: "absolute", top: "calc(100% + 4px)", left: 0, right: 0, ...POPUP_SURFACE, borderRadius: 12, zIndex: 99999, overflow: "hidden", animation: "slideIn 0.15s ease" }}>
                             <div style={{ padding: "8px 10px", borderBottom: "1px solid rgba(var(--ink),0.08)" }}>
-                              <input autoFocus value={alSearchQuery} onChange={e => setAlSearchQuery(e.target.value)} placeholder="🔍 Rechercher..." style={{ width: "100%", padding: "6px 10px", borderRadius: 7, border: "1.5px solid var(--te2e8f0)", fontSize: 12, outline: "none", boxSizing: "border-box" }} />
+                              <input autoFocus value={alSearchQuery} onChange={e => setAlSearchQuery(e.target.value)} placeholder="Rechercher un agent…" style={{ width: "100%", height: 34, padding: "0 10px", borderRadius: 9, border: "1px solid rgba(var(--ink),0.14)", background: "rgba(var(--ink),0.05)", color: "var(--tf1f5f9)", fontSize: 12, outline: "none", boxSizing: "border-box" }} />
                             </div>
                             <div style={{ maxHeight: 220, overflowY: "auto" }}>
                               {agents.filter(a => a.role !== "admin" && (!alSearchQuery || a.name.toLowerCase().includes(alSearchQuery.toLowerCase()) || (a.team || "").toLowerCase().includes(alSearchQuery.toLowerCase()))).map(a => (
@@ -5425,11 +5426,11 @@ function PlanningApp({ currentUser, onLogout }) {
                   )}
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                     <div style={{ position: "relative" }} onClick={e => e.stopPropagation()}>
-                      <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#475569", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 6 }}>Date de début</label>
+                      <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", letterSpacing: "0.3px", marginBottom: 7 }}>Date de début</label>
                       <button onClick={() => { setAlShowStartCal(p => !p); setAlShowEndCal(false); }}
-                        style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${alShowStartCal ? "#3F76AE" : "rgba(var(--ink),0.12)"}`, background: "rgba(var(--ink),0.05)", cursor: "pointer", fontSize: 13, color: addLeaveForm.startDate ? "var(--tf1f5f9)" : "#475569", textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                        style={{ width: "100%", height: 42, padding: "0 12px", borderRadius: 11, border: `1.5px solid ${alShowStartCal ? "#3F76AE" : "rgba(var(--ink),0.12)"}`, background: "rgba(var(--ink),0.05)", cursor: "pointer", fontSize: 13, color: addLeaveForm.startDate ? "var(--tf1f5f9)" : "var(--t7f8cab)", textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                         <span>{addLeaveForm.startDate ? new Date(addLeaveForm.startDate + "T00:00:00").toLocaleDateString("fr-FR") : "Choisir..."}</span>
-                        <span style={{ fontSize: 14 }}>📅</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--t9aa6bd)", flexShrink: 0 }}><rect x="3" y="4.5" width="18" height="17" rx="3" /><path d="M8 2.5v4M16 2.5v4M3 10h18" /></svg>
                       </button>
                       {alShowStartCal && (
                         <div style={{ position: "absolute", top: "calc(100% + 6px)", left: 0, zIndex: 999999 }}>
@@ -5438,11 +5439,11 @@ function PlanningApp({ currentUser, onLogout }) {
                       )}
                     </div>
                     <div style={{ position: "relative" }} onClick={e => e.stopPropagation()}>
-                      <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#475569", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 6 }}>Date de fin</label>
+                      <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", letterSpacing: "0.3px", marginBottom: 7 }}>Date de fin</label>
                       <button onClick={() => { setAlShowEndCal(p => !p); setAlShowStartCal(false); }}
-                        style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${alShowEndCal ? "#3F76AE" : "rgba(var(--ink),0.12)"}`, background: "rgba(var(--ink),0.05)", cursor: "pointer", fontSize: 13, color: addLeaveForm.endDate ? "var(--tf1f5f9)" : "#475569", textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                        style={{ width: "100%", height: 42, padding: "0 12px", borderRadius: 11, border: `1.5px solid ${alShowEndCal ? "#3F76AE" : "rgba(var(--ink),0.12)"}`, background: "rgba(var(--ink),0.05)", cursor: "pointer", fontSize: 13, color: addLeaveForm.endDate ? "var(--tf1f5f9)" : "var(--t7f8cab)", textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                         <span>{addLeaveForm.endDate ? new Date(addLeaveForm.endDate + "T00:00:00").toLocaleDateString("fr-FR") : "Choisir..."}</span>
-                        <span style={{ fontSize: 14 }}>📅</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--t9aa6bd)", flexShrink: 0 }}><rect x="3" y="4.5" width="18" height="17" rx="3" /><path d="M8 2.5v4M16 2.5v4M3 10h18" /></svg>
                       </button>
                       {alShowEndCal && (
                         <div style={{ position: "absolute", top: "calc(100% + 6px)", right: 0, zIndex: 999999 }}>
@@ -5466,15 +5467,15 @@ function PlanningApp({ currentUser, onLogout }) {
                       displayLTs.find(t => t.id === addLeaveForm.leaveTypeId && (isCpType(t) || isRttType(t) || isVeilleType(t))) ? addLeaveForm.leaveTypeId : null;
                     return (
                       <div>
-                        <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#475569", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 8 }}>Type de congé</label>
+                        <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", letterSpacing: "0.3px", marginBottom: 8 }}>Type de congé</label>
                         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                           {displayLTs.map(t => {
                             const isGrouped = isCpType(t) || isRttType(t) || isVeilleType(t);
                             const isSelected = addLeaveForm.leaveTypeId === t.id;
                             return (
                               <button key={t.id} onClick={() => setAddLeaveForm(f => ({ ...f, leaveTypeId: t.id, _period: null }))}
-                                style={{ display: "flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 8, border: `2px solid ${isSelected ? t.color : "rgba(var(--ink),0.1)"}`, background: isSelected ? t.color + "30" : "rgba(var(--ink),0.04)", cursor: "pointer", fontSize: 12, fontWeight: isSelected ? 700 : 500, color: isSelected ? t.color : "#64748b", transition: "all 0.15s" }}>
-                                <div style={{ width: 8, height: 8, borderRadius: "50%", background: t.color, flexShrink: 0 }} />
+                                style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 13px", borderRadius: 99, border: `1.5px solid ${isSelected ? t.color : "rgba(var(--ink),0.12)"}`, background: isSelected ? t.color + "22" : "rgba(var(--ink),0.03)", boxShadow: isSelected ? `0 0 0 3px ${t.color}22` : "none", cursor: "pointer", fontSize: 12.5, fontWeight: isSelected ? 700 : 500, color: isSelected ? "var(--tf1f5f9)" : "var(--t9aa6bd)", transition: "all 0.15s" }}>
+                                <div style={{ width: 9, height: 9, borderRadius: "50%", background: t.color, flexShrink: 0 }} />
                                 {t.label}
                                 {isGrouped && <span style={{ fontSize: 9, opacity: 0.55, marginLeft: 1 }}>▾</span>}
                               </button>
@@ -5486,22 +5487,19 @@ function PlanningApp({ currentUser, onLogout }) {
                           const parentType = displayLTs.find(t => t.id === openParentId);
                           const halfType = isCpType(parentType) ? halfCp : isRttType(parentType) ? halfRtt : null;
                           return (
-                            <div style={{ marginTop: 10, padding: "10px 12px", borderRadius: 10, background: parentType.color + "15", border: `1.5px solid ${parentType.color}40` }}>
-                              <div style={{ fontSize: 10, fontWeight: 800, color: parentType.color, textTransform: "uppercase", letterSpacing: "1px", marginBottom: 8 }}>Choisir la période</div>
-                              <div style={{ display: "flex", gap: 7 }}>
+                            <div style={{ marginTop: 12 }}>
+                              <div style={{ fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", letterSpacing: "0.3px", marginBottom: 7 }}>Période</div>
+                              <div style={{ display: "flex", padding: 3, gap: 3, borderRadius: 12, background: "rgba(var(--ink),0.05)", border: "1px solid rgba(var(--ink),0.08)" }}>
                                 {[
-                                  { key: "journee", label: "☀️ Journée", sub: "complète" },
-                                  { key: "matin", label: "Matin", sub: "½ journée" },
-                                  { key: "apres-midi", label: "Après-midi", sub: "½ journée" },
+                                  { key: "journee", label: "Journée" },
+                                  { key: "matin", label: "Matin" },
+                                  { key: "apres-midi", label: "Après-midi" },
                                 ].filter(opt => isVeilleType(parentType) ? opt.key !== "journee" : true).map(opt => {
                                   const isSelPeriod = addLeaveForm._period === opt.key;
                                   return (
                                     <button key={opt.key}
                                       onClick={() => setAddLeaveForm(f => ({ ...f, _period: opt.key, leaveTypeId: isVeilleType(parentType) ? parentType.id : (opt.key === "journee" ? parentType.id : (halfType ? halfType.id : parentType.id)) }))}
-                                      style={{ flex: 1, padding: "8px 4px", borderRadius: 9, border: `1.5px solid ${isSelPeriod ? parentType.color : "rgba(var(--ink),0.12)"}`, background: isSelPeriod ? parentType.color : "rgba(var(--ink),0.05)", cursor: "pointer", textAlign: "center", transition: "all 0.15s" }}>
-                                      <div style={{ fontSize: 11, fontWeight: 700, color: isSelPeriod ? "#fff" : "var(--tf1f5f9)", lineHeight: 1.3 }}>{opt.label}</div>
-                                      <span style={{ fontSize: 9, color: isSelPeriod ? "rgba(var(--ink),0.75)" : "var(--t94a3b8)", fontWeight: 500 }}>{opt.sub}</span>
-                                    </button>
+                                      style={{ flex: 1, height: 34, borderRadius: 9, border: "none", background: isSelPeriod ? parentType.color : "transparent", color: isSelPeriod ? "#fff" : "var(--tf1f5f9)", fontSize: 12.5, fontWeight: 700, cursor: "pointer", transition: "all 0.15s" }}>{opt.label}</button>
                                   );
                                 })}
                               </div>
@@ -5512,9 +5510,9 @@ function PlanningApp({ currentUser, onLogout }) {
                     );
                   })()}
                   <div>
-                    <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "#475569", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 6 }}>Raison <span style={{ fontWeight: 400, color: "#475569", textTransform: "none" }}>(optionnel)</span></label>
+                    <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", letterSpacing: "0.3px", marginBottom: 7 }}>Raison <span style={{ fontWeight: 400, color: "var(--t7f8cab)" }}>(optionnel)</span></label>
                     <input value={addLeaveForm.reason} onChange={e => setAddLeaveForm(f => ({ ...f, reason: e.target.value }))} placeholder="Motif du congé..."
-                      style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: "1.5px solid rgba(var(--ink),0.12)", fontSize: 13, color: "var(--tf1f5f9)", background: "rgba(var(--ink),0.05)", outline: "none", boxSizing: "border-box" }}
+                      style={{ width: "100%", height: 42, padding: "0 12px", borderRadius: 11, border: "1.5px solid rgba(var(--ink),0.12)", fontSize: 13, color: "var(--tf1f5f9)", background: "rgba(var(--ink),0.05)", outline: "none", boxSizing: "border-box" }}
                       onFocus={e => e.target.style.borderColor = "#3F76AE"} onBlur={e => e.target.style.borderColor = "rgba(var(--ink),0.12)"} />
                   </div>
                 </div>
@@ -5524,7 +5522,7 @@ function PlanningApp({ currentUser, onLogout }) {
                   const endWE = addLeaveForm.endDate && isWE(addLeaveForm.endDate);
                   if (!startWE && !endWE) return null;
                   return (
-                    <div style={{ margin: "0 24px 12px", padding: "10px 14px", background: "rgba(220,38,38,0.15)", border: "1.5px solid rgba(220,38,38,0.4)", borderRadius: 9, display: "flex", alignItems: "center", gap: 8 }}>
+                    <div style={{ margin: "0 24px 12px", flexShrink: 0, padding: "10px 14px", background: "rgba(220,38,38,0.15)", border: "1.5px solid rgba(220,38,38,0.4)", borderRadius: 9, display: "flex", alignItems: "center", gap: 8 }}>
                       <span style={{ fontSize: 16 }}>⚠️</span>
                       <span style={{ fontSize: 12, color: "var(--tfca5a5)", fontWeight: 600 }}>
                         {startWE && endWE ? "Les dates de début et de fin tombent un week-end." : startWE ? "La date de début tombe un week-end." : "La date de fin tombe un week-end."}{" "}Veuillez choisir des jours ouvrés.
@@ -5532,8 +5530,8 @@ function PlanningApp({ currentUser, onLogout }) {
                     </div>
                   );
                 })()}
-                <div style={{ padding: "0 24px 20px", display: "flex", gap: 10 }}>
-                  <button onClick={() => setAddLeaveModal(false)} style={{ flex: 1, padding: "10px", borderRadius: 10, border: "1px solid rgba(var(--ink),0.1)", background: "rgba(var(--ink),0.06)", cursor: "pointer", fontSize: 13, color: "var(--t94a3b8)", fontWeight: 500 }}>Annuler</button>
+                <div style={{ padding: "14px 24px 18px", display: "flex", gap: 10, borderTop: "1px solid rgba(var(--ink),0.08)", flexShrink: 0 }}>
+                  <button onClick={() => setAddLeaveModal(false)} style={{ flex: 1, height: 42, borderRadius: 11, border: "1px solid rgba(var(--ink),0.14)", background: "transparent", cursor: "pointer", fontSize: 13, color: "var(--t9aa6bd)", fontWeight: 600 }}>Annuler</button>
                   <button onClick={async () => {
                     const agentId = addLeaveForm.agentId || currentUser.id;
                     const lt = availLTs.find(t => t.id === addLeaveForm.leaveTypeId) || availLTs[0];
@@ -5558,8 +5556,8 @@ function PlanningApp({ currentUser, onLogout }) {
                     const isWE = (d) => { const day = new Date(d).getDay(); return day === 0 || day === 6; };
                     return !addLeaveForm.startDate || !addLeaveForm.endDate || (isManager && !addLeaveForm.agentId) || isWE(addLeaveForm.startDate) || isWE(addLeaveForm.endDate);
                   })()}
-                    className="btn-primary" style={{ flex: 2, padding: "10px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#3F76AE,var(--t5a92c8))", color: "#fff", cursor: "pointer", fontSize: 13, fontWeight: 700, boxShadow: "0 4px 14px rgba(63,118,174,0.35)", opacity: (() => { const isWE = (d) => { const day = new Date(d).getDay(); return day === 0 || day === 6; }; return (!addLeaveForm.startDate || !addLeaveForm.endDate || (isManager && !addLeaveForm.agentId) || isWE(addLeaveForm.startDate) || isWE(addLeaveForm.endDate)) ? 0.5 : 1; })() }}>
-                    ✅ Valider le congé
+                    className="btn-primary" style={{ flex: 2, height: 42, borderRadius: 11, border: "none", background: "linear-gradient(135deg,#3F76AE,var(--t5a92c8))", color: "#fff", cursor: "pointer", fontSize: 13, fontWeight: 700, boxShadow: "0 4px 14px rgba(63,118,174,0.35)", opacity: (() => { const isWE = (d) => { const day = new Date(d).getDay(); return day === 0 || day === 6; }; return (!addLeaveForm.startDate || !addLeaveForm.endDate || (isManager && !addLeaveForm.agentId) || isWE(addLeaveForm.startDate) || isWE(addLeaveForm.endDate)) ? 0.5 : 1; })() }}>
+                    Valider la demande
                   </button>
                 </div>
               </div>
@@ -5578,14 +5576,14 @@ function PlanningApp({ currentUser, onLogout }) {
             <div style={{ padding: "12px 16px", display: "flex", flexDirection: "column", gap: 10 }}>
               {["matin", "apres-midi"].map(period => (
                 <button key={period} onClick={() => setHalfDayPeriod(period)}
-                  style={{ padding: "12px 16px", borderRadius: 10, border: "2px solid " + (halfDayPeriod === period ? halfDayPendingType.color : "var(--te2e8f0)"), background: halfDayPeriod === period ? hexToLight(halfDayPendingType.color) : "var(--tf8fafc)", cursor: "pointer", display: "flex", alignItems: "center", gap: 12, transition: "all 0.15s" }}>
+                  style={{ padding: "12px 16px", borderRadius: 10, border: "2px solid " + (halfDayPeriod === period ? halfDayPendingType.color : "rgba(var(--ink),0.14)"), background: halfDayPeriod === period ? hexToLight(halfDayPendingType.color) : "rgba(var(--ink),0.04)", cursor: "pointer", display: "flex", alignItems: "center", gap: 12, transition: "all 0.15s" }}>
                   <div style={{ width: 32, height: 32, borderRadius: 6, overflow: "hidden", border: "1px solid " + halfDayPendingType.color + "40", flexShrink: 0 }}>
                     {period === "matin"
-                      ? <><div style={{ height: "50%", background: halfDayPendingType.color }} /><div style={{ height: "50%", background: "#fff" }} /></>
-                      : <><div style={{ height: "50%", background: "#fff" }} /><div style={{ height: "50%", background: halfDayPendingType.color }} /></>
+                      ? <><div style={{ height: "50%", background: halfDayPendingType.color }} /><div style={{ height: "50%", background: "rgba(var(--ink),0.18)" }} /></>
+                      : <><div style={{ height: "50%", background: "rgba(var(--ink),0.18)" }} /><div style={{ height: "50%", background: halfDayPendingType.color }} /></>
                     }
                   </div>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: halfDayPeriod === period ? halfDayPendingType.color : "var(--t374151)" }}>{period === "matin" ? "Matin" : "Après-midi"}</span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: halfDayPeriod === period ? halfDayPendingType.color : "var(--tf1f5f9)" }}>{period === "matin" ? "Matin" : "Après-midi"}</span>
                 </button>
               ))}
             </div>
