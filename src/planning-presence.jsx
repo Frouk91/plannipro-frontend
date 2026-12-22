@@ -2895,6 +2895,47 @@ function PlanningApp({ currentUser, onLogout }) {
   const astreinteTeamName = key => astreinteTeams.find(t => t.key === key)?.name || key;
   const astreinteShownTeams = astreinteFilter === "all" || !astreinteTeams.some(t => t.key === astreinteFilter)
     ? astreinteTeams : astreinteTeams.filter(t => t.key === astreinteFilter);
+  // ── Traitement des mails KYB/KYC : un agent de l'équipe Quadient par semaine (lundi → vendredi) ──
+  const KYB_TEAM = "Quadient", KYB_ROW = "mail";
+  const showKybRow = astreinteFilter === "all" || astreinteTeams.some(t => t.key === astreinteFilter && t.name === KYB_TEAM);
+  const kybAgents = agents.filter(a => a.team === KYB_TEAM && a.role !== "admin" && !["carol horlaville", "yannick loubery"].includes((a.name || "").toLowerCase()));
+  const weekKeysOf = anyKey => {
+    const [y, m, d] = anyKey.split("-").map(Number);
+    const mon = new Date(y, m - 1, d); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+    return Array.from({ length: 5 }, (_, i) => { const x = new Date(mon); x.setDate(mon.getDate() + i); return dateKey(x.getFullYear(), x.getMonth(), x.getDate()); })
+      .filter(k => !getFeries(Number(k.slice(0, 4)))[k]);
+  };
+  const assignKybWeek = (anyKey, agentId) => {
+    const keys = weekKeysOf(anyKey);
+    setAstreintes(prev => { const n = { ...prev }; keys.forEach(k => { n[`${KYB_TEAM}|${KYB_ROW}|${k}`] = { ...(prev[`${KYB_TEAM}|${KYB_ROW}|${k}`] || {}), agent_id: agentId }; }); return n; });
+    keys.forEach(k => saveAstreinte(KYB_TEAM, KYB_ROW, k, agentId));
+  };
+  const clearKybWeek = anyKey => {
+    weekKeysOf(anyKey).forEach(k => {
+      const e = astreintes[`${KYB_TEAM}|${KYB_ROW}|${k}`];
+      if (e?.id) deleteAstreinte(e.id, KYB_TEAM, KYB_ROW, k);
+      else if (e) setAstreintes(prev => { const n = { ...prev }; delete n[`${KYB_TEAM}|${KYB_ROW}|${k}`]; return n; });
+    });
+  };
+  // Rotation automatique : complète les semaines vides du mois en suivant l'ordre de l'équipe
+  const rotateKybMonth = () => {
+    if (kybAgents.length === 0) return;
+    const weeks = [];
+    const last = new Date(year, month + 1, 0).getDate();
+    for (let d = 1; d <= last; d++) {
+      const mondayKey = weekKeysOf(dateKey(year, month, d))[0];
+      if (mondayKey && !weeks.includes(mondayKey)) weeks.push(mondayKey);
+    }
+    const assignedAgent = wk => astreintes[`${KYB_TEAM}|${KYB_ROW}|${wk}`]?.agent_id;
+    const firstIdx = weeks.findIndex(wk => assignedAgent(wk));
+    const base = firstIdx >= 0 ? Math.max(0, kybAgents.findIndex(a => a.id === assignedAgent(weeks[firstIdx]))) : 0;
+    const from = firstIdx >= 0 ? firstIdx : 0;
+    weeks.forEach((wk, i) => {
+      if (assignedAgent(wk)) return;
+      const agent = kybAgents[(((base + (i - from)) % kybAgents.length) + kybAgents.length) % kybAgents.length];
+      if (agent) assignKybWeek(wk, agent.id);
+    });
+  };
   const astreinteRowStyle = name => {
     const p = teamPalette(name);
     return { color: p.accent, bg: p.row, border: mixVar(p.accent, "var(--t2a2a2e)", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
@@ -3866,7 +3907,7 @@ function PlanningApp({ currentUser, onLogout }) {
 
             {/* VUE SEMAINE ASTREINTE */}
             {planView === "week" && filterMode === "astreinte" && (() => {
-              function AstreinteWeekRow({ teamName, rowId, rowLabel, fridayOnly, color, bg, border, textColor, teamAgentsList }) {
+              function AstreinteWeekRow({ teamName, rowId, rowLabel, fridayOnly, weekly, color, bg, border, textColor, teamAgentsList }) {
                 return (
                   <tr style={{ borderBottom: "1px solid rgba(var(--ink),0.09)", height: 52, animation: "cascadeIn 0.5s ease-out forwards", opacity: 0 }}>
                     <td style={{ padding: "4px 12px", background: "var(--t2a2a2e)", fontSize: 11, fontWeight: 600, color: textColor, whiteSpace: "nowrap", minWidth: 160 }}>
@@ -3924,8 +3965,8 @@ function PlanningApp({ currentUser, onLogout }) {
                               setAstreinteSelStart(null); setAstreinteHovered(null);
                             } else {
                               setAstreinteDropdown({
-                                aKey, teamName, rowId, rowType: rowId, key: k, x: e.clientX, y: e.clientY, fridayOnly,
-                                onAgentPicked: fridayOnly ? null : (agentId) => { setAstreinteSelStart({ teamName, rowId, key: k, agentId }); setAstreinteHovered(k); },
+                                aKey, teamName, rowId, rowType: rowId, key: k, x: e.clientX, y: e.clientY, fridayOnly, weekly,
+                                onAgentPicked: weekly ? (agentId) => assignKybWeek(k, agentId) : fridayOnly ? null : (agentId) => { setAstreinteSelStart({ teamName, rowId, key: k, agentId }); setAstreinteHovered(k); },
                                 onErasePicked: () => { setAstreinteEraseStart({ teamName, rowId, key: k }); setAstreinteHovered(k); }
                               });
                             }
@@ -4009,6 +4050,21 @@ function PlanningApp({ currentUser, onLogout }) {
                           </React.Fragment>
                         );
                       })}
+                      {showKybRow && (() => {
+                        const kst = astreinteRowStyle(KYB_TEAM);
+                        return (
+                          <React.Fragment>
+                            <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
+                              <td colSpan={8} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC (par semaine)
+                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois en suivant l'ordre de l'équipe" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
+                                </span>
+                              </td>
+                            </tr>
+                            <AstreinteWeekRow teamName={KYB_TEAM} rowId={KYB_ROW} rowLabel="Mails KYB/KYC" fridayOnly={false} weekly={true} color={kst.color} bg={kst.bg} border={kst.border} textColor={kst.textColor} />
+                          </React.Fragment>
+                        );
+                      })()}
                     </tbody>
                   </table>
                 </div>
@@ -4048,7 +4104,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     <tbody>
                       {/* helper: render one astreinte row */}
                       {(() => {
-                        function AstreinteRow({ teamName, rowId, rowLabel, fridayOnly, color, bg, border, textColor, teamAgentsList }) {
+                        function AstreinteRow({ teamName, rowId, rowLabel, fridayOnly, weekly, color, bg, border, textColor, teamAgentsList }) {
                           return (
                             <tr style={{ borderBottom: "1px solid rgba(var(--ink),0.09)", height: 48 }}>
                               <td style={{ padding: "4px 10px", background: "var(--t2a2a2e)", fontSize: 11, fontWeight: 600, color: textColor, whiteSpace: "nowrap" }}>
@@ -4114,8 +4170,8 @@ function PlanningApp({ currentUser, onLogout }) {
                                       // Premier clic : ouvrir dropdown
                                       // fridayOnly = assignation directe (1 clic), sinon mode glisser
                                       setAstreinteDropdown({
-                                        aKey, teamName, rowId, rowType: rowId, key: k, x: e.clientX, y: e.clientY, fridayOnly,
-                                        onAgentPicked: fridayOnly ? null : (agentId) => {
+                                        aKey, teamName, rowId, rowType: rowId, key: k, x: e.clientX, y: e.clientY, fridayOnly, weekly,
+                                        onAgentPicked: weekly ? (agentId) => assignKybWeek(k, agentId) : fridayOnly ? null : (agentId) => {
                                           setAstreinteSelStart({ teamName, rowId, key: k, agentId });
                                           setAstreinteHovered(k);
                                         },
@@ -4185,6 +4241,21 @@ function PlanningApp({ currentUser, onLogout }) {
                                 </React.Fragment>
                               );
                             })}
+                      {showKybRow && (() => {
+                        const kst = astreinteRowStyle(KYB_TEAM);
+                        return (
+                          <React.Fragment>
+                            <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
+                              <td colSpan={daysInMonth + 1} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC (par semaine)
+                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois en suivant l'ordre de l'équipe" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
+                                </span>
+                              </td>
+                            </tr>
+                            <AstreinteRow teamName={KYB_TEAM} rowId={KYB_ROW} rowLabel="Mails KYB/KYC" fridayOnly={false} weekly={true} color={kst.color} bg={kst.bg} border={kst.border} textColor={kst.textColor} />
+                          </React.Fragment>
+                        );
+                      })()}
                           </React.Fragment>
                         );
                       })()}
@@ -5176,18 +5247,24 @@ function PlanningApp({ currentUser, onLogout }) {
           const { aKey, teamName: aTeamName, rowType, rowId, key: aDateKey, onAgentPicked } = astreinteDropdown;
           const ASTREINTE_EXCLUDED = ["carol horlaville", "yannick loubery"];
           const aTeamAgents = agents.filter(a => a.team === astreinteTeamName(aTeamName) && a.role !== "admin" && !ASTREINTE_EXCLUDED.includes(a.name.toLowerCase()));
-          const rowLabels = { "astreinte": "Astreinte vendredi", "action_serveur": "Action Serveur / Admin", "mail": "Mail", "es": "ES" };
+          const rowLabels = { "astreinte": "Astreinte vendredi", "action_serveur": "Action Serveur / Admin", "mail": "Mails KYB/KYC", "es": "ES" };
           const [ay, am, ad] = (aDateKey || "").split("-");
           const dateLabel = `${ad}/${am}`;
           return (
             <div onClick={e => e.stopPropagation()} style={{ position: "fixed", top: Math.max(8, Math.min(astreinteDropdown.y, window.innerHeight - 360)), left: Math.max(8, Math.min(astreinteDropdown.x, window.innerWidth - 260)), ...POPUP_SURFACE, borderRadius: 14, zIndex: 99999, minWidth: 240, maxHeight: 360, overflowY: "auto", animation: "slideIn 0.18s cubic-bezier(0.34,1.56,0.64,1)" }}>
               <div style={{ padding: "11px 16px", borderBottom: "1px solid rgba(var(--ink),0.08)", fontSize: 12, color: "var(--tfbbf24)", fontWeight: 700, background: "linear-gradient(rgba(245,158,11,0.12),rgba(245,158,11,0.12)), var(--t26262a)", position: "sticky", top: 0, zIndex: 1 }}>
                 <AstreinteIcon size={13} /> {astreinteTeamName(aTeamName)} — {rowLabels[rowType || rowId] || rowType || rowId}<br />
-                {astreinteDropdown.fridayOnly
+                {astreinteDropdown.weekly
+                  ? <span style={{ fontSize: 10, color: "var(--t94a3b8)", fontWeight: 400 }}>Cliquez sur un agent pour l'assigner à toute la semaine (lundi → vendredi)</span>
+                  : astreinteDropdown.fridayOnly
                   ? <span style={{ fontSize: 10, color: "var(--t94a3b8)", fontWeight: 400 }}>Cliquez sur un agent pour l'assigner à ce vendredi</span>
                   : <span style={{ fontSize: 10, color: "var(--t94a3b8)", fontWeight: 400 }}>Cliquez sur un agent puis glissez jusqu'à la date de fin</span>
                 }
               </div>
+              {astreinteDropdown.weekly && weekKeysOf(aDateKey).some(k => astreintes[`${KYB_TEAM}|${KYB_ROW}|${k}`]) && (
+                <button onClick={() => { clearKybWeek(aDateKey); setAstreinteDropdown(null); }}
+                  style={{ display: "flex", alignItems: "center", gap: 8, width: "100%", padding: "10px 16px", border: "none", borderBottom: "1px solid rgba(var(--ink),0.06)", background: "none", cursor: "pointer", fontSize: 12, color: "#f87171", fontWeight: 600 }}>✕ Retirer toute la semaine</button>
+              )}
               {!onAgentPicked && astreintes[aKey] && (
                 <button onClick={() => {
                   const astrToDelete = astreintes[aKey];
@@ -5222,7 +5299,7 @@ function PlanningApp({ currentUser, onLogout }) {
                   <div style={{ width: 26, height: 26, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                   <span style={{ flex: 1, textAlign: "left" }}>{a.name}</span>
                   {isCurrent && <span style={{ color: "var(--tfbbf24)" }}>✓</span>}
-                  {onAgentPicked && <span style={{ fontSize: 10, color: "#64748b" }}>→ puis glisser</span>}
+                  {onAgentPicked && !astreinteDropdown.weekly && <span style={{ fontSize: 10, color: "#64748b" }}>→ puis glisser</span>}
                 </button>
                 );
               })}
