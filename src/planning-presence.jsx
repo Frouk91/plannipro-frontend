@@ -502,6 +502,7 @@ const GLOBAL_STYLE = `
   .stats-card-progress-fill { height:100%; border-radius:var(--r-full); transition:width 700ms var(--ease-spring); }
   .stats-card-progress-label { font-size:9.5px; color:var(--t7f8cab); margin-top:8px; text-align:right; font-weight:600; letter-spacing:0.2px; }
 
+  select option { background: var(--t222226); color: var(--te2e8f0); }
   *, *::before, *::after { animation-iteration-count: 1 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   [style*="spin "], [style*="gearCW"], [style*="gearCCW"], [style*="loadBar"], [style*="dotBounce"] { animation-iteration-count: infinite !important; }
 `;
@@ -581,15 +582,15 @@ function HalfDayCell({ color, label, isMatin, size, fontSize, pad }) {
   var m = "0 " + pad + "px";
   var topBg = isMatin ? color : color + "40";
   var botBg = isMatin ? color + "40" : color;
-  var topColor = "#fff";
+  var topColor = "#fff"; var shadow = "0 1px 1px rgba(0,0,0,0.4)";
   var botColor = "#fff";
   return (
     <div style={{ width: w, height: size, margin: m, borderRadius: r, overflow: "hidden", background: "var(--t2a2a2e)", border: "1px solid " + color }}>
       <div style={{ height: "50%", background: topBg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <span style={{ fontSize: fontSize, fontWeight: 800, color: topColor, lineHeight: 1 }}>½</span>
+        <span style={{ fontSize: fontSize, fontWeight: 800, color: topColor, lineHeight: 1, textShadow: shadow }}>½</span>
       </div>
       <div style={{ height: "50%", background: botBg, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <span style={{ fontSize: fontSize, fontWeight: 800, color: botColor, lineHeight: 1 }}>{label}</span>
+        <span style={{ fontSize: fontSize, fontWeight: 800, color: botColor, lineHeight: 1, textShadow: shadow }}>{label}</span>
       </div>
     </div>
   );
@@ -3481,7 +3482,7 @@ function PlanningApp({ currentUser, onLogout }) {
 
         {/* ── LEGEND ── */}
         <div style={{ padding:"14px 14px 18px", borderTop:"1px solid rgba(var(--ink),0.06)" }}>
-          <div style={{ fontSize:9, color:"var(--t4a4a4e)", marginBottom:10, textTransform:"uppercase", letterSpacing:"1.4px", fontWeight:800 }}>Légende</div>
+          <div style={{ fontSize:9, color: "var(--te2e8f0)", marginBottom:10, textTransform:"uppercase", letterSpacing:"1.4px", fontWeight:800 }}>Légende</div>
           {leaveTypes.filter(t => !isPresenceType(t) && !/^(½ cp|½ rtt|_cp|_rtt)$/i.test((t.code||"").trim()) && !/^(½ cp|½ rtt)$/i.test((t.label||"").trim())).map(t => (
             <div key={t.id} style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6 }}>
               <div style={{ width:18, height:5, borderRadius:99, background:t.color, flexShrink:0, boxShadow:`0 0 8px ${t.color}60` }} />
@@ -3490,7 +3491,7 @@ function PlanningApp({ currentUser, onLogout }) {
           ))}
           {leaveTypes.filter(t => isPresenceType(t)).length > 0 && (
             <div style={{ marginTop:8, paddingTop:8, borderTop:"1px solid rgba(var(--ink),0.05)" }}>
-              <div style={{ fontSize:9, color:"var(--t4a4a4e)", marginBottom:7, textTransform:"uppercase", letterSpacing:"1.4px", fontWeight:800 }}>Présences</div>
+              <div style={{ fontSize:9, color: "var(--te2e8f0)", marginBottom:7, textTransform:"uppercase", letterSpacing:"1.4px", fontWeight:800 }}>Présences</div>
               {sortLeaveTypes(leaveTypes.filter(t => isPresenceType(t))).map(t => (
                 <div key={t.id} style={{ display:"flex", alignItems:"center", gap:8, marginBottom:6 }}>
                   <div style={{ width:18, height:3, borderRadius:99, background:t.color, flexShrink:0, boxShadow:`0 0 6px ${t.color}60` }} />
@@ -3710,7 +3711,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     <div style={{ position: "absolute", top: "calc(100% + 6px)", left: "50%", transform: "translateX(-50%)", ...POPUP_SURFACE, borderRadius: 14, zIndex: 9999, padding: 12, width: 250, animation: "slideIn 0.18s cubic-bezier(0.34,1.56,0.64,1)" }}>
                       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10, paddingBottom: 8, borderBottom: "1px solid rgba(var(--ink),0.08)" }}>
                         <button onClick={() => setYear(y => y - 1)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 16, color: "var(--t94a3b8)", padding: "0 6px" }}>‹</button>
-                        <span style={{ fontWeight: 700, fontSize: 13, color: "var(--t242428)" }}>{year}</span>
+                        <span style={{ fontWeight: 700, fontSize: 13, color: "var(--te2e8f0)" }}>{year}</span>
                         <button onClick={() => setYear(y => y + 1)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 16, color: "var(--t94a3b8)", padding: "0 6px" }}>›</button>
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 4 }}>
@@ -4424,18 +4425,18 @@ function PlanningApp({ currentUser, onLogout }) {
                                           }}>
                                             {leave.status !== "pending" && <div style={{ position: "absolute", inset: 0, background: "rgba(var(--ink),0.15)" }} />}
                                             <div style={{ position: "relative", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                                              <span style={{ fontSize: 8, fontWeight: 700, letterSpacing: "0.3px", color: leave.status === "pending" ? leave.color : "#fff", textTransform: "uppercase" }}>
+                                              <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.3px", textShadow: leave.status === "pending" ? "none" : "0 1px 1px rgba(0,0,0,0.4)", color: leave.status === "pending" ? `color-mix(in srgb, ${leave.color} 62%, var(--team-text-mix))` : "#fff", textTransform: "uppercase" }}>
                                                 {leave.status === "pending" ? "…" : leave.label.slice(0, 1).toUpperCase()}
                                               </span>
                                             </div>
                                           </div>
                                         ) : isHalfDay(leave) && leave.status === "pending" ? (
                                           <div className="half-tooltip" data-tip={`${leaveAbbr(leave.label)} · ${getHalfDayPeriod(leave) === "matin" ? "Matin" : "Après-midi"}`} style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center", background: hexToLight(leave.color), border: `1px dashed ${leave.color}`, animation: "pulse 2s ease-in-out infinite", transition: "all 0.3s ease" }}>
-                                            <span style={{ fontSize: 7, fontWeight: 700, color: leave.color }}>?</span>
+                                            <span style={{ fontSize: 10, fontWeight: 800, color: leave.color }}>?</span>
                                           </div>
                                         ) : isHalfDay(leave) ? (
                                           <div className="half-tooltip" data-tip={`${leaveAbbr(leave.label)} · ${getHalfDayPeriod(leave) === "matin" ? "Matin" : "Après-midi"}`} style={{ display: "contents" }}>
-                                            <HalfDayCell color={leave.color} label={leaveAbbr(leave.label).replace("½", "").trim()} isMatin={getHalfDayPeriod(leave) === "matin"} size={20} fontSize={6} pad={1} />
+                                            <HalfDayCell color={leave.color} label={leaveAbbr(leave.label).replace("½", "").trim()} isMatin={getHalfDayPeriod(leave) === "matin"} size={20} fontSize={9} pad={1} />
                                           </div>
                                         ) : (
                                           <div style={{
@@ -4447,8 +4448,8 @@ function PlanningApp({ currentUser, onLogout }) {
                                             boxShadow: filterMode !== "presence" && leave.status !== "pending" ? `0 1px 4px ${leave.color}40` : "none"
                                           }}>
                                             <span style={{
-                                              fontSize: 7, fontWeight: 700,
-                                              color: filterMode === "presence" || leave.status === "pending" ? leave.color : "#fff"
+                                              fontSize: 10, fontWeight: 800, textShadow: filterMode === "presence" || leave.status === "pending" ? "none" : "0 1px 1px rgba(0,0,0,0.4)",
+                                              color: filterMode === "presence" || leave.status === "pending" ? `color-mix(in srgb, ${leave.color} 62%, var(--team-text-mix))` : "#fff"
                                             }}>
                                               {leave.status === "pending" ? "?" : leaveAbbr(leave.label)}
                                             </span>
@@ -4664,18 +4665,18 @@ function PlanningApp({ currentUser, onLogout }) {
                                         }}>
                                           {leave.status !== "pending" && <div style={{ position: "absolute", inset: 0, background: "rgba(var(--ink),0.12)" }} />}
                                           <div style={{ position: "relative", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                                            <span style={{ fontSize: 8, fontWeight: 700, letterSpacing: "0.2px", color: leave.status === "pending" ? leave.color : "#fff", textTransform: "uppercase" }}>
+                                            <span style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.2px", textShadow: leave.status === "pending" ? "none" : "0 1px 1px rgba(0,0,0,0.4)", color: leave.status === "pending" ? `color-mix(in srgb, ${leave.color} 62%, var(--team-text-mix))` : "#fff", textTransform: "uppercase" }}>
                                               {leave.status === "pending" ? "…" : leave.label.slice(0, 1).toUpperCase()}
                                             </span>
                                           </div>
                                         </div>
                                       ) : isHalfDay(leave) && leave.status === "pending" ? (
                                         <div className="half-tooltip" data-tip={`${leaveAbbr(leave.label)} · ${getHalfDayPeriod(leave) === "matin" ? "Matin" : "Après-midi"}`} style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", borderRadius: 5, display: "flex", alignItems: "center", justifyContent: "center", background: hexToLight(leave.color), border: `1px dashed ${leave.color}` }}>
-                                          <span style={{ fontSize: 8, fontWeight: 700, color: leave.color }}>?</span>
+                                          <span style={{ fontSize: 10, fontWeight: 800, color: leave.color }}>?</span>
                                         </div>
                                       ) : isHalfDay(leave) ? (
                                         <div className="half-tooltip" data-tip={`${leaveAbbr(leave.label)} · ${getHalfDayPeriod(leave) === "matin" ? "Matin" : "Après-midi"}`} style={{ display: "contents" }}>
-                                          <HalfDayCell color={leave.color} label={leaveAbbr(leave.label).replace("½", "").trim()} isMatin={getHalfDayPeriod(leave) === "matin"} size={24} fontSize={7} pad={2} />
+                                          <HalfDayCell color={leave.color} label={leaveAbbr(leave.label).replace("½", "").trim()} isMatin={getHalfDayPeriod(leave) === "matin"} size={24} fontSize={10} pad={2} />
                                         </div>
                                       ) : (
                                         <div style={{
@@ -4687,8 +4688,8 @@ function PlanningApp({ currentUser, onLogout }) {
                                           boxShadow: filterMode !== "presence" && leave.status !== "pending" ? `0 1px 3px ${leave.color}30` : "none"
                                         }}>
                                           <span style={{
-                                            fontSize: 7, fontWeight: 700,
-                                            color: filterMode === "presence" || leave.status === "pending" ? leave.color : "#fff"
+                                            fontSize: 10, fontWeight: 800, textShadow: filterMode === "presence" || leave.status === "pending" ? "none" : "0 1px 1px rgba(0,0,0,0.4)",
+                                            color: filterMode === "presence" || leave.status === "pending" ? `color-mix(in srgb, ${leave.color} 62%, var(--team-text-mix))` : "#fff"
                                           }}>
                                             {leave.status === "pending" ? "?" : leaveAbbr(leave.label)}
                                           </span>
@@ -4897,7 +4898,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                   <path d="M13 13l3.5 3.5" stroke="var(--t7f8cab)" strokeWidth="2" strokeLinecap="round" />
                                 </svg>
                                 <input autoFocus value={statsAgentSearch} onChange={e => setStatsAgentSearch(e.target.value)} placeholder="Rechercher un agent ou une équipe..."
-                                  style={{ width: "100%", padding: "9px 34px 9px 34px", border: "1.5px solid var(--tc7d0e2)", borderRadius: 10, background: "var(--te2e8f0)", fontSize: 12, color: "var(--t2a2a2f)", outline: "none", boxSizing: "border-box", transition: "border-color 0.15s" }}
+                                  style={{ width: "100%", padding: "9px 34px 9px 34px", border: "1.5px solid rgba(var(--ink),0.15)", borderRadius: 10, background: "var(--t222226)", fontSize: 12, color: "var(--te2e8f0)", outline: "none", boxSizing: "border-box", transition: "border-color 0.15s" }}
                                   onFocus={e => e.target.style.borderColor = "#3F76AE"}
                                   onBlur={e => e.target.style.borderColor = "var(--tc7d0e2)"}
                                 />
@@ -4909,12 +4910,12 @@ function PlanningApp({ currentUser, onLogout }) {
                             <div style={{ maxHeight: 320, overflowY: "auto" }}>
                               {(!statsAgentSearch) && (
                                 <button onClick={() => { setSelectedAgentForStats(null); setStatsAgentDropOpen(false); }}
-                                  style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "10px 14px", border: "none", background: !selectedAgentForStats ? "rgba(63,118,174,0.25)" : "none", cursor: "pointer", borderBottom: "1px solid var(--tc7d0e2)" }}
+                                  style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "10px 14px", border: "none", background: !selectedAgentForStats ? "rgba(63,118,174,0.25)" : "none", cursor: "pointer", borderBottom: "1px solid rgba(var(--ink),0.12)" }}
                                   onMouseEnter={e => { if (selectedAgentForStats) e.currentTarget.style.background = "rgba(var(--ink),0.06)"; }}
                                   onMouseLeave={e => { if (selectedAgentForStats) e.currentTarget.style.background = "none"; }}>
                                   <div style={{ width: 30, height: 30, borderRadius: "50%", background: teamGradient(currentUser.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>{currentUser.avatar}</div>
                                   <div style={{ flex: 1, textAlign: "left" }}>
-                                    <div style={{ fontSize: 11, fontWeight: 600, color: "var(--t2a2a2f)" }}>{currentUser.first_name} {currentUser.last_name}</div>
+                                    <div style={{ fontSize: 11, fontWeight: 600, color: "var(--te2e8f0)" }}>{currentUser.first_name} {currentUser.last_name}</div>
                                     <div style={{ fontSize: 10, color: "var(--t9aa6bd)" }}>Mon profil</div>
                                   </div>
                                   {!selectedAgentForStats && <span style={{ color: "#3F76AE", fontSize: 13, fontWeight: 700 }}>✓</span>}
@@ -4927,7 +4928,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                   onMouseLeave={e => { if (selectedAgentForStats !== a.id) e.currentTarget.style.background = selectedAgentForStats === a.id ? "rgba(63,118,174,0.25)" : "none"; }}>
                                   <div style={{ width: 30, height: 30, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                                   <div style={{ flex: 1, textAlign: "left" }}>
-                                    <div style={{ fontSize: 12, fontWeight: 600, color: "var(--t2a2a2f)" }}>{a.name}</div>
+                                    <div style={{ fontSize: 12, fontWeight: 600, color: "var(--te2e8f0)" }}>{a.name}</div>
                                     <div style={{ fontSize: 10, color: "var(--t9aa6bd)" }}>{a.team}</div>
                                   </div>
                                   {selectedAgentForStats === a.id && <span style={{ color: "#3F76AE", fontSize: 13, fontWeight: 700 }}>✓</span>}
@@ -4936,7 +4937,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                 const tp = teamPalette(teamName);
                                 return (
                                   <div key={teamName}>
-                                    <div style={{ padding: "6px 14px 4px", fontSize: 10, fontWeight: 800, color: tp.border, textTransform: "uppercase", letterSpacing: "0.6px", background: "rgba(var(--ink),0.04)", borderTop: "1px solid var(--tc7d0e2)" }}>{teamName}</div>
+                                    <div style={{ padding: "6px 14px 4px", fontSize: 10, fontWeight: 800, color: tp.border, textTransform: "uppercase", letterSpacing: "0.6px", background: "rgba(var(--ink),0.04)", borderTop: "1px solid rgba(var(--ink),0.12)" }}>{teamName}</div>
                                     {teamAgents.map(a => (
                                       <button key={a.id} onClick={() => { setSelectedAgentForStats(a.id); setStatsAgentDropOpen(false); }}
                                         style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "9px 14px", border: "none", background: selectedAgentForStats === a.id ? "rgba(63,118,174,0.25)" : "none", cursor: "pointer" }}
@@ -4944,7 +4945,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                         onMouseLeave={e => { if (selectedAgentForStats !== a.id) e.currentTarget.style.background = selectedAgentForStats === a.id ? "rgba(63,118,174,0.25)" : "none"; }}>
                                         <div style={{ width: 30, height: 30, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 10, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                                         <div style={{ flex: 1, textAlign: "left" }}>
-                                          <div style={{ fontSize: 12, fontWeight: 600, color: "var(--t2a2a2f)" }}>{a.name}</div>
+                                          <div style={{ fontSize: 12, fontWeight: 600, color: "var(--te2e8f0)" }}>{a.name}</div>
                                         </div>
                                         {selectedAgentForStats === a.id && <span style={{ color: "#3F76AE", fontSize: 13, fontWeight: 700 }}>✓</span>}
                                       </button>
@@ -4985,7 +4986,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                 {yearsAvailable.map(yr => (
                                   <div key={yr}>
                                     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px 9px", borderBottom: "1px solid rgba(var(--ink),0.08)", background: "rgba(var(--ink),0.03)", borderRadius: yr === yearsAvailable[0] ? "18px 18px 0 0" : 0 }}>
-                                      <span style={{ fontSize: 13, fontWeight: 800, color: "var(--t2a2a2f)" }}>{yr}</span>
+                                      <span style={{ fontSize: 13, fontWeight: 800, color: "var(--te2e8f0)" }}>{yr}</span>
                                       <span style={{ fontSize: 9.5, color: "var(--t9aa6bd)", fontWeight: 600 }}>{Object.values(monthsWithLeaves).filter(x => x.year === yr).length} mois actifs</span>
                                     </div>
                                     <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 5, padding: "11px 13px 13px" }}>
@@ -5368,7 +5369,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             <>
                               <div style={{ width: 26, height: 26, borderRadius: "50%", background: teamGradient(selectedAlAgent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0 }}>{selectedAlAgent.avatar}</div>
                               <span style={{ flex: 1, fontSize: 13, fontWeight: 600, color: "var(--tf1f5f9)" }}>{selectedAlAgent.name}</span>
-                              <span style={{ fontSize: 10, color: "#64748b", background: "var(--tf1f5f9)", padding: "1px 7px", borderRadius: 4 }}>{selectedAlAgent.team}</span>
+                              <span style={{ fontSize: 10, color: "#64748b", background: "var(--t222226)", padding: "1px 7px", borderRadius: 4 }}>{selectedAlAgent.team}</span>
                             </>
                           ) : (
                             <span style={{ flex: 1, fontSize: 13, color: "#64748b" }}>Choisir un agent...</span>
@@ -5567,7 +5568,7 @@ function PlanningApp({ currentUser, onLogout }) {
             <div style={{ padding: "0 16px 12px" }}>
               <input id="leave-reason-halfday" placeholder="Raison (optionnel)..." style={{ width: "100%", padding: "8px 12px", borderRadius: 8, border: "1.5px solid rgba(var(--ink),0.1)", background: "rgba(var(--ink),0.05)", fontSize: 12, color: "var(--tcbd5e1)", outline: "none", boxSizing: "border-box" }} />
             </div>
-            <div style={{ display: "flex", borderTop: "1px solid var(--tf1f5f9)" }}>
+            <div style={{ display: "flex", borderTop: "1px solid rgba(var(--ink),0.12)" }}>
               <button onClick={() => { setHalfDayPendingType(null); setHalfDayPeriod(null); }} style={{ flex: 1, padding: "10px", border: "none", background: "none", cursor: "pointer", fontSize: 12, color: "var(--t94a3b8)", fontWeight: 500 }}>✕ Annuler</button>
               <button disabled={!halfDayPeriod} onClick={() => {
                 const reason = document.getElementById("leave-reason-halfday")?.value || "";
@@ -5578,7 +5579,7 @@ function PlanningApp({ currentUser, onLogout }) {
                 setHalfDayPeriod(null);
                 setHalfDayPendingType(null);
                 submitRequest(lt, finalReason, overrideModal);
-              }} style={{ flex: 1, padding: "10px", border: "none", borderLeft: "1px solid var(--tf1f5f9)", background: halfDayPeriod ? halfDayPendingType.color : "var(--te2e8f0)", color: halfDayPeriod ? "#fff" : "var(--t94a3b8)", cursor: halfDayPeriod ? "pointer" : "not-allowed", fontSize: 12, fontWeight: 700, transition: "all 0.15s" }}>Confirmer</button>
+              }} style={{ flex: 1, padding: "10px", border: "none", borderLeft: "1px solid rgba(var(--ink),0.12)", background: halfDayPeriod ? halfDayPendingType.color : "var(--te2e8f0)", color: halfDayPeriod ? "#fff" : "var(--t94a3b8)", cursor: halfDayPeriod ? "pointer" : "not-allowed", fontSize: 12, fontWeight: 700, transition: "all 0.15s" }}>Confirmer</button>
             </div>
           </div>
         )
