@@ -54,8 +54,8 @@ const PRESENCE_COLORS = { rueil: "#0d9488", paris: "#5B8DEF" };
 const PRESENCE_MAX_PER_WEEK = 2;
 
 const GLOBAL_STYLE = `
-  :root { --ink: 255,255,255; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5; }
-  :root[data-theme="light"] { --ink: 23,32,45; --panel: 255,255,255; color-scheme: light; --t323236:#d5d9e0; --t5a92c8:#4b5563; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#d5d9e0; --t151519:#f3f4f6; --te2e8f0:#1f2937; --t36363a:#d5d9e0; --t222226:#eceef2; --t2a2a2f:#eceef2; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#eceef2; --t202024:#ffffff; --t1c1c20:#ffffff; --t26262b:#eceef2; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#f3f4f6; --t18181b:#f3f4f6; --t212125:#eceef2; --t8493b0:#4b5563; --t242428:#eceef2; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#eceef2; --t1f1f23:#ffffff; --t2c2c30:#eceef2; --tcbd5e1:#1f2937; --t374151:#d5d9e0; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c; }
+  :root { --ink: 255,255,255; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5;  --tA9CCEC:#A9CCEC; --tC5DDF3:#C5DDF3; --te0e7ff:#e0e7ff; }
+  :root[data-theme="light"] { --ink: 23,32,45; --panel: 244,245,248; color-scheme: light; --t323236:#cbd1db; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#cbd1db; --t151519:#e4e7ec; --te2e8f0:#1f2937; --t36363a:#cbd1db; --t222226:#f4f5f8; --t2a2a2f:#eaedf1; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#eaedf1; --t202024:#f4f5f8; --t1c1c20:#f4f5f8; --t26262b:#f4f5f8; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#e4e7ec; --t18181b:#e4e7ec; --t212125:#f4f5f8; --t8493b0:#4b5563; --t242428:#f4f5f8; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#f4f5f8; --t1f1f23:#f4f5f8; --t2c2c30:#eaedf1; --tcbd5e1:#1f2937; --t374151:#cbd1db; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
 
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
@@ -1512,7 +1512,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                       <span style={{ fontWeight: 600, fontSize: 13, color: a.is_active !== false ? "var(--te2e8f0)" : "var(--t94a3b8)" }}>{a.name}</span>
                       {a.is_active === false && <span style={{ background: "rgba(229,188,25,0.14)", color: "#d97706", padding: "1px 7px", borderRadius: 4, fontSize: 10, fontWeight: 700, border: "1px solid rgba(229,188,25,0.35)" }}>⏸ Inactif</span>}
-                      <span style={{ background: a.role === "admin" ? "rgba(229,188,25,0.14)" : a.role === "manager" ? "var(--t222226)" : a.role === "coordinator" ? "var(--t222226)" : "var(--t222226)", color: a.role === "admin" ? "#92400e" : a.role === "manager" ? "#A9CCEC" : a.role === "coordinator" ? "#0369a1" : "var(--t9aa6bd)", padding: "1px 7px", borderRadius: 4, fontSize: 10, fontWeight: 600 }}>{a.role === "admin" ? "Admin" : a.role === "manager" ? "Manager" : a.role === "coordinator" ? "Coordinateur" : "Agent"}</span>
+                      <span style={{ background: a.role === "admin" ? "rgba(229,188,25,0.14)" : a.role === "manager" ? "var(--t222226)" : a.role === "coordinator" ? "var(--t222226)" : "var(--t222226)", color: a.role === "admin" ? "#92400e" : a.role === "manager" ? "var(--tA9CCEC)" : a.role === "coordinator" ? "#0369a1" : "var(--t9aa6bd)", padding: "1px 7px", borderRadius: 4, fontSize: 10, fontWeight: 600 }}>{a.role === "admin" ? "Admin" : a.role === "manager" ? "Manager" : a.role === "coordinator" ? "Coordinateur" : "Agent"}</span>
                       {a.role === "agent" && a.can_book_presence_sites && <span style={{ background: "var(--t222226)", color: "#0369a1", padding: "1px 7px", borderRadius: 4, fontSize: 10, fontWeight: 600 }}>🏢 Présences</span>}
                     </div>
                     <div style={{ fontSize: 11, color: "var(--t94a3b8)", marginTop: 1 }}>{a.email}{a.team && <span style={{ marginLeft: 8, color: "var(--t9aa6bd)" }}>· {a.team}</span>}</div>
@@ -1642,7 +1642,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                       <div style={{ fontSize: 13, fontWeight: 700, color: "var(--te2e8f0)" }}>{a.name}</div>
                       <div style={{ fontSize: 11, color: "var(--t94a3b8)" }}>{a.email}</div>
                     </div>
-                    <span style={{ background: a.role === "manager" ? "var(--t222226)" : a.role === "coordinator" ? "var(--t222226)" : "var(--t222226)", color: a.role === "manager" ? "#A9CCEC" : a.role === "coordinator" ? "#0369a1" : "var(--t9aa6bd)", padding: "2px 8px", borderRadius: 5, fontSize: 10, fontWeight: 600 }}>
+                    <span style={{ background: a.role === "manager" ? "var(--t222226)" : a.role === "coordinator" ? "var(--t222226)" : "var(--t222226)", color: a.role === "manager" ? "var(--tA9CCEC)" : a.role === "coordinator" ? "#0369a1" : "var(--t9aa6bd)", padding: "2px 8px", borderRadius: 5, fontSize: 10, fontWeight: 600 }}>
                       {a.role === "manager" ? "Manager" : a.role === "coordinator" ? "Coordinateur" : "Agent"}
                     </span>
                     <button onClick={() => handleAssignAgentTeam(a.id, "")}
@@ -3452,7 +3452,7 @@ function PlanningApp({ currentUser, onLogout }) {
                   display:"flex", alignItems:"center", gap:10, width:"100%",
                   padding:"10px 14px", border:"none", borderRadius:11,
                   background: isActive ? "linear-gradient(135deg,rgba(99,102,241,0.18),rgba(6,182,212,0.1))" : "transparent",
-                  color: isActive ? "#e0e7ff" : "#64748b",
+                  color: isActive ? "var(--te0e7ff)" : "#64748b",
                   cursor:"pointer", fontSize:13, fontWeight: isActive ? 700 : 500,
                   letterSpacing:"0.15px",
                   animation: `navItemIn 0.4s cubic-bezier(0.34,1.56,0.64,1) ${i * 0.06}s both`,
@@ -3635,7 +3635,7 @@ function PlanningApp({ currentUser, onLogout }) {
               {/* ========== ONGLETS (intercalaires) ========== */}
               <div role="tablist" style={{ display: 'flex', alignItems: 'flex-end', gap: 3, margin: '-14px -18px 18px', padding: '12px 18px 0', background: 'linear-gradient(180deg,var(--t212125) 0%,var(--t1c1c20) 100%)', borderRadius: '15px 15px 0 0', borderBottom: '1px solid rgba(var(--ink),0.08)', position: 'relative' }}>
                 {[
-                  { mode: 'all', label: 'Planning', color: '#A9CCEC', color2: '#3F76AE', dark: '#C5DDF3',
+                  { mode: 'all', label: 'Planning', color: '#A9CCEC', color2: '#3F76AE', dark: 'var(--tC5DDF3)',
                     icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg> },
                   { mode: 'astreinte', label: 'Astreintes', color: '#f59e0b', color2: '#fbbf24', dark: '#fcd979', icon: <AstreinteIcon size={16} /> },
                 ].map(tab => {
@@ -3697,7 +3697,7 @@ function PlanningApp({ currentUser, onLogout }) {
                 {/* Navigation date */}
                 <div style={{ display: "flex", alignItems: "center", gap: 2, position: "relative" }}>
                   <button onClick={() => { if (planView === "month") { if (month === 0) { setMonth(11); setYear(y => y - 1); } else setMonth(m => m - 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() - 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "var(--t242428)", border: "1px solid rgba(var(--ink),0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "var(--t242428)"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(var(--ink),0.09)"; }}>‹</button>
-                  <button onClick={() => setShowMonthPicker(p => !p)} style={{ background: "var(--t36363a)", border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, cursor: "pointer", padding: "5px 12px", fontSize: 13, fontWeight: 700, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "#A9CCEC", minWidth: planView === "month" ? 130 : 180, textAlign: "center", borderRadius: 8, transition: "all 0.15s", boxShadow: filterMode === "presence" ? "0 1px 6px rgba(13,148,136,0.2)" : filterMode === "astreinte" ? "0 1px 6px rgba(245,158,11,0.2)" : "0 1px 6px rgba(63,118,174,0.2)" }}
+                  <button onClick={() => setShowMonthPicker(p => !p)} style={{ background: "var(--t36363a)", border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, cursor: "pointer", padding: "5px 12px", fontSize: 13, fontWeight: 700, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "var(--tA9CCEC)", minWidth: planView === "month" ? 130 : 180, textAlign: "center", borderRadius: 8, transition: "all 0.15s", boxShadow: filterMode === "presence" ? "0 1px 6px rgba(13,148,136,0.2)" : filterMode === "astreinte" ? "0 1px 6px rgba(245,158,11,0.2)" : "0 1px 6px rgba(63,118,174,0.2)" }}
                     onMouseEnter={e => { e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; }} onMouseLeave={e => { e.currentTarget.style.background = "var(--t36363a)"; }}>
                     {planView === "month" ? `${MONTHS_FR[month]} ${year}` : weekLabel()} <span style={{ fontSize: 9, color: "var(--t94a3b8)" }}>▾</span>
                   </button>
@@ -3717,7 +3717,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             <button key={m_idx} onClick={() => { setMonth(m_idx); setShowMonthPicker(false); }} style={{
                               padding: "7px 4px", borderRadius: 8, border: "none",
                               background: isCurrent ? "linear-gradient(135deg,#3F76AE,var(--t5a92c8))" : isNow ? "rgba(63,118,174,0.2)" : "transparent",
-                              color: isCurrent ? "#fff" : isNow ? "#A9CCEC" : "#4a5878",
+                              color: isCurrent ? "#fff" : isNow ? "var(--tA9CCEC)" : "#4a5878",
                               cursor: "pointer", fontSize: 11, fontWeight: isCurrent || isNow ? 700 : 400,
                               transition: "background 0.1s"
                             }}
@@ -3731,7 +3731,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     </div>
                   )}
                 </div>
-                <button onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth()); setWeekAnchor(new Date(now.getFullYear(), now.getMonth(), now.getDate())); }} style={{ padding: "2px 10px", borderRadius: 7, border: `1.5px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, background: filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)", cursor: "pointer", fontSize: 11, fontWeight: 600, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "#A9CCEC", transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = c; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { const bg = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#3F76AE"; e.currentTarget.style.background = bg; e.currentTarget.style.color = c; }}>Aujourd'hui</button>
+                <button onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth()); setWeekAnchor(new Date(now.getFullYear(), now.getMonth(), now.getDate())); }} style={{ padding: "2px 10px", borderRadius: 7, border: `1.5px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, background: filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)", cursor: "pointer", fontSize: 11, fontWeight: 600, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "var(--tA9CCEC)", transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = c; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { const bg = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#3F76AE"; e.currentTarget.style.background = bg; e.currentTarget.style.color = c; }}>Aujourd'hui</button>
 
                 {/* Filtres équipe - masqués en mode astreinte */}
                 {filterMode !== "astreinte" && filterMode === "all" && (
@@ -4971,7 +4971,7 @@ function PlanningApp({ currentUser, onLogout }) {
                           <div style={{ position: "relative" }} onClick={e => e.stopPropagation()}>
                             <button
                               onClick={() => { if (!isYearMode) { setStatsFilter("month"); setStatsCustomMonth(null); } setStatsPickerOpen(p => !p); }}
-                              style={{ padding: "7px 14px", border: "none", background: statsPickerOpen && !isYearMode ? "rgba(63,118,174,0.18)" : "none", color: !isYearMode ? "#A9CCEC" : "var(--t7f8cab)", cursor: !isYearMode ? "pointer" : "default", fontSize: 13, fontWeight: 700, minWidth: 140, textAlign: "center", whiteSpace: "nowrap", letterSpacing: "0.2px", transition: "background 0.15s", display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}>
+                              style={{ padding: "7px 14px", border: "none", background: statsPickerOpen && !isYearMode ? "rgba(63,118,174,0.18)" : "none", color: !isYearMode ? "var(--tA9CCEC)" : "var(--t7f8cab)", cursor: !isYearMode ? "pointer" : "default", fontSize: 13, fontWeight: 700, minWidth: 140, textAlign: "center", whiteSpace: "nowrap", letterSpacing: "0.2px", transition: "background 0.15s", display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}>
                               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.7 }}><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                               {MONTHS_FR[navMonth]} {navYear}
                               {!isYearMode && <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5, transform: statsPickerOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}><polyline points="6 9 12 15 18 9"/></svg>}
@@ -4996,9 +4996,9 @@ function PlanningApp({ currentUser, onLogout }) {
                                               else { setStatsFilter("custom"); setStatsCustomMonth({ year: yr, month: mi }); }
                                               setStatsPickerOpen(false);
                                             }}
-                                            style={{ padding: "8px 4px", borderRadius: 9, border: isAct ? "2px solid #3F76AE" : isCurrMth ? "1.5px solid rgba(165,180,252,0.45)" : "1.5px solid transparent", background: isAct ? "linear-gradient(135deg,#3F76AE,var(--t5a92c8))" : isCurrMth ? "rgba(63,118,174,0.18)" : "none", color: isAct ? "#fff" : isCurrMth ? "#A9CCEC" : hasLeave ? "rgba(var(--ink),0.08)" : "var(--tc7d0e2)", cursor: "pointer", fontSize: 11, fontWeight: isAct || isCurrMth ? 700 : hasLeave ? 600 : 400, textAlign: "center", transition: "all 0.15s", boxShadow: isAct ? "0 3px 10px rgba(63,118,174,0.35)" : "none" }}
-                                            onMouseEnter={e => { if (!isAct) { e.currentTarget.style.background = "rgba(var(--ink),0.09)"; e.currentTarget.style.color = "#A9CCEC"; } }}
-                                            onMouseLeave={e => { e.currentTarget.style.background = isAct ? "linear-gradient(135deg,#3F76AE,var(--t5a92c8))" : isCurrMth ? "rgba(63,118,174,0.18)" : "none"; e.currentTarget.style.color = isAct ? "#fff" : isCurrMth ? "#A9CCEC" : hasLeave ? "rgba(var(--ink),0.08)" : "var(--tc7d0e2)"; }}>
+                                            style={{ padding: "8px 4px", borderRadius: 9, border: isAct ? "2px solid #3F76AE" : isCurrMth ? "1.5px solid rgba(165,180,252,0.45)" : "1.5px solid transparent", background: isAct ? "linear-gradient(135deg,#3F76AE,var(--t5a92c8))" : isCurrMth ? "rgba(63,118,174,0.18)" : "none", color: isAct ? "#fff" : isCurrMth ? "var(--tA9CCEC)" : hasLeave ? "rgba(var(--ink),0.08)" : "var(--tc7d0e2)", cursor: "pointer", fontSize: 11, fontWeight: isAct || isCurrMth ? 700 : hasLeave ? 600 : 400, textAlign: "center", transition: "all 0.15s", boxShadow: isAct ? "0 3px 10px rgba(63,118,174,0.35)" : "none" }}
+                                            onMouseEnter={e => { if (!isAct) { e.currentTarget.style.background = "rgba(var(--ink),0.09)"; e.currentTarget.style.color = "var(--tA9CCEC)"; } }}
+                                            onMouseLeave={e => { e.currentTarget.style.background = isAct ? "linear-gradient(135deg,#3F76AE,var(--t5a92c8))" : isCurrMth ? "rgba(63,118,174,0.18)" : "none"; e.currentTarget.style.color = isAct ? "#fff" : isCurrMth ? "var(--tA9CCEC)" : hasLeave ? "rgba(var(--ink),0.08)" : "var(--tc7d0e2)"; }}>
                                             {MONTHS_FR[mi].slice(0, 3)}
                                           </button>
                                         );
@@ -5022,7 +5022,7 @@ function PlanningApp({ currentUser, onLogout }) {
                         <button
                           onClick={() => { setStatsFilter(isYearMode ? "month" : "year"); setStatsPickerOpen(false); }}
                           style={{ padding: "7px 14px", borderRadius: 11, border: isYearMode ? "1.5px solid #3F76AE" : "1.5px solid rgba(var(--ink),0.08)", background: isYearMode ? "linear-gradient(135deg,#3F76AE,var(--t5a92c8))" : "var(--t222226)", color: isYearMode ? "#fff" : "var(--t9aa6bd)", cursor: "pointer", fontSize: 12, fontWeight: 700, boxShadow: isYearMode ? "0 4px 14px rgba(63,118,174,0.38)" : "0 1px 3px rgba(0,0,0,0.04)", transition: "all 0.2s", whiteSpace: "nowrap", letterSpacing: "0.1px", display: "flex", alignItems: "center", gap: 6 }}
-                          onMouseEnter={e => { if (!isYearMode) { e.currentTarget.style.borderColor = "#3F76AE"; e.currentTarget.style.color = "#A9CCEC"; e.currentTarget.style.background = "rgba(63,118,174,0.18)"; } }}
+                          onMouseEnter={e => { if (!isYearMode) { e.currentTarget.style.borderColor = "#3F76AE"; e.currentTarget.style.color = "var(--tA9CCEC)"; e.currentTarget.style.background = "rgba(63,118,174,0.18)"; } }}
                           onMouseLeave={e => { if (!isYearMode) { e.currentTarget.style.borderColor = "rgba(var(--ink),0.08)"; e.currentTarget.style.color = "var(--t9aa6bd)"; e.currentTarget.style.background = "var(--t222226)"; } }}>
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                           Année {navYear}
@@ -5684,12 +5684,12 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
             marginLeft: "auto", padding: "6px 14px", borderRadius: 99,
             border: `1.5px solid ${showHistory ? "#3F76AE" : "rgba(var(--ink),0.08)"}`,
             background: showHistory ? "rgba(63,118,174,0.18)" : "#fff",
-            color: showHistory ? "#A9CCEC" : "var(--t7f8cab)",
+            color: showHistory ? "var(--tA9CCEC)" : "var(--t7f8cab)",
             cursor: "pointer", fontSize: 12, fontWeight: 600,
             display: "flex", alignItems: "center", gap: 6, transition: "all 0.18s"
           }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor = "#3F76AE"; e.currentTarget.style.color = "#A9CCEC"; }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = showHistory ? "#3F76AE" : "rgba(var(--ink),0.08)"; e.currentTarget.style.color = showHistory ? "#A9CCEC" : "var(--t7f8cab)"; }}>
+            onMouseEnter={e => { e.currentTarget.style.borderColor = "#3F76AE"; e.currentTarget.style.color = "var(--tA9CCEC)"; }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor = showHistory ? "#3F76AE" : "rgba(var(--ink),0.08)"; e.currentTarget.style.color = showHistory ? "var(--tA9CCEC)" : "var(--t7f8cab)"; }}>
             <span style={{ fontSize: 12, transform: showHistory ? "rotate(180deg)" : "none", transition: "transform 0.2s", display: "inline-block" }}>▾</span>
             {showHistory ? "Masquer l'historique" : "Voir l'historique"}
           </button>
