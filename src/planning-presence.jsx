@@ -2200,9 +2200,18 @@ function ThemeToggle() {
     try { localStorage.setItem("theme", theme); } catch { }
     return () => { delete document.documentElement.dataset.theme; };
   }, [theme]);
+  const toLight = theme === "dark";
   return (
-    <button type="button" onClick={() => setTheme(t => (t === "dark" ? "light" : "dark"))} style={{ order: 2, marginLeft: 8, padding: "7px 12px", borderRadius: 99, border: "1px solid rgba(var(--ink),0.15)", background: "transparent", color: "inherit", cursor: "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap" }}>
-      {theme === "dark" ? "☀️ Thème clair" : "🌙 Thème sombre"}
+    <button type="button" aria-label={toLight ? "Passer au thème clair" : "Passer au thème sombre"} title={toLight ? "Thème clair" : "Thème sombre"}
+      onClick={() => setTheme(t => (t === "dark" ? "light" : "dark"))}
+      onMouseEnter={e => { e.currentTarget.style.borderColor = "#5A92C8"; }}
+      onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(var(--ink),0.28)"; }}
+      style={{ order: 2, marginLeft: 8, width: 36, height: 36, padding: 0, display: "grid", placeItems: "center", borderRadius: "50%", border: "1px solid rgba(var(--ink),0.28)", background: "rgba(var(--ink),0.05)", color: "inherit", cursor: "pointer", flexShrink: 0, transition: "border-color 0.15s ease" }}>
+      <svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" style={{ display: "block" }}>
+        {toLight
+          ? <g><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5" /></g>
+          : <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" />}
+      </svg>
     </button>
   );
 }
