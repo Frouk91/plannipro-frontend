@@ -54,8 +54,8 @@ const PRESENCE_COLORS = { rueil: "#0d9488", paris: "#5B8DEF" };
 const PRESENCE_MAX_PER_WEEK = 2;
 
 const GLOBAL_STYLE = `
-  :root { --ink: 255,255,255; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5;  --tA9CCEC:#A9CCEC; --tC5DDF3:#C5DDF3; --te0e7ff:#e0e7ff; }
-  :root[data-theme="light"] { --ink: 23,32,45; --panel: 244,245,248; color-scheme: light; --t323236:#cbd1db; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#cbd1db; --t151519:#e4e7ec; --te2e8f0:#1f2937; --t36363a:#cbd1db; --t222226:#f4f5f8; --t2a2a2f:#eaedf1; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#eaedf1; --t202024:#f4f5f8; --t1c1c20:#f4f5f8; --t26262b:#f4f5f8; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#e4e7ec; --t18181b:#e4e7ec; --t212125:#f4f5f8; --t8493b0:#4b5563; --t242428:#f4f5f8; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#f4f5f8; --t1f1f23:#f4f5f8; --t2c2c30:#eaedf1; --tcbd5e1:#1f2937; --t374151:#cbd1db; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
+  :root { --ink: 255,255,255; --team-text-mix: #ffffff; --team-text-pct: 38%; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5;  --tA9CCEC:#A9CCEC; --tC5DDF3:#C5DDF3; --te0e7ff:#e0e7ff; }
+  :root[data-theme="light"] { --ink: 23,32,45; --team-text-mix: #0b1220; --team-text-pct: 72%; --panel: 244,245,248; color-scheme: light; --t323236:#cbd1db; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#cbd1db; --t151519:#e4e7ec; --te2e8f0:#1f2937; --t36363a:#cbd1db; --t222226:#f4f5f8; --t2a2a2f:#eaedf1; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#eaedf1; --t202024:#f4f5f8; --t1c1c20:#f4f5f8; --t26262b:#f4f5f8; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#e4e7ec; --t18181b:#e4e7ec; --t212125:#f4f5f8; --t8493b0:#4b5563; --t242428:#f4f5f8; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#f4f5f8; --t1f1f23:#f4f5f8; --t2c2c30:#eaedf1; --tcbd5e1:#1f2937; --t374151:#cbd1db; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
 
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
@@ -600,13 +600,17 @@ function mixHex(hex, other, t) {
   const a = p(hex), b = p(other);
   return "#" + a.map((v, i) => Math.round(v * (1 - t) + b[i] * t).toString(16).padStart(2, "0")).join("");
 }
+function mixVar(hex, other, t) {
+  const pct = Math.round((1 - t) * 100);
+  return `color-mix(in srgb, ${hex} ${pct}%, ${other})`;
+}
 function buildTeamPalette(base) {
   return {
-    row: mixHex(base, "var(--t2a2a2e)", 0.90),      // ligne d'agent : 10 % de la couleur d'équipe
-    wk: mixHex(base, "var(--t202024)", 0.87),  // week-end : plus profond
-    header: mixHex(base, "var(--t2a2a2e)", 0.72),   // bandeau d'équipe : 28 % de la couleur
+    row: mixVar(base, "var(--t2a2a2e)", 0.90),      // ligne d'agent : 10 % de la couleur d'équipe
+    wk: mixVar(base, "var(--t202024)", 0.87),  // week-end : plus profond
+    header: mixVar(base, "var(--t2a2a2e)", 0.72),   // bandeau d'équipe : 28 % de la couleur
     border: base,
-    text: mixHex(base, "#ffffff", 0.62),
+    text: `color-mix(in srgb, ${base} var(--team-text-pct), var(--team-text-mix))`,
     accent: base,
   };
 }
@@ -2871,7 +2875,7 @@ function PlanningApp({ currentUser, onLogout }) {
     ? astreinteTeams : astreinteTeams.filter(t => t.key === astreinteFilter);
   const astreinteRowStyle = name => {
     const p = teamPalette(name);
-    return { color: p.accent, bg: p.row, border: mixHex(p.accent, "var(--t2a2a2e)", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
+    return { color: p.accent, bg: p.row, border: mixVar(p.accent, "var(--t2a2a2e)", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
   };
   const pendingRequests = useMemo(() => requests.filter(r => r.status === "pending"), [requests]);
   const myRequests = useMemo(() => requests.filter(r => r.agentId === currentUser.id), [requests, currentUser.id]);
@@ -3755,7 +3759,7 @@ function PlanningApp({ currentUser, onLogout }) {
                   return (
                     <button key={f.key} onClick={() => setAstreinteFilter(f.key)} style={{
                       padding: "4px 12px", borderRadius: 99, border: "1.5px solid", fontSize: 11, cursor: "pointer", fontWeight: on ? 700 : 500,
-                      background: on ? `linear-gradient(135deg,${acc},${mixHex(acc, "var(--t36363a)", 0.22)})` : "rgba(var(--ink),0.04)",
+                      background: on ? `linear-gradient(135deg,${acc},${mixVar(acc, "var(--t36363a)", 0.22)})` : "rgba(var(--ink),0.04)",
                       color: on ? "#fff" : "var(--t9aa6bd)", borderColor: on ? acc : "rgba(var(--ink),0.10)",
                       boxShadow: on ? `0 4px 14px ${acc}55` : "none", transition: "all 0.18s cubic-bezier(0.34,1.56,0.64,1)",
                     }}>{f.label}</button>
@@ -3775,7 +3779,7 @@ function PlanningApp({ currentUser, onLogout }) {
                       <button key={t} onClick={() => setFilterTeam(t)} style={{
                         padding: "5px 14px", borderRadius: 99, border: "1.5px solid",
                         fontSize: 12, cursor: "pointer", fontWeight: on ? 700 : 500,
-                        background: on ? `linear-gradient(135deg,${acc},${mixHex(acc, "var(--t36363a)", 0.22)})` : "rgba(var(--ink),0.04)",
+                        background: on ? `linear-gradient(135deg,${acc},${mixVar(acc, "var(--t36363a)", 0.22)})` : "rgba(var(--ink),0.04)",
                         color: on ? "#fff" : "var(--t9aa6bd)",
                         borderColor: on ? acc : "rgba(var(--ink),0.10)",
                         boxShadow: on ? `0 4px 14px ${acc}55` : "none",
