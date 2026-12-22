@@ -54,6 +54,26 @@ const PRESENCE_COLORS = { rueil: "#0d9488", paris: "#5B8DEF" };
 const PRESENCE_MAX_PER_WEEK = 2;
 
 const GLOBAL_STYLE = `
+  .sc { background: var(--t222226); border: 1px solid rgba(var(--ink),0.09); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 18px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .sc:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 50%, transparent); box-shadow: 0 10px 26px rgba(0,0,0,0.14); }
+  .sc-top { display: flex; align-items: center; gap: 12px; }
+  .sc-chip { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+  .sc-label { font-size: 13.5px; font-weight: 700; color: var(--te2e8f0); letter-spacing: 0.1px; }
+  .sc-value { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; color: var(--tf1f5f9); font-variant-numeric: tabular-nums; margin-bottom: 14px; }
+  .sc-value.is-zero { color: var(--t7f8cab); }
+  .sc-unit { font-size: 14px; font-weight: 600; letter-spacing: 0; color: var(--t9aa6bd); margin-left: 7px; }
+  .sc-bar { height: 6px; border-radius: 99px; background: rgba(var(--ink),0.08); overflow: hidden; }
+  .sc-fill { height: 100%; border-radius: 99px; background: var(--c); transition: width .7s ease; }
+  .sc-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 9px; font-size: 11.5px; color: var(--t9aa6bd); }
+  .sc-periods { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sc-period { background: rgba(var(--ink),0.04); border: 1px solid rgba(var(--ink),0.06); border-radius: 13px; padding: 12px 14px 0; }
+  .sc-period .sc-value { font-size: 32px; margin: 12px 0 14px; }
+  .sc-period-label { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 11px; font-weight: 600; color: var(--t9aa6bd); }
+  .sc-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; color: var(--t9aa6bd); background: rgba(var(--ink),0.08); }
+  .sc-tag-on { color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+  .sc-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 2px 4px 2px; font-size: 13px; color: var(--t9aa6bd); }
+  .sc-summary-period { font-weight: 700; color: var(--te2e8f0); font-size: 14px; }
+  .sc-summary strong { color: var(--tf1f5f9); font-size: 15px; }
   :root { --ink: 255,255,255; --team-text-mix: #ffffff; --team-text-pct: 38%; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5;  --tA9CCEC:#A9CCEC; --tC5DDF3:#C5DDF3; --te0e7ff:#e0e7ff; }
   :root[data-theme="light"] { --ink: 23,32,45; --team-text-mix: #0b1220; --team-text-pct: 72%; --panel: 244,245,248; color-scheme: light; --t323236:#cbd1db; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#cbd1db; --t151519:#e4e7ec; --te2e8f0:#1f2937; --t36363a:#cbd1db; --t222226:#f4f5f8; --t2a2a2f:#eaedf1; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#eaedf1; --t202024:#f4f5f8; --t1c1c20:#f4f5f8; --t26262b:#f4f5f8; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#e4e7ec; --t18181b:#e4e7ec; --t212125:#f4f5f8; --t8493b0:#4b5563; --t242428:#f4f5f8; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#f4f5f8; --t1f1f23:#f4f5f8; --t2c2c30:#eaedf1; --tcbd5e1:#1f2937; --t374151:#cbd1db; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
 
@@ -473,7 +493,6 @@ const GLOBAL_STYLE = `
   /* ═══════════════════════════════════════════════
      STATS CARDS
   ═══════════════════════════════════════════════ */
-  .stats-card {
     background: linear-gradient(160deg, var(--t222226) 0%, var(--t2a2a2f) 100%);
     border: 1px solid rgba(var(--ink),0.08);
     border-radius: var(--r-xl);
@@ -484,23 +503,6 @@ const GLOBAL_STYLE = `
     cursor: default; height: 204px;
     display: flex; flex-direction: column; justify-content: center;
   }
-  .stats-card:hover { transform: translateY(-6px); box-shadow: 0 22px 48px rgba(var(--panel,41,41,45),0.1), 0 6px 16px rgba(0,0,0,0.05); border-color: rgba(var(--ink),0.18); }
-  .stats-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--card-color,var(--brand-primary)),transparent 140%); border-radius:var(--r-xl) var(--r-xl) 0 0; }
-  .stats-card::after  { content:''; position:absolute; bottom:-36px; right:-36px; width:130px; height:130px; border-radius:50%; background:var(--card-color,var(--brand-primary)); opacity:0.05; transition:all 0.35s ease; }
-  .stats-card:hover::after { transform:scale(1.4); opacity:0.09; }
-  .stats-card-badge { position:absolute; top:20px; right:20px; width:46px; height:46px; border-radius:15px; display:flex; align-items:center; justify-content:center; transition:all 340ms var(--ease-spring); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.03); }
-  .stats-card:hover .stats-card-badge { transform:scale(1.1) rotate(-5deg); }
-  .stats-card-header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding-right:54px; }
-  .stats-card-label  { font-size:10px; font-weight:800; color:var(--t9aa6bd); text-transform:uppercase; letter-spacing:1.1px; margin-bottom:12px; }
-  .stats-card-value  { font-size:36px; font-weight:800; letter-spacing:-1.2px; line-height:1; }
-  .stats-card-unit   { font-size:13px; font-weight:600; color:var(--t7f8cab); margin-left:5px; }
-  .stats-card-divider{ height:1px; background:linear-gradient(90deg,rgba(var(--ink),0.08),transparent); margin:13px 0; }
-  .stats-card-subvalue { font-size:25px; font-weight:700; letter-spacing:-0.6px; line-height:1; opacity:0.8; }
-  .stats-card-period { font-size:9.5px; color:var(--t9aa6bd); background:rgba(var(--ink),0.06); padding:4px 9px; border-radius:7px; font-weight:700; white-space:nowrap; margin-top:9px; display:inline-block; letter-spacing:0.2px; }
-  .stats-card-progress { margin-top:17px; }
-  .stats-card-progress-bar  { height:4px; background:rgba(var(--ink),0.1); border-radius:var(--r-full); overflow:hidden; }
-  .stats-card-progress-fill { height:100%; border-radius:var(--r-full); transition:width 700ms var(--ease-spring); }
-  .stats-card-progress-label { font-size:9.5px; color:var(--t7f8cab); margin-top:8px; text-align:right; font-weight:600; letter-spacing:0.2px; }
 
   select option { background: var(--t222226); color: var(--te2e8f0); }
   *, *::before, *::after { animation-iteration-count: 1 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
@@ -766,6 +768,16 @@ const NAV_ICONS = {
 };
 
 const keepIfSame = next => prev => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next);
+
+const fmtDays = n => n.toLocaleString("fr-FR", { minimumFractionDigits: n % 1 === 0 ? 0 : 1, maximumFractionDigits: 1 });
+const SC_ICONS = {
+  sun: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>,
+  clock: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+  bridge: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 20h20M4 20V10a2 2 0 0 1 2-2h0M20 20V10a2 2 0 0 0-2-2h0M8 20V8a4 4 0 0 1 8 0v12"/></svg>,
+  x: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>,
+  moon: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>,
+  star: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+};
 
 function LoginPage({ onLogin }) {
   const [email, setEmail] = useState(""); const [password, setPassword] = useState("");
@@ -5094,55 +5106,40 @@ function PlanningApp({ currentUser, onLogout }) {
                           </div>
                         </div>
                       )}
+                      {!(isManager && selectedAgentForStats) && (
+                        <div className="sc-summary" style={{ gridColumn: "1 / -1" }}>
+                          <span className="sc-summary-period">{periodLabel}</span>
+                          <span className="sc-summary-total"><strong>{fmtDays(totalDays)}</strong> {totalDays > 1 ? "jours" : "jour"} au total</span>
+                        </div>
+                      )}
                       {stats.map(s => {
                         const isCp = s.key === "cp";
                         const todayPeriodYear = (new Date().getMonth() >= 5) ? new Date().getFullYear() : new Date().getFullYear() - 1;
                         const periodCurrent = `Juin ${todayPeriodYear} → Mai ${todayPeriodYear + 1}`;
                         const periodNext = `Juin ${todayPeriodYear + 1} → Mai ${todayPeriodYear + 2}`;
+                        const pct = totalDays > 0 ? Math.round((s.days / totalDays) * 100) : 0;
                         return (
-                          <div key={s.key} className="stats-card" style={{ '--card-color': s.color }}>
-                            {/* Label + valeur */}
-                            <div className="stats-card-header">
-                              <div style={{ flex: 1 }}>
-                                <div className="stats-card-label">{s.label}</div>
-                                {isCp ? (
-                                  <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                                    <div>
-                                      <span className="stats-card-value" style={{ color: s.color }}>{counts.cp_current.toLocaleString("fr-FR", { minimumFractionDigits: counts.cp_current % 1 === 0 ? 0 : 1, maximumFractionDigits: 1 })}</span>
-                                      <span className="stats-card-unit">j</span>
-                                      <div className="stats-card-period">{periodCurrent}</div>
-                                    </div>
-                                    <div className="stats-card-divider" />
-                                    <div>
-                                      <span className="stats-card-subvalue" style={{ color: s.color }}>{counts.cp_next.toLocaleString("fr-FR", { minimumFractionDigits: counts.cp_next % 1 === 0 ? 0 : 1, maximumFractionDigits: 1 })}</span>
-                                      <span className="stats-card-unit">j</span>
-                                      <div className="stats-card-period">{periodNext}</div>
-                                    </div>
-                                  </div>
-                                ) : (
-                                  <div>
-                                    <span className="stats-card-value" style={{ color: s.color }}>{s.days.toLocaleString("fr-FR", { minimumFractionDigits: s.days % 1 === 0 ? 0 : 1, maximumFractionDigits: 1 })}</span>
-                                    <span className="stats-card-unit">j</span>
-                                  </div>
-                                )}
-                              </div>
-                              {/* Badge moderne */}
-                              <div className="stats-card-badge" style={{ background: `linear-gradient(135deg,${s.color}22,${s.color}12)`, color: s.color }}>
-                                {s.icon === "sun" && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>}
-                                {s.icon === "clock" && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>}
-                                {s.icon === "bridge" && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 20h20M4 20V10a2 2 0 0 1 2-2h0M20 20V10a2 2 0 0 0-2-2h0M8 20V8a4 4 0 0 1 8 0v12"/></svg>}
-                                {s.icon === "x" && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>}
-                                {s.icon === "moon" && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>}
-                                {s.icon === "star" && <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>}
-                              </div>
+                          <div key={s.key} className={"sc" + ((isCp ? counts.cp_current + counts.cp_next : s.days) === 0 ? " sc-zero" : "")} style={{ "--c": s.color }}>
+                            <div className="sc-top">
+                              <div className="sc-chip">{SC_ICONS[s.icon]}</div>
+                              <div className="sc-label">{s.label}</div>
                             </div>
-                            {/* Barre de progression */}
-                            {!isCp && totalDays > 0 && (
-                              <div className="stats-card-progress">
-                                <div className="stats-card-progress-bar">
-                                  <div className="stats-card-progress-fill" style={{ width: Math.round((s.days / totalDays) * 100) + "%", background: s.color }} />
+                            {isCp ? (
+                              <div className="sc-periods">
+                                <div className="sc-period">
+                                  <div className="sc-period-label"><span className="sc-tag sc-tag-on">En cours</span>{periodCurrent}</div>
+                                  <div className={"sc-value" + (counts.cp_current === 0 ? " is-zero" : "")}>{fmtDays(counts.cp_current)}<span className="sc-unit">{counts.cp_current > 1 ? "jours" : "jour"}</span></div>
                                 </div>
-                                <div className="stats-card-progress-label">{periodLabel}</div>
+                                <div className="sc-period">
+                                  <div className="sc-period-label"><span className="sc-tag">Suivante</span>{periodNext}</div>
+                                  <div className={"sc-value" + (counts.cp_next === 0 ? " is-zero" : "")}>{fmtDays(counts.cp_next)}<span className="sc-unit">{counts.cp_next > 1 ? "jours" : "jour"}</span></div>
+                                </div>
+                              </div>
+                            ) : (
+                              <div>
+                                <div className={"sc-value" + (s.days === 0 ? " is-zero" : "")}>{fmtDays(s.days)}<span className="sc-unit">{s.days > 1 ? "jours" : "jour"}</span></div>
+                                <div className="sc-bar"><div className="sc-fill" style={{ width: pct + "%" }} /></div>
+                                <div className="sc-foot"><span>{pct} % du total</span><span>{periodLabel}</span></div>
                               </div>
                             )}
                           </div>
