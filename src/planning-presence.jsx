@@ -74,8 +74,8 @@ const GLOBAL_STYLE = `
   .sc-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 2px 4px 2px; font-size: 13px; color: var(--t9aa6bd); }
   .sc-summary-period { font-weight: 700; color: var(--te2e8f0); font-size: 14px; }
   .sc-summary strong { color: var(--tf1f5f9); font-size: 15px; }
-  :root { --ink: 255,255,255; --team-text-mix: #ffffff; --team-text-pct: 38%; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5;  --tA9CCEC:#A9CCEC; --tC5DDF3:#C5DDF3; --te0e7ff:#e0e7ff; }
-  :root[data-theme="light"] { --ink: 23,32,45; --team-text-mix: #0b1220; --team-text-pct: 72%; --panel: 244,245,248; color-scheme: light; --t323236:#cbd1db; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#cbd1db; --t151519:#e4e7ec; --te2e8f0:#1f2937; --t36363a:#cbd1db; --t222226:#f4f5f8; --t2a2a2f:#eaedf1; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#eaedf1; --t202024:#f4f5f8; --t1c1c20:#f4f5f8; --t26262b:#f4f5f8; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#e4e7ec; --t18181b:#e4e7ec; --t212125:#f4f5f8; --t8493b0:#4b5563; --t242428:#f4f5f8; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#f4f5f8; --t1f1f23:#f4f5f8; --t2c2c30:#eaedf1; --tcbd5e1:#1f2937; --t374151:#cbd1db; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
+  :root { --ink: 255,255,255; --tAccA: #fbbf24; --tAccP: #5eead4; --team-text-mix: #ffffff; --team-text-pct: 38%; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5;  --tA9CCEC:#A9CCEC; --tC5DDF3:#C5DDF3; --te0e7ff:#e0e7ff; }
+  :root[data-theme="light"] { --ink: 23,32,45; --tAccA: #92400e; --tAccP: #0f766e; --team-text-mix: #0b1220; --team-text-pct: 72%; --panel: 244,245,248; color-scheme: light; --t323236:#cbd1db; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#cbd1db; --t151519:#e4e7ec; --te2e8f0:#1f2937; --t36363a:#cbd1db; --t222226:#f4f5f8; --t2a2a2f:#eaedf1; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#eaedf1; --t202024:#f4f5f8; --t1c1c20:#f4f5f8; --t26262b:#f4f5f8; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#e4e7ec; --t18181b:#e4e7ec; --t212125:#f4f5f8; --t8493b0:#4b5563; --t242428:#f4f5f8; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#f4f5f8; --t1f1f23:#f4f5f8; --t2c2c30:#eaedf1; --tcbd5e1:#1f2937; --t374151:#cbd1db; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
 
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
@@ -3704,7 +3704,7 @@ function PlanningApp({ currentUser, onLogout }) {
                 {[
                   { mode: 'all', label: 'Planning', color: '#A9CCEC', color2: '#3F76AE', dark: 'var(--tC5DDF3)',
                     icon: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg> },
-                  { mode: 'astreinte', label: 'Astreintes', color: '#f59e0b', color2: '#fbbf24', dark: '#fcd979', icon: <AstreinteIcon size={16} /> },
+                  { mode: 'astreinte', label: 'Astreintes', color: '#f59e0b', color2: '#fbbf24', dark: 'var(--tAccA)', icon: <AstreinteIcon size={16} /> },
                 ].map(tab => {
                   const isActive = filterMode === tab.mode;
                   const isHover = !isActive && hoverTab === tab.mode;
@@ -3764,7 +3764,7 @@ function PlanningApp({ currentUser, onLogout }) {
                 {/* Navigation date */}
                 <div style={{ display: "flex", alignItems: "center", gap: 2, position: "relative" }}>
                   <button onClick={() => { if (planView === "month") { if (month === 0) { setMonth(11); setYear(y => y - 1); } else setMonth(m => m - 1); } else { const d = new Date(weekAnchor); d.setDate(d.getDate() - 7); setWeekAnchor(d); setYear(d.getFullYear()); setMonth(d.getMonth()); } }} style={{ background: "var(--t242428)", border: "1px solid rgba(var(--ink),0.09)", borderRadius: 7, cursor: "pointer", padding: "2px 8px", fontSize: 13, color: "#64748b", lineHeight: 1, transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; e.currentTarget.style.color = c; e.currentTarget.style.borderColor = c; }} onMouseLeave={e => { e.currentTarget.style.background = "var(--t242428)"; e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(var(--ink),0.09)"; }}>‹</button>
-                  <button onClick={() => setShowMonthPicker(p => !p)} style={{ background: "var(--t36363a)", border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, cursor: "pointer", padding: "5px 12px", fontSize: 13, fontWeight: 700, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "var(--tA9CCEC)", minWidth: planView === "month" ? 130 : 180, textAlign: "center", borderRadius: 8, transition: "all 0.15s", boxShadow: filterMode === "presence" ? "0 1px 6px rgba(13,148,136,0.2)" : filterMode === "astreinte" ? "0 1px 6px rgba(245,158,11,0.2)" : "0 1px 6px rgba(63,118,174,0.2)" }}
+                  <button onClick={() => setShowMonthPicker(p => !p)} style={{ background: "var(--t36363a)", border: `2px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, cursor: "pointer", padding: "5px 12px", fontSize: 13, fontWeight: 700, color: filterMode === "presence" ? "var(--tAccP)" : filterMode === "astreinte" ? "var(--tAccA)" : "var(--tA9CCEC)", minWidth: planView === "month" ? 130 : 180, textAlign: "center", borderRadius: 8, transition: "all 0.15s", boxShadow: filterMode === "presence" ? "0 1px 6px rgba(13,148,136,0.2)" : filterMode === "astreinte" ? "0 1px 6px rgba(245,158,11,0.2)" : "0 1px 6px rgba(63,118,174,0.2)" }}
                     onMouseEnter={e => { e.currentTarget.style.background = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; }} onMouseLeave={e => { e.currentTarget.style.background = "var(--t36363a)"; }}>
                     {planView === "month" ? `${MONTHS_FR[month]} ${year}` : weekLabel()} <span style={{ fontSize: 9, color: "var(--t94a3b8)" }}>▾</span>
                   </button>
@@ -3798,7 +3798,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     </div>
                   )}
                 </div>
-                <button onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth()); setWeekAnchor(new Date(now.getFullYear(), now.getMonth(), now.getDate())); }} style={{ padding: "2px 10px", borderRadius: 7, border: `1.5px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, background: filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)", cursor: "pointer", fontSize: 11, fontWeight: 600, color: filterMode === "presence" ? "#5eead4" : filterMode === "astreinte" ? "#fbbf24" : "var(--tA9CCEC)", transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = c; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { const bg = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#3F76AE"; e.currentTarget.style.background = bg; e.currentTarget.style.color = c; }}>Aujourd'hui</button>
+                <button onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth()); setWeekAnchor(new Date(now.getFullYear(), now.getMonth(), now.getDate())); }} style={{ padding: "2px 10px", borderRadius: 7, border: `1.5px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, background: filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)", cursor: "pointer", fontSize: 11, fontWeight: 600, color: filterMode === "presence" ? "var(--tAccP)" : filterMode === "astreinte" ? "var(--tAccA)" : "var(--tA9CCEC)", transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = c; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { const bg = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#3F76AE"; e.currentTarget.style.background = bg; e.currentTarget.style.color = c; }}>Aujourd'hui</button>
 
                 {/* Filtres équipe - masqués en mode astreinte */}
                 {filterMode !== "astreinte" && filterMode === "all" && (
@@ -4047,16 +4047,31 @@ function PlanningApp({ currentUser, onLogout }) {
                               <td colSpan={8} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: st.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}><AstreinteIcon size={13} /> {t.name} — Astreinte vendredi</td>
                             </tr>
                             <AstreinteWeekRow teamName={t.key} rowId="astreinte" rowLabel="Agent d'astreinte" fridayOnly={true} color={st.color} bg={st.bg} border={st.border} textColor={st.textColor} />
-                          </React.Fragment>
-                        );
-                      })}
-                      {showKybRow && (() => {
+{showKybRow && t.name === KYB_TEAM && (() => {
                         const kst = astreinteRowStyle(KYB_TEAM);
                         return (
                           <React.Fragment>
                             <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
                               <td colSpan={8} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                                <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC (par semaine)
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
+                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois en suivant l'ordre de l'équipe" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
+                                </span>
+                              </td>
+                            </tr>
+                            <AstreinteWeekRow teamName={KYB_TEAM} rowId={KYB_ROW} rowLabel="Mails KYB/KYC" fridayOnly={false} weekly={true} color={kst.color} bg={kst.bg} border={kst.border} textColor={kst.textColor} />
+                          </React.Fragment>
+                        );
+                      })()}
+                          </React.Fragment>
+                        );
+                      })}
+                      {showKybRow && !astreinteShownTeams.some(x => x.name === KYB_TEAM) && (() => {
+                        const kst = astreinteRowStyle(KYB_TEAM);
+                        return (
+                          <React.Fragment>
+                            <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
+                              <td colSpan={8} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
                                   {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois en suivant l'ordre de l'équipe" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
                                 </span>
                               </td>
@@ -4238,16 +4253,31 @@ function PlanningApp({ currentUser, onLogout }) {
                                     <td colSpan={daysInMonth + 1} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: st.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}><AstreinteIcon size={13} /> {t.name} — Astreinte vendredi</td>
                                   </tr>
                                   <AstreinteRow teamName={t.key} rowId="astreinte" rowLabel="Agent d'astreinte" fridayOnly={true} color={st.color} bg={st.bg} border={st.border} textColor={st.textColor} />
-                                </React.Fragment>
-                              );
-                            })}
-                      {showKybRow && (() => {
+{showKybRow && t.name === KYB_TEAM && (() => {
                         const kst = astreinteRowStyle(KYB_TEAM);
                         return (
                           <React.Fragment>
                             <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
                               <td colSpan={daysInMonth + 1} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
-                                <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC (par semaine)
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
+                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois en suivant l'ordre de l'équipe" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
+                                </span>
+                              </td>
+                            </tr>
+                            <AstreinteRow teamName={KYB_TEAM} rowId={KYB_ROW} rowLabel="Mails KYB/KYC" fridayOnly={false} weekly={true} color={kst.color} bg={kst.bg} border={kst.border} textColor={kst.textColor} />
+                          </React.Fragment>
+                        );
+                      })()}
+                                </React.Fragment>
+                              );
+                            })}
+                      {showKybRow && !astreinteShownTeams.some(x => x.name === KYB_TEAM) && (() => {
+                        const kst = astreinteRowStyle(KYB_TEAM);
+                        return (
+                          <React.Fragment>
+                            <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
+                              <td colSpan={daysInMonth + 1} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
                                   {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois en suivant l'ordre de l'équipe" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
                                 </span>
                               </td>
