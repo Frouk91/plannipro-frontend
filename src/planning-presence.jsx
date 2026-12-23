@@ -2973,8 +2973,10 @@ function PlanningApp({ currentUser, onLogout }) {
     const p = teamPalette(name);
     return { color: p.accent, bg: p.row, border: mixVar(p.accent, "var(--t2a2a2e)", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
   };
-  const pendingRequests = useMemo(() => requests.filter(r => r.status === "pending"), [requests]);
-  const myRequests = useMemo(() => requests.filter(r => r.agentId === currentUser.id), [requests, currentUser.id]);
+  // Rubrique Validations : les présences Rueil / Paris n'y figurent pas (pour tous les profils)
+  const validationRequests = useMemo(() => requests.filter(r => !isPresenceCode(r.leaveType?.code, r.leaveType?.label)), [requests]);
+  const pendingRequests = useMemo(() => validationRequests.filter(r => r.status === "pending"), [validationRequests]);
+  const myRequests = useMemo(() => validationRequests.filter(r => r.agentId === currentUser.id), [validationRequests, currentUser.id]);
   const todayDay = now.getFullYear() === year && now.getMonth() === month ? now.getDate() : null;
   const currentLT = leaveTypes.find(t => t.id === selectedLTId) || leaveTypes[0];
   const validationBadge = isManager ? pendingRequests.length : myRequests.filter(r => r.status === "pending" || (r.status === "rejected" && !seenRejected.includes(r.id))).length;
@@ -3650,7 +3652,7 @@ function PlanningApp({ currentUser, onLogout }) {
                 {view === "planning" ? "Planning" : view === "validations" ? "Validations" : view === "stats" ? "Bilan congés" : view === "exceptional" ? "Congés exceptionnels" : "Administration"}
               </h1>
               {view === "validations" && (
-                <div style={{ fontSize:11, color: canValidateRequests ? (pendingRequests.length > 0 ? "#fbbf24" : "#475569") : "#475569", fontWeight:500, marginTop:1 }}>
+                <div style={{ fontSize:11, color: canValidateRequests ? (pendingRequests.length > 0 ? "var(--tAccA)" : "var(--t7f8cab)") : "var(--t7f8cab)", fontWeight:500, marginTop:1 }}>
                   {canValidateRequests ? `${pendingRequests.length} demande${pendingRequests.length !== 1 ? "s" : ""} en attente` : `${myRequests.length} demande${myRequests.length !== 1 ? "s" : ""}`}
                 </div>
               )}
@@ -4942,7 +4944,7 @@ function PlanningApp({ currentUser, onLogout }) {
             <ValidationsView
               isManager={isManager}
               isAdmin={isAdmin}
-              requests={requests}
+              requests={validationRequests}
               pendingRequests={pendingRequests}
               myRequests={myRequests}
               onApprove={approveRequest}
