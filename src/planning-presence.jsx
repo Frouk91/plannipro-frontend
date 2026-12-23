@@ -2970,6 +2970,7 @@ function PlanningApp({ currentUser, onLogout }) {
     setTimeout(() => setRotationMsg(""), 5000);
   };
   // ── Remplacement automatique en astreinte : quand un agent de garde le vendredi se retrouve absent ──
+  const autoAstreinteDone = useRef(new Set());
   const replaceAstreinteIfAbsent = (agentId, start, end) => {
     if (!canManageAstreintes || !agentId || !start || !end) return;
     const excluded = ["carol horlaville", "yannick loubery"];
@@ -2980,6 +2981,7 @@ function PlanningApp({ currentUser, onLogout }) {
       if (d.getDay() !== 5) continue;
       const k = dateKey(d.getFullYear(), d.getMonth(), d.getDate());
       if (getFeries(d.getFullYear())[k]) continue;
+      autoAstreinteDone.current.add(`${agentId}|${k}`);
       astreinteTeams.forEach(t => {
         const key = `${t.key}|astreinte|${k}`;
         if (String(astreintes[key]?.agent_id) !== String(agentId)) return;
@@ -3011,6 +3013,20 @@ function PlanningApp({ currentUser, onLogout }) {
     }
     if (messages.length) setTimeout(() => showNotif(messages.join(" · ")), 600);
   };
+  // Filet de sécurité : dès qu'un congé validé est visible sur le vendredi d'un agent de garde, on le remplace (quel que soit l'appareil ou le chemin de saisie)
+  useEffect(() => {
+    if (!canManageAstreintes || astreinteTeams.length === 0) return;
+    Object.keys(astreintes).forEach(key => {
+      const [, row, d] = key.split("|");
+      const id = astreintes[key]?.agent_id;
+      if (row !== "astreinte" || !id || !d) return;
+      const l = leaves[id]?.[d];
+      if (!l || l.status !== "approved" || isPresenceCode(l.code, l.label)) return;
+      if (autoAstreinteDone.current.has(`${id}|${d}`)) return;
+      replaceAstreinteIfAbsent(id, d, d);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [leaves, astreintes]);
   const astreinteRowStyle = name => {
     const p = teamPalette(name);
     return { color: p.accent, bg: p.row, border: mixVar(p.accent, "var(--t2a2a2e)", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
