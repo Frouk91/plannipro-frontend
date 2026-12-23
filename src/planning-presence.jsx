@@ -2522,7 +2522,15 @@ function PlanningApp({ currentUser, onLogout }) {
     await saveAgentOrder(newOrder);
   };
 
+  // L'ordre des équipes est décidé par l'Admin et enregistré sur le serveur : il s'applique à tous les profils et à tous les PC
+  const saveTeamsOrder = order => {
+    setTeamsOrder(order);
+    try { localStorage.setItem("teamsOrder", JSON.stringify(order)); } catch { }
+    if (isAdmin) apiFetch("/team-order", token, { method: "PUT", body: JSON.stringify({ order }) }).catch(() => { });
+  };
+
   const reorderTeam = (fromName, toName) => {
+    if (!isAdmin || fromName === toName) return;
     if (fromName === toName) return;
     const allTeamNames = agentsByTeam.map(([t]) => t);
     const order = teamsOrder.length > 0 ? [...teamsOrder] : [...allTeamNames];
@@ -2531,8 +2539,7 @@ function PlanningApp({ currentUser, onLogout }) {
     if (fi < 0 || ti < 0) return;
     order.splice(fi, 1);
     order.splice(ti, 0, fromName);
-    setTeamsOrder(order);
-    try { localStorage.setItem("teamsOrder", JSON.stringify(order)); } catch {}
+    saveTeamsOrder(order);
   };
 
   const sortedAgents = useMemo(() => {
@@ -2624,6 +2631,14 @@ function PlanningApp({ currentUser, onLogout }) {
       try {
         const [teamsData, ltData, agentsData] = await Promise.all([apiFetch("/teams", token), apiFetch("/leave-types", token), apiFetch("/agents", token)]);
         const teamsResult = Array.isArray(teamsData) ? teamsData : []; setTeams(teamsResult);
+        apiFetch("/team-order", token).then(d => {
+          const serverOrder = Array.isArray(d?.order) ? d.order : [];
+          if (serverOrder.length) setTeamsOrder(keepIfSame(serverOrder));
+          else { // première fois : l'Admin publie son ordre actuel pour tous les profils
+            let local = []; try { local = JSON.parse(localStorage.getItem("teamsOrder") || "[]"); } catch { }
+            if (isAdmin && local.length) apiFetch("/team-order", token, { method: "PUT", body: JSON.stringify({ order: local }) }).catch(() => { });
+          }
+        }).catch(() => { });
         const ltResult = Array.isArray(ltData) ? ltData : [];
         const ltFormatted = ltResult.map(lt => ({
           ...lt,
@@ -2662,6 +2677,7 @@ function PlanningApp({ currentUser, onLogout }) {
   useEffect(() => {
     if (!dataLoaded || leaveTypes.length === 0) return;
     const poll = async () => {
+      apiFetch("/team-order", token).then(d => { if (Array.isArray(d?.order) && d.order.length) setTeamsOrder(keepIfSame(d.order)); }).catch(() => { });
       try {
         // Si on est en mode année, recharger tous les mois pour ne pas écraser les stats
         if (statsFilter === "year" || statsFilter === "custom") {
@@ -3683,11 +3699,7 @@ function PlanningApp({ currentUser, onLogout }) {
             setTeams(prev => prev.map(t => t.id === id ? { ...t, name: newName } : t));
             if (oldName) {
               setAgents(prev => prev.map(a => a.team === oldName ? { ...a, team: newName } : a));
-              setTeamsOrder(prev => {
-                const updated = prev.map(n => n === oldName ? newName : n);
-                try { localStorage.setItem("teamsOrder", JSON.stringify(updated)); } catch {}
-                return updated;
-              });
+              saveTeamsOrder(teamsOrder.map(n => n === oldName ? newName : n));
             }
           }}
           onLeaveTypeAdded={lt => setLeaveTypes(prev => [...prev, lt])}
@@ -4473,7 +4485,7 @@ function PlanningApp({ currentUser, onLogout }) {
                           {(() => {
                             const tp = teamPalette(teamName); return (
                               <tr
-                                draggable={isAdmin || isManager}
+                                draggable={isAdmin}
                                 onDragStart={e => { e.stopPropagation(); setDragTeamName(teamName); e.dataTransfer.effectAllowed = "move"; }}
                                 onDragOver={e => { e.preventDefault(); setDragOverTeamName(teamName); }}
                                 onDragLeave={() => setDragOverTeamName(null)}
@@ -4497,7 +4509,7 @@ function PlanningApp({ currentUser, onLogout }) {
                               <tr key={agent.id} style={{ height: 36, background: selectedAgentRow === agent.id ? tp.border + "18" : rowBg, transition: "all 0.25s ease", borderBottom: "1px solid " + tp.border + "40", opacity: selectedAgentRow && selectedAgentRow !== agent.id ? 0.55 : 1 }}>
                                 <td
                                   onClick={() => setSelectedAgentRow(selectedAgentRow === agent.id ? null : agent.id)}
-                                  draggable={isAdmin || isManager}
+                                  draggable={isAdmin}
                                   onDragStart={e => { if (!isAdmin && !isManager) return; e.stopPropagation(); setDragAgentId(agent.id); e.dataTransfer.effectAllowed = "move"; }}
                                   onDragOver={e => { if ((!isAdmin && !isManager) || !dragAgentId) return; e.preventDefault(); setDragOverAgentId(agent.id); }}
                                   onDragLeave={() => setDragOverAgentId(null)}
@@ -4728,7 +4740,7 @@ function PlanningApp({ currentUser, onLogout }) {
                           {(() => {
                             const tp = teamPalette(teamName); return (
                               <tr
-                                draggable={isAdmin || isManager}
+                                draggable={isAdmin}
                                 onDragStart={e => { e.stopPropagation(); setDragTeamName(teamName); e.dataTransfer.effectAllowed = "move"; }}
                                 onDragOver={e => { e.preventDefault(); setDragOverTeamName(teamName); }}
                                 onDragLeave={() => setDragOverTeamName(null)}
@@ -4752,7 +4764,7 @@ function PlanningApp({ currentUser, onLogout }) {
                               <tr key={agent.id} style={{ height: 38, background: selectedAgentRow === agent.id ? tp.border + "18" : rowBg, transition: "all 0.25s ease", borderBottom: "1px solid " + tp.border + "40", opacity: selectedAgentRow && selectedAgentRow !== agent.id ? 0.55 : 1 }}>
                                 <td
                                   onClick={() => setSelectedAgentRow(selectedAgentRow === agent.id ? null : agent.id)}
-                                  draggable={isAdmin || isManager}
+                                  draggable={isAdmin}
                                   onDragStart={e => { if (!isAdmin && !isManager) return; e.stopPropagation(); setDragAgentId(agent.id); e.dataTransfer.effectAllowed = "move"; }}
                                   onDragOver={e => { if ((!isAdmin && !isManager) || !dragAgentId) return; e.preventDefault(); setDragOverAgentId(agent.id); }}
                                   onDragLeave={() => setDragOverAgentId(null)}
