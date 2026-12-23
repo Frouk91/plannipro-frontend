@@ -74,8 +74,8 @@ const GLOBAL_STYLE = `
   .sc-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 2px 4px 2px; font-size: 13px; color: var(--t9aa6bd); }
   .sc-summary-period { font-weight: 700; color: var(--te2e8f0); font-size: 14px; }
   .sc-summary strong { color: var(--tf1f5f9); font-size: 15px; }
-  :root { --ink: 255,255,255; --tAccA: #fbbf24; --tAccP: #5eead4; --team-text-mix: #ffffff; --team-text-pct: 38%; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5;  --tA9CCEC:#A9CCEC; --tC5DDF3:#C5DDF3; --te0e7ff:#e0e7ff; }
-  :root[data-theme="light"] { --ink: 23,32,45; --tAccA: #92400e; --tAccP: #0f766e; --team-text-mix: #0b1220; --team-text-pct: 72%; --panel: 232,234,238; color-scheme: light; --t323236:#c3c9d3; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#c3c9d3; --t151519:#d9dce2; --te2e8f0:#1f2937; --t36363a:#c3c9d3; --t222226:#e8eaee; --t2a2a2f:#dfe2e8; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#dfe2e8; --t202024:#e8eaee; --t1c1c20:#e8eaee; --t26262b:#e8eaee; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#d9dce2; --t18181b:#d9dce2; --t212125:#e8eaee; --t8493b0:#4b5563; --t242428:#e8eaee; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#e8eaee; --t1f1f23:#e8eaee; --t2c2c30:#dfe2e8; --tcbd5e1:#1f2937; --t374151:#c3c9d3; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
+  :root { --ink: 255,255,255; --tOk:#6ee7b7; --tRed:#f87171; --tRed2:#fca5a5; --tMgr:#a78bfa; --tSky:#38bdf8; --tToday:#a5b4fc; --thead:#242428; --side1:22,22,26; --side2:28,28,32; --tAccA: #fbbf24; --tAccP: #5eead4; --team-text-mix: #ffffff; --team-text-pct: 38%; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5;  --tA9CCEC:#A9CCEC; --tC5DDF3:#C5DDF3; --te0e7ff:#e0e7ff; }
+  :root[data-theme="light"] { --ink: 23,32,45; --tOk:#047857; --tRed:#b91c1c; --tRed2:#b91c1c; --tMgr:#5b21b6; --tSky:#0369a1; --tToday:#1e4a7a; --thead:#cfd4dc; --side1:205,209,217; --side2:212,216,224; --tAccA: #92400e; --tAccP: #0f766e; --team-text-mix: #0b1220; --team-text-pct: 72%; --panel: 232,234,238; color-scheme: light; --t323236:#c3c9d3; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#c3c9d3; --t151519:#d9dce2; --te2e8f0:#1f2937; --t36363a:#c3c9d3; --t222226:#e8eaee; --t2a2a2f:#dfe2e8; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#dfe2e8; --t202024:#e8eaee; --t1c1c20:#e8eaee; --t26262b:#e8eaee; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#d9dce2; --t18181b:#d9dce2; --t212125:#e8eaee; --t8493b0:#4b5563; --t242428:#e8eaee; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#e8eaee; --t1f1f23:#e8eaee; --t2c2c30:#dfe2e8; --tcbd5e1:#1f2937; --t374151:#c3c9d3; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
 
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
@@ -3455,7 +3455,7 @@ function PlanningApp({ currentUser, onLogout }) {
       ══════════════════════════════════ */}
       <aside style={{
         width: 242, flexShrink: 0,
-        background: "linear-gradient(180deg, rgba(var(--panel,22,22,26),0.96) 0%, rgba(var(--panel,28,28,32),0.93) 100%)",
+        background: "linear-gradient(180deg, rgba(var(--side1),0.96) 0%, rgba(var(--side2),0.93) 100%)",
         backdropFilter: "blur(40px)",
         WebkitBackdropFilter: "blur(40px)",
         borderRight: "1px solid rgba(var(--ink),0.065)",
@@ -3483,7 +3483,7 @@ function PlanningApp({ currentUser, onLogout }) {
               <div style={{ width:8, height:8, borderRadius:"50%", background: lastSync ? "#10b981" : "var(--t4a4a4e)", position:"absolute" }} />
               {lastSync && <div style={{ width:8, height:8, borderRadius:"50%", background:"#10b981", position:"absolute", animation:"pulseRing 2s ease-out infinite" }} />}
             </div>
-            <span style={{ fontSize: 10, color: lastSync ? "#6ee7b7" : "#475569", fontWeight: 600, letterSpacing:"0.3px" }}>
+            <span style={{ fontSize: 10, color: lastSync ? "var(--tOk)" : "var(--t7f8cab)", fontWeight: 600, letterSpacing:"0.3px" }}>
               {lastSync ? `Sync · ${lastSync.toLocaleTimeString("fr-FR", { hour:"2-digit", minute:"2-digit", second:"2-digit" })}` : "En attente…"}
             </span>
           </div>
@@ -3513,7 +3513,7 @@ function PlanningApp({ currentUser, onLogout }) {
               <div style={{
                 display:"inline-flex", alignItems:"center", gap:4, marginTop:3,
                 fontSize:10, fontWeight:700, letterSpacing:"0.2px",
-                color: currentUser.role === "admin" ? "#fbbf24" : currentUser.role === "manager" ? "#a78bfa" : currentUser.role === "coordinator" ? "#38bdf8" : "#6ee7b7",
+                color: currentUser.role === "admin" ? "var(--tAccA)" : currentUser.role === "manager" ? "var(--tMgr)" : currentUser.role === "coordinator" ? "var(--tSky)" : "var(--tOk)",
               }}>
                 {currentUser.role === "admin" ? "⬡ Admin" : currentUser.role === "manager" ? "⬡ Manager" : currentUser.role === "coordinator" ? "⬡ Coordinateur" : "⬡ Agent"}
               </div>
@@ -3522,12 +3522,12 @@ function PlanningApp({ currentUser, onLogout }) {
           {/* Logout */}
           <button onClick={onLogout} style={{
             width:"100%", padding:"7px 10px", background:"rgba(239,68,68,0)", borderRadius:9,
-            border:"1px solid rgba(var(--ink),0.07)", color:"#475569",
+            border:"1px solid rgba(var(--ink),0.07)", color:"var(--t7f8cab)",
             fontSize:11, cursor:"pointer", fontWeight:600, transition:"all 0.22s ease",
             display:"flex", alignItems:"center", justifyContent:"center", gap:6, letterSpacing:"0.3px", position:"relative",
           }}
-            onMouseEnter={e => { e.currentTarget.style.background="rgba(239,68,68,0.1)"; e.currentTarget.style.borderColor="rgba(239,68,68,0.28)"; e.currentTarget.style.color="#fca5a5"; }}
-            onMouseLeave={e => { e.currentTarget.style.background="rgba(239,68,68,0)"; e.currentTarget.style.borderColor="rgba(var(--ink),0.07)"; e.currentTarget.style.color="#475569"; }}>
+            onMouseEnter={e => { e.currentTarget.style.background="rgba(239,68,68,0.1)"; e.currentTarget.style.borderColor="rgba(239,68,68,0.28)"; e.currentTarget.style.color="var(--tRed2)"; }}
+            onMouseLeave={e => { e.currentTarget.style.background="rgba(239,68,68,0)"; e.currentTarget.style.borderColor="rgba(var(--ink),0.07)"; e.currentTarget.style.color="var(--t7f8cab)"; }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
             Déconnexion
           </button>
@@ -3917,7 +3917,7 @@ function PlanningApp({ currentUser, onLogout }) {
                 <div style={{ display: "flex", alignItems: "center", gap: 8, background: "linear-gradient(135deg,rgba(239,68,68,0.16),rgba(239,68,68,0.05))", border: "1px solid rgba(239,68,68,0.38)", borderRadius: 12, padding: "8px 14px", marginBottom: 12, boxShadow: "0 2px 8px rgba(239,68,68,0.08)", flexWrap: "wrap" }}>
                   <span style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
                     <span style={{ fontSize: 14 }}>🚫</span>
-                    <span style={{ fontSize: 11, fontWeight: 800, color: "#f87171", whiteSpace: "nowrap", letterSpacing: "0.2px" }}>Absents aujourd'hui</span>
+                    <span style={{ fontSize: 11, fontWeight: 800, color: "var(--tRed)", whiteSpace: "nowrap", letterSpacing: "0.2px" }}>Absents aujourd'hui</span>
                     <span style={{ background: "#ef4444", color: "#fff", fontSize: 10, fontWeight: 800, padding: "1px 7px", borderRadius: 99, boxShadow: "0 2px 6px rgba(239,68,68,0.3)" }}>{absentAgents.length}</span>
                   </span>
                   <div style={{ width: 1, height: 16, background: "rgba(239,68,68,0.14)", flexShrink: 0 }} />
@@ -3926,10 +3926,10 @@ function PlanningApp({ currentUser, onLogout }) {
                     const leaveArr = Array.isArray(l) ? l : (l ? [l] : []);
                     const leave = leaveArr.find(x => x.status !== "rejected");
                     return (
-                      <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 5, background: "var(--t36363a)", border: "1px solid rgba(239,68,68,0.38)", borderRadius: 99, padding: "3px 10px 3px 4px", boxShadow: "0 1px 3px rgba(239,68,68,0.1)" }}>
+                      <div key={a.id} style={{ display: "flex", alignItems: "center", gap: 5, background: "rgba(var(--ink),0.06)", border: "1px solid rgba(239,68,68,0.38)", borderRadius: 99, padding: "3px 10px 3px 4px", boxShadow: "0 1px 3px rgba(239,68,68,0.1)" }}>
                         <div style={{ width: 20, height: 20, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 7, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
                         <span style={{ fontSize: 11, fontWeight: 700, color: "var(--tc7d0e2)" }}>{a.name.split(" ")[0]}</span>
-                        {leave?.label && <span style={{ fontSize: 10, color: leave.color || "#64748b", fontWeight: 600, background: (leave.color || "#64748b") + "15", padding: "0 5px", borderRadius: 99 }}>{leaveAbbr(leave.label)}</span>}
+                        {leave?.label && <span style={{ fontSize: 10, color: `color-mix(in srgb, ${leave.color || "#64748b"} 62%, var(--team-text-mix))`, fontWeight: 600, background: (leave.color || "#64748b") + "22", padding: "0 5px", borderRadius: 99 }}>{leaveAbbr(leave.label)}</span>}
                       </div>
                     );
                   })}
@@ -4049,13 +4049,13 @@ function PlanningApp({ currentUser, onLogout }) {
               return (
                 <div style={{ background: "var(--t2a2a2e)", borderRadius: 14, overflow: "hidden", border: "2px solid #f59e0b", boxShadow: "0 2px 24px rgba(245,158,11,0.15)" }}>
                   <table style={{ width: "100%", borderCollapse: "collapse" }}>
-                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--t222226)" }}>
+                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--thead)" }}>
                       <tr>
                         <th style={{ width: 160, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "var(--tfbbf24)", fontWeight: 800, borderBottom: "2px solid rgba(245,158,11,0.42)", background: "linear-gradient(135deg,rgba(245,158,11,0.12),rgba(245,158,11,0.12))", textTransform: "uppercase", letterSpacing: "1px" }}><AstreinteIcon size={12} /> ÉQUIPE / RÔLE</th>
                         {weekDays.map((d, i) => {
                           const k = dKey(d), wk = d.getDay() === 0 || d.getDay() === 6, isToday = k === dKey(now), isFriday = d.getDay() === 5;
                           return (
-                            <th key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(245,158,11,0.12)" : wk ? "var(--t242428)" : "var(--t242428)", color: isFriday && !wk ? "#fbbf24" : isToday ? "#f59e0b" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)", minWidth: 80 }}>
+                            <th key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(245,158,11,0.12)" : wk ? "var(--thead)" : "var(--thead)", color: isFriday && !wk ? "#fbbf24" : isToday ? "#f59e0b" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)", minWidth: 80 }}>
                               <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[i]}</div>
                               <div style={{ fontSize: 22, fontWeight: 800, color: isFriday && !wk ? "#fbbf24" : isToday ? "#f59e0b" : wk ? "#43506f" : "var(--te6ebf5)", marginTop: 2 }}>{d.getDate()}</div>
                               <div style={{ fontSize: 10, color: "#64748b" }}>{MONTHS_FR[d.getMonth()].slice(0, 3)}</div>
@@ -4373,9 +4373,9 @@ function PlanningApp({ currentUser, onLogout }) {
                                       {rows.map(r => <col key={`col-${r}`} style={{ width: `${20 / rows.length}%` }} />)}
                                       {rows.length > 1 && <col style={{ width: "20%" }} />}
                                     </colgroup>
-                                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--t222226)" }}>
-                                      <tr style={{ background: "var(--t242428)" }}>
-                                        <th style={{ padding: "8px 16px", textAlign: "left", fontWeight: 600, color: "#64748b", fontSize: 11, borderBottom: "1px solid rgba(var(--ink),0.09)", whiteSpace: "nowrap", position: "sticky", left: 0, zIndex: 21, background: "var(--t242428)" }}>Agent</th>
+                                    <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--thead)" }}>
+                                      <tr style={{ background: "var(--thead)" }}>
+                                        <th style={{ padding: "8px 16px", textAlign: "left", fontWeight: 600, color: "#64748b", fontSize: 11, borderBottom: "1px solid rgba(var(--ink),0.09)", whiteSpace: "nowrap", position: "sticky", left: 0, zIndex: 21, background: "var(--thead)" }}>Agent</th>
                                         {rows.map(r => (
                                           <th key={r} style={{ padding: "8px 12px", textAlign: "center", fontWeight: 600, color: "#64748b", fontSize: 11, borderBottom: "1px solid rgba(var(--ink),0.09)", whiteSpace: "nowrap" }}>{rowLabels[r]}</th>
                                         ))}
@@ -4446,15 +4446,15 @@ function PlanningApp({ currentUser, onLogout }) {
               }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
                   <colgroup><col style={{ width: 200 }} />{Array.from({ length: daysInMonth }, (_, i) => <col key={i} />)}</colgroup>
-                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--t222226)" }}>
+                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--thead)" }}>
                     <tr>
-                      <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 9, color: "var(--t94a3b8)", fontWeight: 800, borderBottom: "2px solid rgba(var(--ink),0.09)", background: "linear-gradient(135deg,var(--t242428),var(--t242428))", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
+                      <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 9, color: "var(--t94a3b8)", fontWeight: 800, borderBottom: "2px solid rgba(var(--ink),0.09)", background: "var(--thead)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
                       {Array.from({ length: daysInMonth }, (_, i) => {
                         const day = i + 1, k = dateKey(year, month, day), wk = isWeekend(year, month, day), isToday = todayDay === day, isFer = !!feries[k];
                         const absent = countAbsents(k);
                         const isFriday = new Date(year, month, day).getDay() === 5;
                         const isAstrDay = filterMode === "astreinte" && isFriday && !wk;
-                        return <th key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "rgba(245,158,11,0.12)" : isToday ? "linear-gradient(180deg,rgba(99,102,241,0.18),rgba(99,102,241,0.18))" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--t242428)" : "var(--t242428)", color: isAstrDay ? "#fbbf24" : isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
+                        return <th key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "rgba(245,158,11,0.12)" : isToday ? "linear-gradient(180deg,rgba(99,102,241,0.18),rgba(99,102,241,0.18))" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--thead)" : "var(--thead)", color: isAstrDay ? "#fbbf24" : isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
                           <div style={{ height: 18, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 2 }}>
                             {!wk && !isFer && absent > 0 && (
                               <div style={{
@@ -4702,15 +4702,15 @@ function PlanningApp({ currentUser, onLogout }) {
                 boxShadow: filterMode === "presence" ? "0 2px 24px rgba(13,148,136,0.15)" : filterMode === "astreinte" ? "0 2px 24px rgba(245,158,11,0.15)" : "0 2px 24px rgba(99,102,241,0.15)"
               }}>
                 <table style={{ width: "100%", borderCollapse: "collapse" }}>
-                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--t222226)" }}>
+                  <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--thead)" }}>
                     <tr>
-                      <th style={{ width: 200, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "var(--t94a3b8)", fontWeight: 800, borderBottom: "2px solid rgba(var(--ink),0.09)", background: "linear-gradient(135deg,var(--t242428),var(--t242428))", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
+                      <th style={{ width: 200, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "var(--t94a3b8)", fontWeight: 800, borderBottom: "2px solid rgba(var(--ink),0.09)", background: "var(--thead)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
                       {weekDays.map((d, i) => {
                         const k = dKey(d), wk = d.getDay() === 0 || d.getDay() === 6, isToday = k === dKey(now);
                         const feriesDay = getFeries(d.getFullYear());
                         const isFer = !!feriesDay[k];
                         const absent = countAbsents(k);
-                        return <th key={i} style={{ padding: "10px 4px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isToday ? "rgba(99,102,241,0.18)" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--t242428)" : "var(--t242428)", color: isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)" }}>
+                        return <th key={i} style={{ padding: "10px 4px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isToday ? "rgba(99,102,241,0.18)" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--thead)" : "var(--thead)", color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)" }}>
                           <div style={{ height: 24, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3, marginBottom: 4 }}>
                             {!wk && !isFer && absent > 0 && (
                               <div style={{ fontSize: 10, color: "#fff", fontWeight: 800,
