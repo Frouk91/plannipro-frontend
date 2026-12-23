@@ -57,7 +57,8 @@ const GLOBAL_STYLE = `
   .sc { background: var(--t222226); border: 1px solid rgba(var(--ink),0.09); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 18px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
   .sc:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 50%, transparent); box-shadow: 0 10px 26px rgba(0,0,0,0.14); }
   .sc-top { display: flex; align-items: center; gap: 12px; }
-  .sc-chip { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+  .sc-chip { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; color: var(--c); background: linear-gradient(145deg, color-mix(in srgb, var(--c) 26%, transparent), color-mix(in srgb, var(--c) 9%, transparent)); border: 1px solid color-mix(in srgb, var(--c) 32%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); transition: transform .2s ease; }
+  .sc:hover .sc-chip { transform: scale(1.06); }
   .sc-label { font-size: 13.5px; font-weight: 700; color: var(--te2e8f0); letter-spacing: 0.1px; }
   .sc-value { font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; color: var(--tf1f5f9); font-variant-numeric: tabular-nums; margin-bottom: 14px; }
   .sc-value.is-zero { color: var(--t7f8cab); }
@@ -767,16 +768,21 @@ const NAV_ICONS = {
               admin:       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>,
 };
 
+const ASTREINTE_EXCLUDED_NAMES = ["carol horlaville", "yannick loubery", "dimitric duc", "toufik mimouna"];
+const nameKey = n => (n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/\s+/).filter(Boolean).sort().join(" ");
+const ASTREINTE_EXCLUDED_KEYS = ASTREINTE_EXCLUDED_NAMES.map(nameKey);
+const isAstreinteExcluded = agent => ASTREINTE_EXCLUDED_KEYS.includes(nameKey(agent && agent.name));
+
 const keepIfSame = next => prev => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next);
 
 const fmtDays = n => n.toLocaleString("fr-FR", { minimumFractionDigits: n % 1 === 0 ? 0 : 1, maximumFractionDigits: 1 });
 const SC_ICONS = {
-  sun: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>,
-  clock: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
-  bridge: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 20h20M4 20V10a2 2 0 0 1 2-2h0M20 20V10a2 2 0 0 0-2-2h0M8 20V8a4 4 0 0 1 8 0v12"/></svg>,
-  x: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>,
-  moon: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>,
-  star: <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+  sun: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 0 1 18 0z" /><path d="M12 12v6a2 2 0 0 1-4 0" /><path d="M12 3v1.5" /></svg>,
+  clock: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.2 2" /></svg>,
+  bridge: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M3 18h18" /><path d="M6 18V9M18 18V9" /><path d="M6 9c1.6 3.6 10.4 3.6 12 0" /><path d="M12 13.2V18" /></svg>,
+  x: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3.2" /><path d="M8 2.5v4M16 2.5v4M3 10h18" /><path d="M10 14l4 4M14 14l-4 4" /></svg>,
+  moon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" /></svg>,
+  star: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8z" /></svg>
 };
 
 function LoginPage({ onLogin }) {
@@ -2914,7 +2920,7 @@ function PlanningApp({ currentUser, onLogout }) {
   // ── Traitement des mails KYB/KYC : un agent de l'équipe Quadient par semaine (lundi → vendredi) ──
   const KYB_TEAM = "Quadient", KYB_ROW = "mail";
   const showKybRow = astreinteFilter === "all" || astreinteTeams.some(t => t.key === astreinteFilter && t.name === KYB_TEAM);
-  const kybAgents = agents.filter(a => a.team === KYB_TEAM && a.role !== "admin" && !["carol horlaville", "yannick loubery"].includes((a.name || "").toLowerCase()));
+  const kybAgents = agents.filter(a => a.team === KYB_TEAM && a.role !== "admin" && !isAstreinteExcluded(a));
   const weekKeysOf = anyKey => {
     const [y, m, d] = anyKey.split("-").map(Number);
     const mon = new Date(y, m - 1, d); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
@@ -2937,7 +2943,7 @@ function PlanningApp({ currentUser, onLogout }) {
   const [rotationMsg, setRotationMsg] = useState("");
   const rotateAstreinteTeam = teamKey => {
     const teamName = astreinteTeamName(teamKey);
-    const pool = agents.filter(a => a.team === teamName && a.role !== "admin" && !["carol horlaville", "yannick loubery"].includes((a.name || "").toLowerCase()));
+    const pool = agents.filter(a => a.team === teamName && a.role !== "admin" && !isAstreinteExcluded(a));
     if (pool.length === 0) { setRotationMsg("Aucun agent dans cette équipe"); setTimeout(() => setRotationMsg(""), 4000); return; }
     const keyOf = k => `${teamKey}|astreinte|${k}`;
     const absent = (agentId, k) => { const l = leaves[agentId]?.[k]; return !!l && !isPresenceCode(l.code, l.label) && l.status !== "rejected"; };
@@ -2973,7 +2979,6 @@ function PlanningApp({ currentUser, onLogout }) {
   const autoAstreinteDone = useRef(new Set());
   const replaceAstreinteIfAbsent = (agentId, start, end) => {
     if (!canManageAstreintes || !agentId || !start || !end) return;
-    const excluded = ["carol horlaville", "yannick loubery"];
     const absent = (id, k) => { const l = leaves[id]?.[k]; return !!l && !isPresenceCode(l.code, l.label) && l.status !== "rejected"; };
     const messages = [];
     const [sy, sm, sd] = start.split("-").map(Number), [ey, em, ed] = end.split("-").map(Number);
@@ -2986,7 +2991,7 @@ function PlanningApp({ currentUser, onLogout }) {
         const key = `${t.key}|astreinte|${k}`;
         if (String(astreintes[key]?.agent_id) !== String(agentId)) return;
         const teamName = astreinteTeamName(t.key);
-        const pool = agents.filter(a => a.team === teamName && a.role !== "admin" && !excluded.includes((a.name || "").toLowerCase()));
+        const pool = agents.filter(a => a.team === teamName && a.role !== "admin" && !isAstreinteExcluded(a));
         const count = {}, lastDate = {};
         pool.forEach(a => { count[a.id] = 0; lastDate[a.id] = ""; });
         let prevFriday = null;
@@ -4191,7 +4196,7 @@ function PlanningApp({ currentUser, onLogout }) {
                   boxShadow: filterMode === "presence" ? "0 4px 24px rgba(13,148,136,0.12)" : filterMode === "astreinte" ? "0 4px 24px rgba(245,158,11,0.12)" : "0 4px 24px rgba(99,102,241,0.12)"
                 }}>
                   <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
-                    <colgroup><col style={{ width: 200 }} />{Array.from({ length: daysInMonth }, (_, i) => <col key={i} />)}</colgroup>
+                    <colgroup><col style={{ width: 236 }} />{Array.from({ length: daysInMonth }, (_, i) => <col key={i} />)}</colgroup>
                     <thead>
                       <tr>
                         <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 9, color: "var(--tfbbf24)", fontWeight: 800, borderBottom: "2px solid rgba(245,158,11,0.42)", background: "linear-gradient(135deg,rgba(245,158,11,0.12),rgba(245,158,11,0.12))", textTransform: "uppercase", letterSpacing: "1px" }}><AstreinteIcon size={12} /> ÉQUIPE / RÔLE</th>
@@ -4508,7 +4513,7 @@ function PlanningApp({ currentUser, onLogout }) {
                 boxShadow: filterMode === "presence" ? "0 2px 24px rgba(13,148,136,0.15)" : filterMode === "astreinte" ? "0 2px 24px rgba(245,158,11,0.15)" : "0 2px 24px rgba(99,102,241,0.15)"
               }}>
                 <table style={{ width: "100%", borderCollapse: "collapse", tableLayout: "fixed" }}>
-                  <colgroup><col style={{ width: 200 }} />{Array.from({ length: daysInMonth }, (_, i) => <col key={i} />)}</colgroup>
+                  <colgroup><col style={{ width: 236 }} />{Array.from({ length: daysInMonth }, (_, i) => <col key={i} />)}</colgroup>
                   <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--thead)" }}>
                     <tr>
                       <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 9, color: "var(--t94a3b8)", fontWeight: 800, borderBottom: "2px solid rgba(var(--ink),0.09)", background: "var(--thead)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
@@ -4582,7 +4587,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                   {(isAdmin || isManager) && <span style={{ fontSize: 13, color: "#64748b", flexShrink: 0, cursor: "grab", userSelect: "none", marginRight: 6 }}>⠿</span>}
                                   <div style={{ width: 24, height: 24, borderRadius: "50%", background: teamGradient(agent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0, boxShadow: selectedAgentRow === agent.id ? "0 0 0 2px #3b82f6" : "none" }}>{agent.avatar}</div>
                                   <div style={{ minWidth: 0, flex: 1, marginLeft: 7 }}>
-                                    <div style={{ fontSize: 13, fontWeight: 700, color: agent.id === currentUser.id ? "#a5b4fc" : selectedAgentRow === agent.id ? "#93c5fd" : "var(--te6ebf5)", whiteSpace: "nowrap", letterSpacing: "0.3px" }}>{agent.name} {agent.role === "manager" ? "👑" : ""}</div>
+                                    <div title={agent.name} style={{ fontSize: 13, fontWeight: 700, color: agent.id === currentUser.id ? "var(--tToday)" : selectedAgentRow === agent.id ? "var(--tToday)" : "var(--te6ebf5)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", letterSpacing: "0.1px" }}>{agent.name} {agent.role === "manager" ? "👑" : ""}</div>
                                   </div>
                                 </td>
                                 {
@@ -4767,7 +4772,7 @@ function PlanningApp({ currentUser, onLogout }) {
                 <table style={{ width: "100%", borderCollapse: "collapse" }}>
                   <thead style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--thead)" }}>
                     <tr>
-                      <th style={{ width: 200, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "var(--t94a3b8)", fontWeight: 800, borderBottom: "2px solid rgba(var(--ink),0.09)", background: "var(--thead)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
+                      <th style={{ width: 236, padding: "12px 16px", textAlign: "left", fontSize: 9, color: "var(--t94a3b8)", fontWeight: 800, borderBottom: "2px solid rgba(var(--ink),0.09)", background: "var(--thead)", textTransform: "uppercase", letterSpacing: "1px" }}>AGENT</th>
                       {weekDays.map((d, i) => {
                         const k = dKey(d), wk = d.getDay() === 0 || d.getDay() === 6, isToday = k === dKey(now);
                         const feriesDay = getFeries(d.getFullYear());
@@ -4957,7 +4962,7 @@ function PlanningApp({ currentUser, onLogout }) {
                       if (!hasAnyPresence) return null;
                       return (
                         <tr style={{ height: 42, background: "linear-gradient(135deg,rgba(20,184,166,0.14),rgba(20,184,166,0.14))", borderTop: "2px solid #0d9488" }}>
-                          <td style={{ width: 200, padding: "0 10px", verticalAlign: "middle", fontSize: 11, fontWeight: 700, color: "var(--t6ee7b7)", whiteSpace: "nowrap", background: "linear-gradient(135deg,rgba(20,184,166,0.14),rgba(20,184,166,0.14))", borderRight: "1px solid rgba(20,184,166,0.38)" }}>
+                          <td style={{ width: 236, padding: "0 10px", verticalAlign: "middle", fontSize: 11, fontWeight: 700, color: "var(--t6ee7b7)", whiteSpace: "nowrap", background: "linear-gradient(135deg,rgba(20,184,166,0.14),rgba(20,184,166,0.14))", borderRight: "1px solid rgba(20,184,166,0.38)" }}>
                             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                               🏢 Présences site
                               <span style={{ fontSize:10, color:rueilColor, fontWeight:700 }}>R</span>
@@ -5370,8 +5375,7 @@ function PlanningApp({ currentUser, onLogout }) {
       {
         astreinteDropdown && (() => {
           const { aKey, teamName: aTeamName, rowType, rowId, key: aDateKey, onAgentPicked } = astreinteDropdown;
-          const ASTREINTE_EXCLUDED = ["carol horlaville", "yannick loubery"];
-          const aTeamAgents = agents.filter(a => a.team === astreinteTeamName(aTeamName) && a.role !== "admin" && !ASTREINTE_EXCLUDED.includes(a.name.toLowerCase()));
+          const aTeamAgents = agents.filter(a => a.team === astreinteTeamName(aTeamName) && a.role !== "admin" && !isAstreinteExcluded(a));
           const rowLabels = { "astreinte": "Astreinte vendredi", "action_serveur": "Action Serveur / Admin", "mail": "Mails KYB/KYC", "es": "ES" };
           const [ay, am, ad] = (aDateKey || "").split("-");
           const dateLabel = `${ad}/${am}`;
@@ -5979,7 +5983,6 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
           {showHistory && (statusFilter === "all" || statusFilter === "approved" || statusFilter === "rejected") && history.filter(r => statusFilter === "all" || r.status === statusFilter).length > 0 && (
             <div style={{ background: "var(--t222226)", border: "1px solid rgba(var(--ink),0.08)", borderRadius: 14, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
               <div style={{ padding: "14px 20px", background: "linear-gradient(135deg,var(--t2a2a2f),var(--t2a2a2f))", borderBottom: "1px solid rgba(var(--ink),0.08)", display: "flex", alignItems: "center", gap: 12 }}>
-                <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#475569,var(--t9aa6bd))", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, boxShadow: "0 3px 8px rgba(71,85,105,0.25)" }}>📋</div>
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 800, color: "var(--tc7d0e2)" }}>Historique</div>
                   <div style={{ fontSize: 11, color: "var(--t7f8cab)" }}>{history.filter(r => statusFilter === "all" || r.status === statusFilter).length} demande{history.length > 1 ? "s" : ""}</div>
@@ -6138,7 +6141,6 @@ function CongesExceptionnelsView({ agents, leaves, leaveTypes, requests, token, 
       {/* ── Résultats ── */}
       <div style={{ background: "var(--t222226)", border: "1px solid rgba(var(--ink),0.08)", borderRadius: 14, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}>
         <div style={{ padding: "12px 20px", background: "linear-gradient(135deg,var(--t222226),var(--t222226))", borderBottom: "1px solid rgba(var(--ink),0.08)", display: "flex", alignItems: "center", gap: 12 }}>
-          <div style={{ width: 32, height: 32, borderRadius: 10, background: "linear-gradient(135deg,#3F76AE,#A9CCEC)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16 }}>🎯</div>
           <div>
             <div style={{ fontSize: 13, fontWeight: 800, color: "var(--tA9CCEC)" }}>Congés exceptionnels</div>
             <div style={{ fontSize: 11, color: "var(--t94a3b8)" }}>{filtered.length} enregistrement{filtered.length !== 1 ? "s" : ""}</div>
