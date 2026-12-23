@@ -2969,6 +2969,48 @@ function PlanningApp({ currentUser, onLogout }) {
     setRotationMsg(done ? `${done} vendredi${done > 1 ? "s" : ""} planifié${done > 1 ? "s" : ""}${replaced ? ` dont ${replaced} remplacement${replaced > 1 ? "s" : ""} (absence)` : ""}` : "Rien à planifier ce mois-ci");
     setTimeout(() => setRotationMsg(""), 5000);
   };
+  // ── Remplacement automatique en astreinte : quand un agent de garde le vendredi se retrouve absent ──
+  const replaceAstreinteIfAbsent = (agentId, start, end) => {
+    if (!canManageAstreintes || !agentId || !start || !end) return;
+    const excluded = ["carol horlaville", "yannick loubery"];
+    const absent = (id, k) => { const l = leaves[id]?.[k]; return !!l && !isPresenceCode(l.code, l.label) && l.status !== "rejected"; };
+    const messages = [];
+    const [sy, sm, sd] = start.split("-").map(Number), [ey, em, ed] = end.split("-").map(Number);
+    for (let d = new Date(sy, sm - 1, sd), last = new Date(ey, em - 1, ed); d <= last; d.setDate(d.getDate() + 1)) {
+      if (d.getDay() !== 5) continue;
+      const k = dateKey(d.getFullYear(), d.getMonth(), d.getDate());
+      if (getFeries(d.getFullYear())[k]) continue;
+      astreinteTeams.forEach(t => {
+        const key = `${t.key}|astreinte|${k}`;
+        if (String(astreintes[key]?.agent_id) !== String(agentId)) return;
+        const teamName = astreinteTeamName(t.key);
+        const pool = agents.filter(a => a.team === teamName && a.role !== "admin" && !excluded.includes((a.name || "").toLowerCase()));
+        const count = {}, lastDate = {};
+        pool.forEach(a => { count[a.id] = 0; lastDate[a.id] = ""; });
+        let prevFriday = null;
+        Object.keys(astreintes).forEach(ak => {
+          const [tk, r, dd] = ak.split("|");
+          const id = astreintes[ak]?.agent_id;
+          if (tk !== String(t.key) || r !== "astreinte" || !id || count[id] === undefined) return;
+          if (dd.slice(0, 4) === k.slice(0, 4)) { count[id]++; if (dd > lastDate[id]) lastDate[id] = dd; }
+          if (dd < k && (!prevFriday || dd > prevFriday.d)) prevFriday = { d: dd, id };
+        });
+        if (count[agentId] !== undefined) count[agentId]--;
+        let cands = pool.filter(a => String(a.id) !== String(agentId) && !absent(a.id, k));
+        const noRepeat = cands.filter(a => !prevFriday || String(a.id) !== String(prevFriday.id));
+        if (noRepeat.length) cands = noRepeat;
+        const oldName = agents.find(a => a.id === agentId)?.name || "L'agent";
+        const [yy, mm, dd2] = k.split("-");
+        if (!cands.length) { messages.push(`Astreinte du ${dd2}/${mm} : aucun remplaçant disponible pour ${oldName}`); return; }
+        cands.sort((x, y) => (count[x.id] - count[y.id]) || (lastDate[x.id] < lastDate[y.id] ? -1 : lastDate[x.id] > lastDate[y.id] ? 1 : 0) || (pool.indexOf(x) - pool.indexOf(y)));
+        const pick = cands[0];
+        setAstreintes(prev => ({ ...prev, [key]: { ...(prev[key] || {}), agent_id: pick.id } }));
+        saveAstreinte(t.key, "astreinte", k, pick.id);
+        messages.push(`Astreinte du ${dd2}/${mm} : ${oldName} remplacé(e) par ${pick.name}`);
+      });
+    }
+    if (messages.length) setTimeout(() => showNotif(messages.join(" · ")), 600);
+  };
   const astreinteRowStyle = name => {
     const p = teamPalette(name);
     return { color: p.accent, bg: p.row, border: mixVar(p.accent, "var(--t2a2a2e)", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
@@ -3184,6 +3226,7 @@ function PlanningApp({ currentUser, onLogout }) {
             console.warn("Approve échoué (non bloquant):", approveErr);
           }
           showNotif(filterMode === "presence" ? "Présence enregistrée ✅" : "Congé sauvegardé ✅");
+          if (!isPresenceType(leaveType)) replaceAstreinteIfAbsent(agentId, start, end);
         } else {
           setRequests(prev => [...prev, { id: data.leave.id, agentId, agentName: agent.name, agentAvatar: agent.avatar, agentTeam: agent.team, leaveType, start, end, reason: reason || null, status: "pending", createdAt: new Date().toISOString() }]);
           showNotif("Demande envoyée au manager !");
@@ -3199,6 +3242,8 @@ function PlanningApp({ currentUser, onLogout }) {
       await apiFetch(`/leaves/${reqId}`, token, { method: "PATCH", body: JSON.stringify({ status: "approved" }) });
       setRequests(prev => prev.map(r => r.id === reqId ? { ...r, status: "approved" } : r));
       await loadLeaves(leaveTypes, token, year, month); showNotif("Demande approuvée ✅");
+      const approved = requests.find(r => r.id === reqId);
+      if (approved && !isPresenceCode(approved.leaveType?.code, approved.leaveType?.label)) replaceAstreinteIfAbsent(approved.agentId, approved.start, approved.end);
     } catch (e) { console.error("approveRequest error:", e); showNotif("Erreur: " + (e.message || "inconnue"), "error"); }
   }
 
