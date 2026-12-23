@@ -75,7 +75,7 @@ const GLOBAL_STYLE = `
   .sc-summary-period { font-weight: 700; color: var(--te2e8f0); font-size: 14px; }
   .sc-summary strong { color: var(--tf1f5f9); font-size: 15px; }
   :root { --ink: 255,255,255; --tAccA: #fbbf24; --tAccP: #5eead4; --team-text-mix: #ffffff; --team-text-pct: 38%; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5;  --tA9CCEC:#A9CCEC; --tC5DDF3:#C5DDF3; --te0e7ff:#e0e7ff; }
-  :root[data-theme="light"] { --ink: 23,32,45; --tAccA: #92400e; --tAccP: #0f766e; --team-text-mix: #0b1220; --team-text-pct: 72%; --panel: 244,245,248; color-scheme: light; --t323236:#cbd1db; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#cbd1db; --t151519:#e4e7ec; --te2e8f0:#1f2937; --t36363a:#cbd1db; --t222226:#f4f5f8; --t2a2a2f:#eaedf1; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#eaedf1; --t202024:#f4f5f8; --t1c1c20:#f4f5f8; --t26262b:#f4f5f8; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#e4e7ec; --t18181b:#e4e7ec; --t212125:#f4f5f8; --t8493b0:#4b5563; --t242428:#f4f5f8; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#f4f5f8; --t1f1f23:#f4f5f8; --t2c2c30:#eaedf1; --tcbd5e1:#1f2937; --t374151:#cbd1db; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
+  :root[data-theme="light"] { --ink: 23,32,45; --tAccA: #92400e; --tAccP: #0f766e; --team-text-mix: #0b1220; --team-text-pct: 72%; --panel: 232,234,238; color-scheme: light; --t323236:#c3c9d3; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#c3c9d3; --t151519:#d9dce2; --te2e8f0:#1f2937; --t36363a:#c3c9d3; --t222226:#e8eaee; --t2a2a2f:#dfe2e8; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#dfe2e8; --t202024:#e8eaee; --t1c1c20:#e8eaee; --t26262b:#e8eaee; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#d9dce2; --t18181b:#d9dce2; --t212125:#e8eaee; --t8493b0:#4b5563; --t242428:#e8eaee; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#e8eaee; --t1f1f23:#e8eaee; --t2c2c30:#dfe2e8; --tcbd5e1:#1f2937; --t374151:#c3c9d3; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
 
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
@@ -2917,24 +2917,41 @@ function PlanningApp({ currentUser, onLogout }) {
       else if (e) setAstreintes(prev => { const n = { ...prev }; delete n[`${KYB_TEAM}|${KYB_ROW}|${k}`]; return n; });
     });
   };
-  // Rotation automatique : complète les semaines vides du mois en suivant l'ordre de l'équipe
-  const rotateKybMonth = () => {
-    if (kybAgents.length === 0) return;
-    const weeks = [];
-    const last = new Date(year, month + 1, 0).getDate();
-    for (let d = 1; d <= last; d++) {
-      const mondayKey = weekKeysOf(dateKey(year, month, d))[0];
-      if (mondayKey && !weeks.includes(mondayKey)) weeks.push(mondayKey);
-    }
-    const assignedAgent = wk => astreintes[`${KYB_TEAM}|${KYB_ROW}|${wk}`]?.agent_id;
-    const firstIdx = weeks.findIndex(wk => assignedAgent(wk));
-    const base = firstIdx >= 0 ? Math.max(0, kybAgents.findIndex(a => a.id === assignedAgent(weeks[firstIdx]))) : 0;
-    const from = firstIdx >= 0 ? firstIdx : 0;
-    weeks.forEach((wk, i) => {
-      if (assignedAgent(wk)) return;
-      const agent = kybAgents[(((base + (i - from)) % kybAgents.length) + kybAgents.length) % kybAgents.length];
-      if (agent) assignKybWeek(wk, agent.id);
+  // ── Rotation automatique des astreintes du vendredi : remplace les absents, répartition équitable sur l'année ──
+  const [rotationMsg, setRotationMsg] = useState("");
+  const rotateAstreinteTeam = teamKey => {
+    const teamName = astreinteTeamName(teamKey);
+    const pool = agents.filter(a => a.team === teamName && a.role !== "admin" && !["carol horlaville", "yannick loubery"].includes((a.name || "").toLowerCase()));
+    if (pool.length === 0) { setRotationMsg("Aucun agent dans cette équipe"); setTimeout(() => setRotationMsg(""), 4000); return; }
+    const keyOf = k => `${teamKey}|astreinte|${k}`;
+    const absent = (agentId, k) => { const l = leaves[agentId]?.[k]; return !!l && !isPresenceCode(l.code, l.label) && l.status !== "rejected"; };
+    const planned = {};
+    Object.keys(astreintes).forEach(k => { const [t, r, d] = k.split("|"); if (t === String(teamKey) && r === "astreinte" && d && astreintes[k]?.agent_id) planned[d] = astreintes[k].agent_id; });
+    const count = {}, last = {};
+    pool.forEach(a => { count[a.id] = 0; last[a.id] = ""; });
+    Object.entries(planned).forEach(([d, id]) => { if (d.slice(0, 4) === String(year) && count[id] !== undefined) { count[id]++; if (d > last[id]) last[id] = d; } });
+    const fridays = [];
+    const days = new Date(year, month + 1, 0).getDate();
+    for (let d = 1; d <= days; d++) { const k = dateKey(year, month, d); if (new Date(year, month, d).getDay() === 5 && !getFeries(year)[k]) fridays.push(k); }
+    let done = 0, replaced = 0;
+    fridays.forEach((k, i) => {
+      const cur = planned[k];
+      if (cur && !absent(cur, k)) return;
+      if (cur && count[cur] !== undefined) count[cur]--;
+      const prev = i > 0 ? planned[fridays[i - 1]] : null;
+      let cands = pool.filter(a => !absent(a.id, k) && a.id !== cur);
+      const noRepeat = cands.filter(a => a.id !== prev);
+      if (noRepeat.length) cands = noRepeat;
+      if (!cands.length) return;
+      cands.sort((x, y) => (count[x.id] - count[y.id]) || (last[x.id] < last[y.id] ? -1 : last[x.id] > last[y.id] ? 1 : 0) || (pool.indexOf(x) - pool.indexOf(y)));
+      const pick = cands[0];
+      planned[k] = pick.id; count[pick.id]++; last[pick.id] = k;
+      setAstreintes(prevState => ({ ...prevState, [keyOf(k)]: { ...(prevState[keyOf(k)] || {}), agent_id: pick.id } }));
+      saveAstreinte(teamKey, "astreinte", k, pick.id);
+      done++; if (cur) replaced++;
     });
+    setRotationMsg(done ? `${done} vendredi${done > 1 ? "s" : ""} planifié${done > 1 ? "s" : ""}${replaced ? ` dont ${replaced} remplacement${replaced > 1 ? "s" : ""} (absence)` : ""}` : "Rien à planifier ce mois-ci");
+    setTimeout(() => setRotationMsg(""), 5000);
   };
   const astreinteRowStyle = name => {
     const p = teamPalette(name);
@@ -3825,7 +3842,10 @@ function PlanningApp({ currentUser, onLogout }) {
                       background: on ? `linear-gradient(135deg,${acc},${mixVar(acc, "var(--t36363a)", 0.22)})` : "rgba(var(--ink),0.04)",
                       color: on ? "#fff" : "var(--t9aa6bd)", borderColor: on ? acc : "rgba(var(--ink),0.10)",
                       boxShadow: on ? `0 4px 14px ${acc}55` : "none", transition: "all 0.18s cubic-bezier(0.34,1.56,0.64,1)",
-                    }}>{f.label}</button>
+                    }}
+                      onMouseEnter={e => { if (!on) { e.currentTarget.style.borderColor = "rgba(var(--ink),0.24)"; e.currentTarget.style.background = "rgba(var(--ink),0.08)"; e.currentTarget.style.color = "var(--te6ebf5)"; } }}
+                      onMouseLeave={e => { if (!on) { e.currentTarget.style.borderColor = "rgba(var(--ink),0.10)"; e.currentTarget.style.background = "rgba(var(--ink),0.04)"; e.currentTarget.style.color = "var(--t9aa6bd)"; } }}
+                    >{f.label}</button>
                   );
                 })}
               </div>}
@@ -4044,7 +4064,9 @@ function PlanningApp({ currentUser, onLogout }) {
                         return (
                           <React.Fragment key={t.key}>
                             <tr style={{ background: st.header, borderBottom: "2px solid " + st.headerBorder }}>
-                              <td colSpan={8} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: st.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}><AstreinteIcon size={13} /> {t.name} — Astreinte vendredi</td>
+                              <td colSpan={8} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: st.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}><span><AstreinteIcon size={13} /> {t.name} — Astreinte vendredi</span>
+                                    {canManageAstreintes && <button onClick={() => rotateAstreinteTeam(t.key)} title="Planifie les vendredis vides du mois et remplace les agents absents, en répartissant équitablement sur l'année" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + st.headerBorder, background: "transparent", color: st.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
+                                    {rotationMsg && <span style={{ fontSize: 10, fontWeight: 600, textTransform: "none", letterSpacing: 0, opacity: 0.85 }}>{rotationMsg}</span>}</span></td>
                             </tr>
                             <AstreinteWeekRow teamName={t.key} rowId="astreinte" rowLabel="Agent d'astreinte" fridayOnly={true} color={st.color} bg={st.bg} border={st.border} textColor={st.textColor} />
 {showKybRow && t.name === KYB_TEAM && (() => {
@@ -4054,7 +4076,6 @@ function PlanningApp({ currentUser, onLogout }) {
                             <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
                               <td colSpan={8} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
                                 <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
-                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois en suivant l'ordre de l'équipe" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
                                 </span>
                               </td>
                             </tr>
@@ -4072,7 +4093,6 @@ function PlanningApp({ currentUser, onLogout }) {
                             <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
                               <td colSpan={8} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
                                 <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
-                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois en suivant l'ordre de l'équipe" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
                                 </span>
                               </td>
                             </tr>
@@ -4250,7 +4270,9 @@ function PlanningApp({ currentUser, onLogout }) {
                               return (
                                 <React.Fragment key={t.key}>
                                   <tr style={{ background: st.header, borderBottom: "2px solid " + st.headerBorder }}>
-                                    <td colSpan={daysInMonth + 1} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: st.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}><AstreinteIcon size={13} /> {t.name} — Astreinte vendredi</td>
+                                    <td colSpan={daysInMonth + 1} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: st.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}><span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}><span><AstreinteIcon size={13} /> {t.name} — Astreinte vendredi</span>
+                                    {canManageAstreintes && <button onClick={() => rotateAstreinteTeam(t.key)} title="Planifie les vendredis vides du mois et remplace les agents absents, en répartissant équitablement sur l'année" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + st.headerBorder, background: "transparent", color: st.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
+                                    {rotationMsg && <span style={{ fontSize: 10, fontWeight: 600, textTransform: "none", letterSpacing: 0, opacity: 0.85 }}>{rotationMsg}</span>}</span></td>
                                   </tr>
                                   <AstreinteRow teamName={t.key} rowId="astreinte" rowLabel="Agent d'astreinte" fridayOnly={true} color={st.color} bg={st.bg} border={st.border} textColor={st.textColor} />
 {showKybRow && t.name === KYB_TEAM && (() => {
@@ -4260,7 +4282,6 @@ function PlanningApp({ currentUser, onLogout }) {
                             <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
                               <td colSpan={daysInMonth + 1} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
                                 <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
-                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois en suivant l'ordre de l'équipe" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
                                 </span>
                               </td>
                             </tr>
@@ -4278,7 +4299,6 @@ function PlanningApp({ currentUser, onLogout }) {
                             <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
                               <td colSpan={daysInMonth + 1} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
                                 <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
-                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois en suivant l'ordre de l'équipe" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
                                 </span>
                               </td>
                             </tr>
