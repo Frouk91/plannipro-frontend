@@ -785,6 +785,26 @@ const SC_ICONS = {
   star: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8z" /></svg>
 };
 
+function formatLeaveTypes(ltData) {
+        const ltResult = Array.isArray(ltData) ? ltData : [];
+        const ltFormatted = ltResult.map(lt => ({
+          ...lt,
+          code: lt.code || (lt.label || "").toLowerCase()
+            .normalize("NFD").replace(/[̀-ͯ]/g, "")
+            .replace(/[^a-z0-9]/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, ""),
+          bg: hexToLight(lt.color),
+          is_exceptional: lt.is_exceptional || false
+        }));
+  return ltFormatted;
+}
+function buildAgentsList(agentsData) {
+        const agentsRaw = agentsData.agents || (Array.isArray(agentsData) ? agentsData : []);
+        const agentsList = agentsRaw.map(a => ({ id: a.id, name: `${a.first_name || ""} ${a.last_name || ""}`.trim(), email: a.email, role: a.role || "agent", team: a.team_name || a.team || "", avatar: a.avatar_initials || getInitials(`${a.first_name || ""} ${a.last_name || ""}`), can_book_presence_sites: a.can_book_presence_sites || false, agent_display_order: a.agent_display_order, sub_team: a.sub_team || null, is_active: a.is_active !== false }));
+        // Trier par agent_display_order depuis la BDD
+        agentsList.sort((a, b) => (a.agent_display_order || 999) - (b.agent_display_order || 999));
+  return agentsList;
+}
+
 function LoginPage({ onLogin }) {
   const [email, setEmail] = useState(""); const [password, setPassword] = useState("");
   const [error, setError] = useState(""); const [loading, setLoading] = useState(false); const [showPwd, setShowPwd] = useState(false); const [showDemo, setShowDemo] = useState(false);
@@ -2645,21 +2665,10 @@ function PlanningApp({ currentUser, onLogout }) {
             if (isAdmin && local.length) apiFetch("/team-order", token, { method: "PUT", body: JSON.stringify({ order: local }) }).catch(() => { });
           }
         }).catch(() => { });
-        const ltResult = Array.isArray(ltData) ? ltData : [];
-        const ltFormatted = ltResult.map(lt => ({
-          ...lt,
-          code: lt.code || (lt.label || "").toLowerCase()
-            .normalize("NFD").replace(/[̀-ͯ]/g, "")
-            .replace(/[^a-z0-9]/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, ""),
-          bg: hexToLight(lt.color),
-          is_exceptional: lt.is_exceptional || false
-        })); setLeaveTypes(ltFormatted);
+        const ltFormatted = formatLeaveTypes(ltData); setLeaveTypes(ltFormatted);
         const allowedFirst = ltFormatted.find(t => AGENT_ALLOWED_CODES.includes(t.code));
         if (ltFormatted.length > 0) setSelectedLTId((allowedFirst || ltFormatted[0]).id);
-        const agentsRaw = agentsData.agents || (Array.isArray(agentsData) ? agentsData : []);
-        const agentsList = agentsRaw.map(a => ({ id: a.id, name: `${a.first_name || ""} ${a.last_name || ""}`.trim(), email: a.email, role: a.role || "agent", team: a.team_name || a.team || "", avatar: a.avatar_initials || getInitials(`${a.first_name || ""} ${a.last_name || ""}`), can_book_presence_sites: a.can_book_presence_sites || false, agent_display_order: a.agent_display_order, sub_team: a.sub_team || null, is_active: a.is_active !== false }));
-        // Trier par agent_display_order depuis la BDD
-        agentsList.sort((a, b) => (a.agent_display_order || 999) - (b.agent_display_order || 999));
+        const agentsList = buildAgentsList(agentsData);
         setAgents(agentsList);
         // Dériver cssSubTeams depuis les données agents (BDD)
         const subTeamsFromDB = {};
@@ -2684,6 +2693,18 @@ function PlanningApp({ currentUser, onLogout }) {
     if (!dataLoaded || leaveTypes.length === 0) return;
     const poll = async () => {
       apiFetch("/team-order", token).then(d => { if (Array.isArray(d?.order) && d.order.length) setTeamsOrder(keepIfSame(d.order)); }).catch(() => { });
+      // Annuaire : équipes, agents (ajouts, ordre, modifications) et types de congé, pour que tous les profils voient les changements de l'Admin
+      Promise.all([apiFetch("/teams", token), apiFetch("/leave-types", token), apiFetch("/agents", token)]).then(([teamsData, ltData, agentsData]) => {
+        if (Array.isArray(teamsData)) setTeams(keepIfSame(teamsData));
+        if (Array.isArray(ltData)) setLeaveTypes(keepIfSame(formatLeaveTypes(ltData)));
+        const list = buildAgentsList(agentsData);
+        if (list.length) {
+          setAgents(keepIfSame(list));
+          const subTeams = {}; list.forEach(a => { if (a.sub_team) subTeams[a.id] = a.sub_team; });
+          setCssSubTeams(keepIfSame(subTeams));
+          setAgentsOrder(keepIfSame(list.map(a => a.id)));
+        }
+      }).catch(() => { });
       try {
         // Si on est en mode année, recharger tous les mois pour ne pas écraser les stats
         if (statsFilter === "year" || statsFilter === "custom") {
