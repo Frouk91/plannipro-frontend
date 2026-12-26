@@ -4144,11 +4144,11 @@ function PlanningApp({ currentUser, onLogout }) {
                         {weekDays.map((d, i) => {
                           const k = dKey(d), wk = d.getDay() === 0 || d.getDay() === 6, isToday = k === dKey(now), isFriday = d.getDay() === 5;
                           return (
-                            <th key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(245,158,11,0.12)" : wk ? "var(--thead)" : "var(--thead)", color: isFriday && !wk ? "#fbbf24" : isToday ? "#f59e0b" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)", minWidth: 80 }}>
+                            <th key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(245,158,11,0.12)" : wk ? "var(--thead)" : "var(--thead)", color: isFriday && !wk ? "var(--tAccA)" : isToday ? "var(--tAccA)" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)", minWidth: 80 }}>
                               <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[i]}</div>
-                              <div style={{ fontSize: 22, fontWeight: 800, color: isFriday && !wk ? "#fbbf24" : isToday ? "#f59e0b" : wk ? "#43506f" : "var(--te6ebf5)", marginTop: 2 }}>{d.getDate()}</div>
+                              <div style={{ fontSize: 22, fontWeight: 800, color: isFriday && !wk ? "var(--tAccA)" : isToday ? "var(--tAccA)" : wk ? "#43506f" : "var(--te6ebf5)", marginTop: 2 }}>{d.getDate()}</div>
                               <div style={{ fontSize: 10, color: "#64748b" }}>{MONTHS_FR[d.getMonth()].slice(0, 3)}</div>
-                              {isFriday && !wk && <div style={{ fontSize: 9, color: "#f59e0b", fontWeight: 700, marginTop: 2 }}><AstreinteIcon size={11} /> Astreinte</div>}
+                              {isFriday && !wk && <div style={{ fontSize: 9, color: "var(--tAccA)", fontWeight: 700, marginTop: 2 }}><AstreinteIcon size={11} /> Astreinte</div>}
                             </th>
                           );
                         })}
@@ -4232,7 +4232,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             borderLeft: "1px solid rgba(var(--ink),0.09)", minWidth: 26
                           }}>
                             <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[(i + firstDay) % 7].slice(0, 1)}</div>
-                            <div style={{ fontSize: 11, fontWeight: 800, color: isToday ? "#fff" : isFriday && !wk ? "#fbbf24" : wk ? "#4a5878" : "var(--t9aa6bd)", marginTop: 2, width: isToday ? 18 : "auto", height: isToday ? 18 : "auto", borderRadius: isToday ? "50%" : 0, background: isToday ? "#6366f1" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", margin: isToday ? "2px auto 0" : "2px 0 0", boxShadow: isToday ? "0 2px 8px rgba(99,102,241,0.5)" : "none" }}>{day}</div>
+                            <div style={{ fontSize: 11, fontWeight: 800, color: isToday ? "#fff" : isFriday && !wk ? "var(--tAccA)" : wk ? "#4a5878" : "var(--t9aa6bd)", marginTop: 2, width: isToday ? 18 : "auto", height: isToday ? 18 : "auto", borderRadius: isToday ? "50%" : 0, background: isToday ? "#6366f1" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", margin: isToday ? "2px auto 0" : "2px 0 0", boxShadow: isToday ? "0 2px 8px rgba(99,102,241,0.5)" : "none" }}>{day}</div>
                           </th>;
                         })}
                       </tr>
@@ -4543,7 +4543,7 @@ function PlanningApp({ currentUser, onLogout }) {
                         const absent = countAbsents(k);
                         const isFriday = new Date(year, month, day).getDay() === 5;
                         const isAstrDay = filterMode === "astreinte" && isFriday && !wk;
-                        return <th key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "rgba(245,158,11,0.12)" : isToday ? "linear-gradient(180deg,rgba(99,102,241,0.18),rgba(99,102,241,0.18))" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--thead)" : "var(--thead)", color: isAstrDay ? "#fbbf24" : isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
+                        return <th key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "rgba(245,158,11,0.12)" : isToday ? "linear-gradient(180deg,rgba(99,102,241,0.18),rgba(99,102,241,0.18))" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--thead)" : "var(--thead)", color: isAstrDay ? "var(--tAccA)" : isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
                           <div style={{ height: 18, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 2 }}>
                             {!wk && !isFer && absent > 0 && (
                               <div style={{
@@ -4556,8 +4556,8 @@ function PlanningApp({ currentUser, onLogout }) {
                             )}
                           </div>
                           <div style={{ textTransform: "uppercase", letterSpacing: "0.5px", fontSize: 8 }}>{DAYS_FR[(i + firstDay) % 7].slice(0, 1)}</div>
-                          <div style={{ fontSize: 12, fontWeight: isToday ? 800 : 600, color: isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#4a5878" : "var(--tc7d0e2)", marginTop: 1, lineHeight: 1 }}>{day}</div>
-                          {isFer && !wk && <div title={feries[k]} style={{ fontSize: 7, color: "#f59e0b", marginTop: 1 }}>●</div>}
+                          <div style={{ fontSize: 12, fontWeight: isToday ? 800 : 600, color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "#4a5878" : "var(--tc7d0e2)", marginTop: 1, lineHeight: 1 }}>{day}</div>
+                          {isFer && !wk && <div title={feries[k]} style={{ fontSize: 7, color: "var(--tAccA)", marginTop: 1 }}>●</div>}
                         </th>;
                       })}
                     </tr>
@@ -4643,11 +4643,11 @@ function PlanningApp({ currentUser, onLogout }) {
                                           </div>
                                         ) : (
                                           <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", borderRadius: 4, border: "1px dashed rgba(245,158,11,0.42)", background: "rgba(245,158,11,0.12)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                                            <span style={{ fontSize: 9, color: "#fcd34d" }}>+</span>
+                                            <span style={{ fontSize: 9, color: "var(--tAccA)" }}>+</span>
                                           </div>
                                         );
                                       })()}
-                                      {filterMode !== "astreinte" && isFer && !wk && <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", background: "rgba(251,191,36,0.15)", border: "1px dashed #fbbf24", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: 8, color: "var(--tfbbf24)", fontWeight: 700 }}>🗓</span></div>}
+                                      {filterMode !== "astreinte" && isFer && !wk && <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: 8, color: "var(--tfbbf24)", fontWeight: 700 }}>🗓</span></div>}
                                       {filterMode !== "astreinte" && leave && !wk && !isFer && (
                                         isExceptional(leave, leaveTypes) ? (
                                           <div className="half-tooltip" data-tip={`🎯 ${leave.label}${leave.reason ? " · " + leave.reason.replace(/^\[.*?\]\s*/,"") : ""}`} style={{
@@ -4811,7 +4811,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             )}
                           </div>
                           <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[i]}</div>
-                          <div style={{ fontSize: 20, fontWeight: 800, color: isToday ? "#a5b4fc" : isFer ? "#fbbf24" : wk ? "#43506f" : "var(--te6ebf5)", marginTop: 2 }}>{d.getDate()}</div>
+                          <div style={{ fontSize: 20, fontWeight: 800, color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "#43506f" : "var(--te6ebf5)", marginTop: 2 }}>{d.getDate()}</div>
                           <div style={{ fontSize: 10, color: "#64748b" }}>{MONTHS_FR[d.getMonth()].slice(0, 3)}</div>
                           {isFer && <div style={{ fontSize: 9, color: "var(--tfbbf24)", marginTop: 2 }} title={feriesDay[k]}>🗓 {feriesDay[k]}</div>}
                         </th>;
@@ -4863,7 +4863,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                   {(isAdmin || isManager) && <span style={{ fontSize: 13, color: "#64748b", flexShrink: 0, cursor: "grab", userSelect: "none", marginRight: 6 }}>⠿</span>}
                                   <div style={{ width: 24, height: 24, borderRadius: "50%", background: teamGradient(agent.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0, boxShadow: selectedAgentRow === agent.id ? "0 0 0 2px #3b82f6" : "none" }}>{agent.avatar}</div>
                                   <div style={{ minWidth: 0, flex: 1, marginLeft: 7 }}>
-                                    <div style={{ fontSize: 13, fontWeight: 700, color: agent.id === currentUser.id ? "#a5b4fc" : selectedAgentRow === agent.id ? "#93c5fd" : "var(--te6ebf5)", whiteSpace: "nowrap", letterSpacing: "0.3px" }}>{agent.name} {agent.role === "manager" ? "👑" : ""}</div>
+                                    <div style={{ fontSize: 13, fontWeight: 700, color: agent.id === currentUser.id ? "var(--tToday)" : selectedAgentRow === agent.id ? "var(--tToday)" : "var(--te6ebf5)", whiteSpace: "nowrap", letterSpacing: "0.3px" }}>{agent.name} {agent.role === "manager" ? "👑" : ""}</div>
                                   </div>
                                 </td>
                                 {weekDays.map((d, i) => {
@@ -4889,7 +4889,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                     className={canInteract ? "cell-hover" : ""}
                                     data-tip={cellTipW || undefined}
                                     style={{ padding: "2px 2px", textAlign: "center", cursor: canInteract ? "pointer" : "default", background: wk ? tp.wk : isFer ? "rgba(245,158,11,0.10)" : inSel ? "rgba(99,102,241,0.22)" : isToday ? "rgba(99,102,241,0.08)" : rowBg, border: isToday ? "1px solid rgba(99,102,241,0.25)" : "1px solid " + tp.border + "30", height: 38, verticalAlign: "middle", transition: "all 0.3s ease", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + (i === 0 ? ", inset 3px 0 0 " + tp.border : "") + (i === 6 ? ", inset -3px 0 0 " + tp.border : "") : "none" }}>
-                                    {isFer && !wk && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", background: "rgba(251,191,36,0.15)", border: "1px dashed #fbbf24", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: 9, color: "var(--tfbbf24)", fontWeight: 700 }}>🗓</span></div>}
+                                    {isFer && !wk && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: 9, color: "var(--tfbbf24)", fontWeight: 700 }}>🗓</span></div>}
                                     {leave && !wk && !isFer && (
                                       isExceptional(leave, leaveTypes) ? (
                                         <div className="half-tooltip" data-tip={`🎯 ${leave.label}${leave.reason ? " · " + leave.reason.replace(/^\[.*?\]\s*/,"") : ""}`} style={{
@@ -5443,7 +5443,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     saveAstreinte(aTeamName, rowType || rowId, aDateKey, a.id);
                     setAstreinteDropdown(null);
                   }
-                }} style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "9px 16px", border: "none", borderBottom: "1px solid rgba(var(--ink),0.05)", background: isCurrent ? "rgba(245,158,11,0.14)" : "none", cursor: "pointer", fontSize: 12, color: isCurrent ? "#fde68a" : "var(--te2e8f0)", fontWeight: isCurrent ? 700 : 500, transition: "background 0.15s" }}
+                }} style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "9px 16px", border: "none", borderBottom: "1px solid rgba(var(--ink),0.05)", background: isCurrent ? "rgba(245,158,11,0.14)" : "none", cursor: "pointer", fontSize: 12, color: isCurrent ? "var(--tAccA)" : "var(--te2e8f0)", fontWeight: isCurrent ? 700 : 500, transition: "background 0.15s" }}
                   onMouseEnter={e => { if (!isCurrent) e.currentTarget.style.background = "rgba(var(--ink),0.07)"; }}
                   onMouseLeave={e => { if (!isCurrent) e.currentTarget.style.background = "none"; }}>
                   <div style={{ width: 26, height: 26, borderRadius: "50%", background: teamGradient(a.team), display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 9, fontWeight: 700, flexShrink: 0 }}>{a.avatar}</div>
@@ -5847,9 +5847,9 @@ function PlanningApp({ currentUser, onLogout }) {
 
 // ─── VALIDATIONS ───
 const STATUS_META = {
-  pending: { label: "En attente", dot: "#f59e0b", text: "#fbbf24", bg: "rgba(245,158,11,0.12)", border: "rgba(245,158,11,0.3)", icon: "⏳" },
-  approved: { label: "Approuvée", dot: "#10b981", text: "#6ee7b7", bg: "rgba(16,185,129,0.12)", border: "rgba(16,185,129,0.35)", icon: "✅" },
-  rejected: { label: "Refusée", dot: "#ef4444", text: "#fca5a5", bg: "rgba(239,68,68,0.12)", border: "rgba(239,68,68,0.35)", icon: "❌" },
+  pending: { label: "En attente", dot: "#f59e0b", text: "var(--tAccA)", bg: "rgba(245,158,11,0.12)", border: "rgba(245,158,11,0.3)", icon: "⏳" },
+  approved: { label: "Approuvée", dot: "#10b981", text: "var(--tOk)", bg: "rgba(16,185,129,0.12)", border: "rgba(16,185,129,0.35)", icon: "✅" },
+  rejected: { label: "Refusée", dot: "#ef4444", text: "var(--tRed2)", bg: "rgba(239,68,68,0.12)", border: "rgba(239,68,68,0.35)", icon: "❌" },
 };
 
 function RequestRow({ req, isManager, onApprove, onReject }) {
@@ -6266,14 +6266,7 @@ export default function App() {
       } catch {}
     };
 
-    // Effacer la session à la fermeture de l'onglet
-    const onUnload = () => {
-      try {
-        sessionStorage.removeItem("plannipro_user");
-        sessionStorage.removeItem(LS_LAST_ACTIVITY);
-      } catch {}
-    };
-
+    // La session est stockée dans sessionStorage : elle survit à F5 et s'efface d'elle-même à la fermeture de l'onglet
     markActivity();
 
     const events = ["mousedown", "keydown", "scroll", "touchstart", "click"];
@@ -6283,12 +6276,10 @@ export default function App() {
 
     const onVisible = () => { if (document.visibilityState === "visible") checkExpiry(); };
     document.addEventListener("visibilitychange", onVisible);
-    window.addEventListener("beforeunload", onUnload);
 
     return () => {
       events.forEach(e => window.removeEventListener(e, markActivity));
       document.removeEventListener("visibilitychange", onVisible);
-      window.removeEventListener("beforeunload", onUnload);
       clearInterval(intervalId);
     };
   }, [currentUser]);
