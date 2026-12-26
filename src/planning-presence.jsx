@@ -75,8 +75,8 @@ const GLOBAL_STYLE = `
   .sc-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 2px 4px 2px; font-size: 13px; color: var(--t9aa6bd); }
   .sc-summary-period { font-weight: 700; color: var(--te2e8f0); font-size: 14px; }
   .sc-summary strong { color: var(--tf1f5f9); font-size: 15px; }
-  :root { --ink: 255,255,255; --tOk:#6ee7b7; --tRed:#f87171; --tRed2:#fca5a5; --tMgr:#a78bfa; --tSky:#38bdf8; --tToday:#a5b4fc; --thead:#242428; --side1:22,22,26; --side2:28,28,32; --tAccA: #fbbf24; --tAccP: #5eead4; --team-text-mix: #ffffff; --team-text-pct: 38%; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5;  --tA9CCEC:#A9CCEC; --tC5DDF3:#C5DDF3; --te0e7ff:#e0e7ff; }
-  :root[data-theme="light"] { --ink: 23,32,45; --tOk:#047857; --tRed:#b91c1c; --tRed2:#b91c1c; --tMgr:#5b21b6; --tSky:#0369a1; --tToday:#1e4a7a; --thead:#cfd4dc; --side1:205,209,217; --side2:212,216,224; --tAccA: #92400e; --tAccP: #0f766e; --team-text-mix: #0b1220; --team-text-pct: 72%; --panel: 232,234,238; color-scheme: light; --t323236:#c3c9d3; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#c3c9d3; --t151519:#d9dce2; --te2e8f0:#1f2937; --t36363a:#c3c9d3; --t222226:#e8eaee; --t2a2a2f:#dfe2e8; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#dfe2e8; --t202024:#e8eaee; --t1c1c20:#e8eaee; --t26262b:#e8eaee; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#d9dce2; --t18181b:#d9dce2; --t212125:#e8eaee; --t8493b0:#4b5563; --t242428:#e8eaee; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#e8eaee; --t1f1f23:#e8eaee; --t2c2c30:#dfe2e8; --tcbd5e1:#1f2937; --t374151:#c3c9d3; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
+  :root { --ink: 255,255,255; --wkmix:#202024; --wkhead:#242428; --wkcell:#242428; --wktext:#4a5878; --tOk:#6ee7b7; --tRed:#f87171; --tRed2:#fca5a5; --tMgr:#a78bfa; --tSky:#38bdf8; --tToday:#a5b4fc; --thead:#242428; --side1:22,22,26; --side2:28,28,32; --tAccA: #fbbf24; --tAccP: #5eead4; --team-text-mix: #ffffff; --team-text-pct: 38%; color-scheme: dark; --t323236:#323236; --t5a92c8:#5a92c8; --tf1f5f9:#f1f5f9; --t94a3b8:#94a3b8; --t7f8cab:#7f8cab; --t4a4a4e:#4a4a4e; --t151519:#151519; --te2e8f0:#e2e8f0; --t36363a:#36363a; --t222226:#222226; --t2a2a2f:#2a2a2f; --t9aa6bd:#9aa6bd; --tf3f4f6:#f3f4f6; --t2a2a2e:#2a2a2e; --t202024:#202024; --t1c1c20:#1c1c20; --t26262b:#26262b; --teff6ff:#eff6ff; --tf0f9ff:#f0f9ff; --tf8fafc:#f8fafc; --t17171b:#17171b; --t18181b:#18181b; --t212125:#212125; --t8493b0:#8493b0; --t242428:#242428; --tc7d0e2:#c7d0e2; --te6ebf5:#e6ebf5; --t26262a:#26262a; --t1f1f23:#1f1f23; --t2c2c30:#2c2c30; --tcbd5e1:#cbd5e1; --t374151:#374151; --te5e7eb:#e5e7eb; --tA9CCEC:#A9CCEC; --t6ee7b7:#6ee7b7; --tfbbf24:#fbbf24; --tfca5a5:#fca5a5;  --tA9CCEC:#A9CCEC; --tC5DDF3:#C5DDF3; --te0e7ff:#e0e7ff; }
+  :root[data-theme="light"] { --ink: 23,32,45; --wkmix:#c3c9d4; --wkhead:#b9c0cc; --wkcell:#c7ccd6; --wktext:#2f3a52; --tOk:#047857; --tRed:#b91c1c; --tRed2:#b91c1c; --tMgr:#5b21b6; --tSky:#0369a1; --tToday:#1e4a7a; --thead:#cfd4dc; --side1:205,209,217; --side2:212,216,224; --tAccA: #92400e; --tAccP: #0f766e; --team-text-mix: #0b1220; --team-text-pct: 72%; --panel: 232,234,238; color-scheme: light; --t323236:#c3c9d3; --t5a92c8:#3F76AE; --tf1f5f9:#1f2937; --t94a3b8:#4b5563; --t7f8cab:#4b5563; --t4a4a4e:#c3c9d3; --t151519:#d9dce2; --te2e8f0:#1f2937; --t36363a:#c3c9d3; --t222226:#e8eaee; --t2a2a2f:#dfe2e8; --t9aa6bd:#4b5563; --tf3f4f6:#1f2937; --t2a2a2e:#dfe2e8; --t202024:#e8eaee; --t1c1c20:#e8eaee; --t26262b:#e8eaee; --teff6ff:#1f2937; --tf0f9ff:#1f2937; --tf8fafc:#1f2937; --t17171b:#d9dce2; --t18181b:#d9dce2; --t212125:#e8eaee; --t8493b0:#4b5563; --t242428:#e8eaee; --tc7d0e2:#1f2937; --te6ebf5:#1f2937; --t26262a:#e8eaee; --t1f1f23:#e8eaee; --t2c2c30:#dfe2e8; --tcbd5e1:#1f2937; --t374151:#c3c9d3; --te5e7eb:#1f2937; --tA9CCEC:#245280; --t6ee7b7:#047857; --tfbbf24:#b45309; --tfca5a5:#b91c1c;  --tA9CCEC:#1e4a7a; --tC5DDF3:#1e4a7a; --te0e7ff:#1e3a5f; }
 
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
@@ -611,7 +611,7 @@ function mixVar(hex, other, t) {
 function buildTeamPalette(base) {
   return {
     row: mixVar(base, "var(--t2a2a2e)", 0.90),      // ligne d'agent : 10 % de la couleur d'équipe
-    wk: mixVar(base, "var(--t202024)", 0.87),  // week-end : plus profond
+    wk: mixVar(base, "var(--wkmix)", 0.87),  // week-end : plus profond
     header: mixVar(base, "var(--t2a2a2e)", 0.72),   // bandeau d'équipe : 28 % de la couleur
     border: base,
     text: `color-mix(in srgb, ${base} var(--team-text-pct), var(--team-text-mix))`,
@@ -4144,9 +4144,9 @@ function PlanningApp({ currentUser, onLogout }) {
                         {weekDays.map((d, i) => {
                           const k = dKey(d), wk = d.getDay() === 0 || d.getDay() === 6, isToday = k === dKey(now), isFriday = d.getDay() === 5;
                           return (
-                            <th key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(245,158,11,0.12)" : wk ? "var(--thead)" : "var(--thead)", color: isFriday && !wk ? "var(--tAccA)" : isToday ? "var(--tAccA)" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)", minWidth: 80 }}>
+                            <th key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(245,158,11,0.12)" : wk ? "var(--wkhead)" : "var(--thead)", color: isFriday && !wk ? "var(--tAccA)" : isToday ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--t94a3b8)", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)", minWidth: 80 }}>
                               <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[i]}</div>
-                              <div style={{ fontSize: 22, fontWeight: 800, color: isFriday && !wk ? "var(--tAccA)" : isToday ? "var(--tAccA)" : wk ? "#43506f" : "var(--te6ebf5)", marginTop: 2 }}>{d.getDate()}</div>
+                              <div style={{ fontSize: 22, fontWeight: 800, color: isFriday && !wk ? "var(--tAccA)" : isToday ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--te6ebf5)", marginTop: 2 }}>{d.getDate()}</div>
                               <div style={{ fontSize: 10, color: "#64748b" }}>{MONTHS_FR[d.getMonth()].slice(0, 3)}</div>
                               {isFriday && !wk && <div style={{ fontSize: 9, color: "var(--tAccA)", fontWeight: 700, marginTop: 2 }}><AstreinteIcon size={11} /> Astreinte</div>}
                             </th>
@@ -4226,13 +4226,13 @@ function PlanningApp({ currentUser, onLogout }) {
                           const isFriday = new Date(year, month, day).getDay() === 5;
                           return <th key={i} style={{
                             padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600,
-                            background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(99,102,241,0.18)" : wk ? "var(--t242428)" : "var(--t242428)",
-                            color: isFriday && !wk ? "#fbbf24" : isToday ? "#a5b4fc" : wk ? "#4a5878" : "var(--t94a3b8)",
-                            borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#6366f1" : "rgba(var(--ink),0.09)"}`,
+                            background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(99,102,241,0.18)" : wk ? "var(--wkcell)" : "var(--t242428)",
+                            color: isFriday && !wk ? "var(--tAccA)" : isToday ? "var(--tToday)" : wk ? "var(--wktext)" : "var(--t94a3b8)",
+                            borderBottom: `2px solid ${isFriday && !wk ? "#d97706" : isToday ? "#3F76AE" : "rgba(var(--ink),0.09)"}`,
                             borderLeft: "1px solid rgba(var(--ink),0.09)", minWidth: 26
                           }}>
                             <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[(i + firstDay) % 7].slice(0, 1)}</div>
-                            <div style={{ fontSize: 11, fontWeight: 800, color: isToday ? "#fff" : isFriday && !wk ? "var(--tAccA)" : wk ? "#4a5878" : "var(--t9aa6bd)", marginTop: 2, width: isToday ? 18 : "auto", height: isToday ? 18 : "auto", borderRadius: isToday ? "50%" : 0, background: isToday ? "#6366f1" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", margin: isToday ? "2px auto 0" : "2px 0 0", boxShadow: isToday ? "0 2px 8px rgba(99,102,241,0.5)" : "none" }}>{day}</div>
+                            <div style={{ fontSize: 11, fontWeight: 800, color: isToday ? "#fff" : isFriday && !wk ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--t9aa6bd)", marginTop: 2, width: isToday ? 18 : "auto", height: isToday ? 18 : "auto", borderRadius: isToday ? "50%" : 0, background: isToday ? "#3F76AE" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", margin: isToday ? "2px auto 0" : "2px 0 0", boxShadow: isToday ? "0 2px 8px rgba(99,102,241,0.5)" : "none" }}>{day}</div>
                           </th>;
                         })}
                       </tr>
@@ -4331,7 +4331,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                   className={canClick ? "cell-hover" : ""}
                                   style={{
                                     padding: "2px 1px", textAlign: "center", cursor: canClick ? "pointer" : "default",
-                                    background: inErase ? "rgba(239,68,68,0.14)" : inSel ? "rgba(245,158,11,0.30)" : wk ? "var(--t242428)" : isFer ? "var(--t242428)" : (() => { const isToday = dateKey(year, month, day) === dateKey(now.getFullYear(), now.getMonth(), now.getDate()); return isToday ? teamPalette(astreinteTeamName(teamName)).header : "var(--t2a2a2e)"; })(),
+                                    background: inErase ? "rgba(239,68,68,0.14)" : inSel ? "rgba(245,158,11,0.30)" : wk ? "var(--wkcell)" : isFer ? "var(--t242428)" : (() => { const isToday = dateKey(year, month, day) === dateKey(now.getFullYear(), now.getMonth(), now.getDate()); return isToday ? teamPalette(astreinteTeamName(teamName)).header : "var(--t2a2a2e)"; })(),
                                     border: "1px solid rgba(var(--ink),0.09)",
                                     height: 48, verticalAlign: "middle",
                                     outline: inErase ? "2px solid #ef4444" : inSel ? "2px solid #f59e0b" : "none", outlineOffset: "-2px",
@@ -4543,7 +4543,7 @@ function PlanningApp({ currentUser, onLogout }) {
                         const absent = countAbsents(k);
                         const isFriday = new Date(year, month, day).getDay() === 5;
                         const isAstrDay = filterMode === "astreinte" && isFriday && !wk;
-                        return <th key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "rgba(245,158,11,0.12)" : isToday ? "linear-gradient(180deg,rgba(99,102,241,0.18),rgba(99,102,241,0.18))" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--thead)" : "var(--thead)", color: isAstrDay ? "var(--tAccA)" : isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
+                        return <th key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "rgba(245,158,11,0.12)" : isToday ? "linear-gradient(180deg,rgba(99,102,241,0.18),rgba(99,102,241,0.18))" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--wkhead)" : "var(--thead)", color: isAstrDay ? "var(--tAccA)" : isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--t94a3b8)", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
                           <div style={{ height: 18, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 2 }}>
                             {!wk && !isFer && absent > 0 && (
                               <div style={{
@@ -4556,7 +4556,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             )}
                           </div>
                           <div style={{ textTransform: "uppercase", letterSpacing: "0.5px", fontSize: 8 }}>{DAYS_FR[(i + firstDay) % 7].slice(0, 1)}</div>
-                          <div style={{ fontSize: 12, fontWeight: isToday ? 800 : 600, color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "#4a5878" : "var(--tc7d0e2)", marginTop: 1, lineHeight: 1 }}>{day}</div>
+                          <div style={{ fontSize: 12, fontWeight: isToday ? 800 : 600, color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--tc7d0e2)", marginTop: 1, lineHeight: 1 }}>{day}</div>
                           {isFer && !wk && <div title={feries[k]} style={{ fontSize: 7, color: "var(--tAccA)", marginTop: 1 }}>●</div>}
                         </th>;
                       })}
@@ -4799,7 +4799,7 @@ function PlanningApp({ currentUser, onLogout }) {
                         const feriesDay = getFeries(d.getFullYear());
                         const isFer = !!feriesDay[k];
                         const absent = countAbsents(k);
-                        return <th key={i} style={{ padding: "10px 4px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isToday ? "rgba(99,102,241,0.18)" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--thead)" : "var(--thead)", color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "#4a5878" : "var(--t94a3b8)", borderBottom: `2px solid ${isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)" }}>
+                        return <th key={i} style={{ padding: "10px 4px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isToday ? "rgba(99,102,241,0.18)" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--wkhead)" : "var(--thead)", color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--t94a3b8)", borderBottom: `2px solid ${isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)" }}>
                           <div style={{ height: 24, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3, marginBottom: 4 }}>
                             {!wk && !isFer && absent > 0 && (
                               <div style={{ fontSize: 10, color: "#fff", fontWeight: 800,
@@ -4811,7 +4811,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             )}
                           </div>
                           <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[i]}</div>
-                          <div style={{ fontSize: 20, fontWeight: 800, color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "#43506f" : "var(--te6ebf5)", marginTop: 2 }}>{d.getDate()}</div>
+                          <div style={{ fontSize: 20, fontWeight: 800, color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--te6ebf5)", marginTop: 2 }}>{d.getDate()}</div>
                           <div style={{ fontSize: 10, color: "#64748b" }}>{MONTHS_FR[d.getMonth()].slice(0, 3)}</div>
                           {isFer && <div style={{ fontSize: 9, color: "var(--tfbbf24)", marginTop: 2 }} title={feriesDay[k]}>🗓 {feriesDay[k]}</div>}
                         </th>;
