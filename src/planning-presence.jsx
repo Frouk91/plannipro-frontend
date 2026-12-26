@@ -773,6 +773,8 @@ const nameKey = n => (n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").
 const ASTREINTE_EXCLUDED_KEYS = ASTREINTE_EXCLUDED_NAMES.map(nameKey);
 const isAstreinteExcluded = agent => ASTREINTE_EXCLUDED_KEYS.includes(nameKey(agent && agent.name));
 
+const KYB_ALLOWED_KEYS = ["Camil Karkaba", "Katia Nadour", "Kevin Da Silva"].map(nameKey);
+const isKybAgent = agent => KYB_ALLOWED_KEYS.includes(nameKey(agent && agent.name));
 const keepIfSame = next => prev => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next);
 
 const fmtDays = n => n.toLocaleString("fr-FR", { minimumFractionDigits: n % 1 === 0 ? 0 : 1, maximumFractionDigits: 1 });
@@ -2941,7 +2943,12 @@ function PlanningApp({ currentUser, onLogout }) {
   // ── Traitement des mails KYB/KYC : un agent de l'équipe Quadient par semaine (lundi → vendredi) ──
   const KYB_TEAM = "Quadient", KYB_ROW = "mail";
   const showKybRow = astreinteFilter === "all" || astreinteTeams.some(t => t.key === astreinteFilter && t.name === KYB_TEAM);
-  const kybAgents = agents.filter(a => a.team === KYB_TEAM && a.role !== "admin" && !isAstreinteExcluded(a));
+  const kybAgents = agents.filter(isKybAgent);
+  const weekKeysOfRaw = anyKey => {
+    const [y, m, d] = anyKey.split("-").map(Number);
+    const mon = new Date(y, m - 1, d); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+    return Array.from({ length: 5 }, (_, i) => { const x = new Date(mon); x.setDate(mon.getDate() + i); return dateKey(x.getFullYear(), x.getMonth(), x.getDate()); });
+  };
   const weekKeysOf = anyKey => {
     const [y, m, d] = anyKey.split("-").map(Number);
     const mon = new Date(y, m - 1, d); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
@@ -3004,9 +3011,17 @@ function PlanningApp({ currentUser, onLogout }) {
     const messages = [];
     const [sy, sm, sd] = start.split("-").map(Number), [ey, em, ed] = end.split("-").map(Number);
     for (let d = new Date(sy, sm - 1, sd), last = new Date(ey, em - 1, ed); d <= last; d.setDate(d.getDate() + 1)) {
-      if (d.getDay() !== 5) continue;
       const k = dateKey(d.getFullYear(), d.getMonth(), d.getDate());
       if (getFeries(d.getFullYear())[k]) continue;
+      if (d.getDay() >= 1 && d.getDay() <= 5 && String(astreintes[kybKey(k)]?.agent_id) === String(agentId)) {
+        autoAstreinteDone.current.add(`${agentId}|kyb|${k}`);
+        const rep = kybPick(k, kybPlanned(), agentId);
+        const [, mm0, dd0] = k.split("-");
+        const nm = agents.find(a => a.id === agentId)?.name || "L'agent";
+        if (rep) { kybSet(k, rep.id, {}); messages.push(`KYB/KYC du ${dd0}/${mm0} : ${nm} remplacé(e) par ${rep.name}`); }
+        else messages.push(`KYB/KYC du ${dd0}/${mm0} : aucun remplaçant disponible pour ${nm}`);
+      }
+      if (d.getDay() !== 5) continue;
       autoAstreinteDone.current.add(`${agentId}|${k}`);
       astreinteTeams.forEach(t => {
         const key = `${t.key}|astreinte|${k}`;
@@ -3045,14 +3060,63 @@ function PlanningApp({ currentUser, onLogout }) {
     Object.keys(astreintes).forEach(key => {
       const [, row, d] = key.split("|");
       const id = astreintes[key]?.agent_id;
-      if (row !== "astreinte" || !id || !d) return;
+      if ((row !== "astreinte" && row !== "mail") || !id || !d) return;
       const l = leaves[id]?.[d];
       if (!l || l.status !== "approved" || isPresenceCode(l.code, l.label)) return;
-      if (autoAstreinteDone.current.has(`${id}|${d}`)) return;
+      if (autoAstreinteDone.current.has(row === "mail" ? `${id}|kyb|${d}` : `${id}|${d}`)) return;
       replaceAstreinteIfAbsent(id, d, d);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [leaves, astreintes]);
+  // Rotation et remplacement des absences pour le traitement des mails KYB/KYC (agents autorisés uniquement)
+  const kybKey = k => `${KYB_TEAM}|${KYB_ROW}|${k}`;
+  const kybAbsent = (id, k) => { const l = leaves[id]?.[k]; return !!l && !isPresenceCode(l.code, l.label) && l.status !== "rejected"; };
+  const kybPlanned = () => { const m = {}; Object.keys(astreintes).forEach(ak => { const [t, r, d] = ak.split("|"); if (t === KYB_TEAM && r === KYB_ROW && d && astreintes[ak]?.agent_id) m[d] = astreintes[ak].agent_id; }); return m; };
+  const kybPick = (k, planned, excludeId) => {
+    const cnt = {}, last = {};
+    kybAgents.forEach(a => { cnt[a.id] = 0; last[a.id] = ""; });
+    Object.entries(planned).forEach(([d, id]) => { if (d !== k && d.slice(0, 4) === k.slice(0, 4) && cnt[id] !== undefined) { cnt[id]++; if (d > last[id]) last[id] = d; } });
+    const c = kybAgents.filter(a => String(a.id) !== String(excludeId) && !kybAbsent(a.id, k));
+    c.sort((x, y) => (cnt[x.id] - cnt[y.id]) || (last[x.id] < last[y.id] ? -1 : last[x.id] > last[y.id] ? 1 : 0) || (kybAgents.indexOf(x) - kybAgents.indexOf(y)));
+    return c[0];
+  };
+  const kybSet = (k, agentId, planned) => {
+    planned[k] = agentId;
+    setAstreintes(prev => ({ ...prev, [kybKey(k)]: { ...(prev[kybKey(k)] || {}), agent_id: agentId } }));
+    saveAstreinte(KYB_TEAM, KYB_ROW, k, agentId);
+  };
+  const rotateKybMonth = () => {
+    if (kybAgents.length === 0) { setRotationMsg("Aucun agent autorisé pour KYB/KYC"); setTimeout(() => setRotationMsg(""), 4000); return; }
+    const planned = kybPlanned();
+    const days = new Date(year, month + 1, 0).getDate();
+    const mondays = [];
+    for (let d = 1; d <= days; d++) { const mon = weekKeysOfRaw(dateKey(year, month, d))[0]; if (mon && !mondays.includes(mon)) mondays.push(mon); }
+    let done = 0, replaced = 0;
+    mondays.forEach(mon => {
+      const wdays = weekKeysOf(mon);
+      if (!wdays.length) return;
+      const existing = wdays.map(k => planned[k]).filter(Boolean);
+      let main = null;
+      if (existing.length) { const tally = {}; existing.forEach(id => { tally[id] = (tally[id] || 0) + 1; }); main = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0]; main = kybAgents.find(a => String(a.id) === String(main))?.id ?? null; }
+      if (!main) {
+        const cnt = {}, last = {};
+        kybAgents.forEach(a => { cnt[a.id] = 0; last[a.id] = ""; });
+        Object.entries(planned).forEach(([d, id]) => { if (d.slice(0, 4) === String(year) && cnt[id] !== undefined) { cnt[id]++; if (d > last[id]) last[id] = d; } });
+        const abs = a => wdays.filter(k => kybAbsent(a.id, k)).length;
+        main = [...kybAgents].sort((x, y) => (abs(x) - abs(y)) || (cnt[x.id] - cnt[y.id]) || (last[x.id] < last[y.id] ? -1 : last[x.id] > last[y.id] ? 1 : 0) || (kybAgents.indexOf(x) - kybAgents.indexOf(y)))[0]?.id;
+      }
+      wdays.forEach(k => {
+        const cur = planned[k];
+        if (cur && !kybAbsent(cur, k)) return;
+        const target = (main && String(main) !== String(cur) && !kybAbsent(main, k)) ? main : kybPick(k, planned, cur)?.id;
+        if (!target) return;
+        kybSet(k, target, planned);
+        done++; if (cur) replaced++;
+      });
+    });
+    setRotationMsg(done ? `${done} jour${done > 1 ? "s" : ""} planifié${done > 1 ? "s" : ""}${replaced ? ` dont ${replaced} remplacement${replaced > 1 ? "s" : ""} (absence)` : ""}` : "Rien à planifier ce mois-ci");
+    setTimeout(() => setRotationMsg(""), 5000);
+  };
   const astreinteRowStyle = name => {
     const p = teamPalette(name);
     return { color: p.accent, bg: p.row, border: mixVar(p.accent, "var(--t2a2a2e)", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
@@ -3685,8 +3749,8 @@ function PlanningApp({ currentUser, onLogout }) {
             </div>
           )}
           <div style={{ display:"flex", alignItems:"center", gap:8, marginTop:6 }}>
-            <div style={{ width:18, height:14, borderRadius:3, border:"1.5px dashed #fbbf24", background:"rgba(251,191,36,0.1)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
-              <span style={{ fontSize:7, lineHeight:1 }}>🗓</span>
+            <div style={{ width:20, height:16, borderRadius:4, border:"1.5px dashed var(--tAccA)", background:"rgba(245,158,11,0.18)", color:"var(--tAccA)", display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 11h18" /></svg>
             </div>
             <span style={{ fontSize:11, color:"#64748b" }}>Jour férié</span>
           </div>
@@ -4177,6 +4241,8 @@ function PlanningApp({ currentUser, onLogout }) {
                             <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
                               <td colSpan={8} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
                                 <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
+                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois (Camil, Katia, Kevin) et remplace les agents absents, en répartissant équitablement" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
+                                  {rotationMsg && <span style={{ fontSize: 10, fontWeight: 600, textTransform: "none", letterSpacing: 0, opacity: 0.85 }}>{rotationMsg}</span>}
                                 </span>
                               </td>
                             </tr>
@@ -4194,6 +4260,8 @@ function PlanningApp({ currentUser, onLogout }) {
                             <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
                               <td colSpan={8} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
                                 <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
+                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois (Camil, Katia, Kevin) et remplace les agents absents, en répartissant équitablement" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
+                                  {rotationMsg && <span style={{ fontSize: 10, fontWeight: 600, textTransform: "none", letterSpacing: 0, opacity: 0.85 }}>{rotationMsg}</span>}
                                 </span>
                               </td>
                             </tr>
@@ -4383,6 +4451,8 @@ function PlanningApp({ currentUser, onLogout }) {
                             <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
                               <td colSpan={daysInMonth + 1} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
                                 <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
+                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois (Camil, Katia, Kevin) et remplace les agents absents, en répartissant équitablement" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
+                                  {rotationMsg && <span style={{ fontSize: 10, fontWeight: 600, textTransform: "none", letterSpacing: 0, opacity: 0.85 }}>{rotationMsg}</span>}
                                 </span>
                               </td>
                             </tr>
@@ -4400,6 +4470,8 @@ function PlanningApp({ currentUser, onLogout }) {
                             <tr style={{ background: kst.header, borderBottom: "2px solid " + kst.headerBorder }}>
                               <td colSpan={daysInMonth + 1} style={{ padding: "6px 12px", fontSize: 11, fontWeight: 700, color: kst.textColor, textTransform: "uppercase", letterSpacing: "0.5px" }}>
                                 <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>{KYB_TEAM} — Traitement des mails KYB/KYC
+                                  {canManageAstreintes && <button onClick={rotateKybMonth} title="Complète les semaines vides du mois (Camil, Katia, Kevin) et remplace les agents absents, en répartissant équitablement" style={{ padding: "2px 10px", borderRadius: 99, border: "1px solid " + kst.headerBorder, background: "transparent", color: kst.textColor, fontSize: 10, fontWeight: 700, cursor: "pointer", textTransform: "none", letterSpacing: 0 }}>↻ Rotation auto</button>}
+                                  {rotationMsg && <span style={{ fontSize: 10, fontWeight: 600, textTransform: "none", letterSpacing: 0, opacity: 0.85 }}>{rotationMsg}</span>}
                                 </span>
                               </td>
                             </tr>
@@ -5396,7 +5468,7 @@ function PlanningApp({ currentUser, onLogout }) {
       {
         astreinteDropdown && (() => {
           const { aKey, teamName: aTeamName, rowType, rowId, key: aDateKey, onAgentPicked } = astreinteDropdown;
-          const aTeamAgents = agents.filter(a => a.team === astreinteTeamName(aTeamName) && a.role !== "admin" && !isAstreinteExcluded(a));
+          const aTeamAgents = rowType === "mail" ? agents.filter(isKybAgent) : agents.filter(a => a.team === astreinteTeamName(aTeamName) && a.role !== "admin" && !isAstreinteExcluded(a));
           const rowLabels = { "astreinte": "Astreinte vendredi", "action_serveur": "Action Serveur / Admin", "mail": "Mails KYB/KYC", "es": "ES" };
           const [ay, am, ad] = (aDateKey || "").split("-");
           const dateLabel = `${ad}/${am}`;
