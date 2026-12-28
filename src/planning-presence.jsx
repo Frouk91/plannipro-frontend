@@ -2695,6 +2695,7 @@ function PlanningApp({ currentUser, onLogout }) {
     if (!dataLoaded || leaveTypes.length === 0) return;
     const poll = async () => {
       apiFetch("/team-order", token).then(d => { if (Array.isArray(d?.order) && d.order.length) setTeamsOrder(keepIfSame(d.order)); }).catch(() => { });
+      apiFetch("/auto-swaps", token).then(d => { if (d && d.swaps && typeof d.swaps === "object") { const merged = { ...d.swaps }; Object.entries(autoSwapsRef.current).forEach(([k, v]) => { if (Date.now() - (v.at || 0) < 60000) merged[k] = v; }); autoSwapsRef.current = merged; setSwapTick(t => t + 1); } }).catch(() => { });
       // Annuaire : équipes, agents (ajouts, ordre, modifications) et types de congé, pour que tous les profils voient les changements de l'Admin
       Promise.all([apiFetch("/teams", token), apiFetch("/leave-types", token), apiFetch("/agents", token)]).then(([teamsData, ltData, agentsData]) => {
         if (Array.isArray(teamsData)) setTeams(keepIfSame(teamsData));
@@ -2843,6 +2844,7 @@ function PlanningApp({ currentUser, onLogout }) {
         }
       });
       setLeaves(keepIfSame(leavesMap));
+      setLeavesLoadedFor(monthStr);
     } catch (e) { console.error("Erreur congés:", e); }
   }
 
@@ -2998,12 +3000,52 @@ function PlanningApp({ currentUser, onLogout }) {
       planned[k] = pick.id; count[pick.id]++; last[pick.id] = k;
       setAstreintes(prevState => ({ ...prevState, [keyOf(k)]: { ...(prevState[keyOf(k)] || {}), agent_id: pick.id } }));
       saveAstreinte(teamKey, "astreinte", k, pick.id);
+      if (cur) recordSwap(teamKey, "astreinte", k, cur, pick.id);
       done++; if (cur) replaced++;
     });
     setRotationMsg(done ? `${done} vendredi${done > 1 ? "s" : ""} planifié${done > 1 ? "s" : ""}${replaced ? ` dont ${replaced} remplacement${replaced > 1 ? "s" : ""} (absence)` : ""}` : "Rien à planifier ce mois-ci");
     setTimeout(() => setRotationMsg(""), 5000);
   };
   // ── Remplacement automatique en astreinte : quand un agent de garde le vendredi se retrouve absent ──
+  // ── Historique des remplacements automatiques (pour rétablir l'affectation initiale si le congé est supprimé) ──
+  const [leavesLoadedFor, setLeavesLoadedFor] = useState("");
+  const [swapTick, setSwapTick] = useState(0);
+  const autoSwapsRef = useRef((() => { try { return JSON.parse(localStorage.getItem("autoSwaps") || "{}"); } catch { return {}; } })());
+  const persistSwaps = next => {
+    try { localStorage.setItem("autoSwaps", JSON.stringify(next)); } catch { }
+    if (canManageAstreintes) apiFetch("/auto-swaps", token, { method: "PUT", body: JSON.stringify({ swaps: next }) }).catch(() => { });
+  };
+  const recordSwap = (team, row, date, orig, repl) => {
+    const key = `${team}|${row}|${date}`;
+    const prev = autoSwapsRef.current[key];
+    const origin = prev && String(prev.repl) === String(orig) ? prev.orig : orig; // chaîne de remplacements : on garde l'agent d'origine
+    const next = { ...autoSwapsRef.current, [key]: { orig: origin, repl, at: Date.now() } };
+    autoSwapsRef.current = next; persistSwaps(next);
+    setTimeout(() => setSwapTick(t => t + 1), 21000);
+  };
+  useEffect(() => {
+    if (!canManageAstreintes || !leavesLoadedFor || Object.keys(astreintes).length === 0) return;
+    const swaps = autoSwapsRef.current; const next = { ...swaps }; let changed = false; const msgs = [];
+    Object.entries(swaps).forEach(([key, sw]) => {
+      const [team, row, date] = key.split("|");
+      if (!date || date.slice(0, 7) !== leavesLoadedFor) return;
+      if (Date.now() - (sw.at || 0) < 20000) return; // laisse le temps au planning d'afficher le congé
+      const cur = astreintes[key]?.agent_id;
+      if (!cur) return;
+      if (String(cur) !== String(sw.repl)) { delete next[key]; changed = true; return; } // modifié à la main : on ne touche plus
+      const l = leaves[sw.orig]?.[date];
+      if (l && !isPresenceCode(l.code, l.label) && l.status !== "rejected") return; // le congé existe toujours
+      setAstreintes(prev => ({ ...prev, [key]: { ...(prev[key] || {}), agent_id: sw.orig } }));
+      saveAstreinte(team, row, date, sw.orig);
+      autoAstreinteDone.current.delete(row === "mail" ? `${sw.orig}|kyb|${date}` : `${sw.orig}|${date}`);
+      delete next[key]; changed = true;
+      const [, mm, dd] = date.split("-");
+      msgs.push(`${row === "mail" ? "KYB/KYC" : "Astreinte"} du ${dd}/${mm} : ${agents.find(a => String(a.id) === String(sw.orig))?.name || "agent"} retrouve son affectation`);
+    });
+    if (changed) { autoSwapsRef.current = next; persistSwaps(next); }
+    if (msgs.length) showNotif(msgs.join(" · "));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [leaves, astreintes, leavesLoadedFor, swapTick]);
   const autoAstreinteDone = useRef(new Set());
   const replaceAstreinteIfAbsent = (agentId, start, end) => {
     if (!canManageAstreintes || !agentId || !start || !end) return;
@@ -3018,7 +3060,7 @@ function PlanningApp({ currentUser, onLogout }) {
         const rep = kybPick(k, kybPlanned(), agentId);
         const [, mm0, dd0] = k.split("-");
         const nm = agents.find(a => a.id === agentId)?.name || "L'agent";
-        if (rep) { kybSet(k, rep.id, {}); messages.push(`KYB/KYC du ${dd0}/${mm0} : ${nm} remplacé(e) par ${rep.name}`); }
+        if (rep) { kybSet(k, rep.id, {}); recordSwap(KYB_TEAM, KYB_ROW, k, agentId, rep.id); messages.push(`KYB/KYC du ${dd0}/${mm0} : ${nm} remplacé(e) par ${rep.name}`); }
         else messages.push(`KYB/KYC du ${dd0}/${mm0} : aucun remplaçant disponible pour ${nm}`);
       }
       if (d.getDay() !== 5) continue;
@@ -3049,6 +3091,7 @@ function PlanningApp({ currentUser, onLogout }) {
         const pick = cands[0];
         setAstreintes(prev => ({ ...prev, [key]: { ...(prev[key] || {}), agent_id: pick.id } }));
         saveAstreinte(t.key, "astreinte", k, pick.id);
+        recordSwap(t.key, "astreinte", k, agentId, pick.id);
         messages.push(`Astreinte du ${dd2}/${mm} : ${oldName} remplacé(e) par ${pick.name}`);
       });
     }
@@ -3111,6 +3154,7 @@ function PlanningApp({ currentUser, onLogout }) {
         const target = (main && String(main) !== String(cur) && !kybAbsent(main, k)) ? main : kybPick(k, planned, cur)?.id;
         if (!target) return;
         kybSet(k, target, planned);
+        if (cur) recordSwap(KYB_TEAM, KYB_ROW, k, cur, target);
         done++; if (cur) replaced++;
       });
     });
