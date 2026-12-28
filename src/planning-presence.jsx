@@ -771,10 +771,17 @@ const NAV_ICONS = {
 const ASTREINTE_EXCLUDED_NAMES = ["carol horlaville", "yannick loubery", "dimitric duc", "toufik mimouna"];
 const nameKey = n => (n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/\s+/).filter(Boolean).sort().join(" ");
 const ASTREINTE_EXCLUDED_KEYS = ASTREINTE_EXCLUDED_NAMES.map(nameKey);
+const ASTREINTE_EXCLUDED_BY_TEAM = {
+  serensia: ["Dimitri Duc", "Renan Dubois", "Romain Dutruc Rosset", "Dylan Wucher"].map(nameKey),
+};
+const isAstreinteExcludedFor = (agent, teamName) => isAstreinteExcluded(agent) || (ASTREINTE_EXCLUDED_BY_TEAM[nameKey(teamName)] || []).includes(nameKey(agent && agent.name));
 const isAstreinteExcluded = agent => ASTREINTE_EXCLUDED_KEYS.includes(nameKey(agent && agent.name));
 
 const KYB_ALLOWED_KEYS = ["Camil Karkaba", "Katia Nadour", "Kevin Da Silva"].map(nameKey);
 const isKybAgent = agent => KYB_ALLOWED_KEYS.includes(nameKey(agent && agent.name));
+const FerieCal = ({ s = 12 }) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block", color: "var(--tAccA)" }}><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 11h18" /></svg>
+);
 const keepIfSame = next => prev => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next);
 
 const fmtDays = n => n.toLocaleString("fr-FR", { minimumFractionDigits: n % 1 === 0 ? 0 : 1, maximumFractionDigits: 1 });
@@ -2973,7 +2980,7 @@ function PlanningApp({ currentUser, onLogout }) {
   const [rotationMsg, setRotationMsg] = useState("");
   const rotateAstreinteTeam = teamKey => {
     const teamName = astreinteTeamName(teamKey);
-    const pool = agents.filter(a => a.team === teamName && a.role !== "admin" && !isAstreinteExcluded(a));
+    const pool = agents.filter(a => a.team === teamName && a.role !== "admin" && !isAstreinteExcludedFor(a, teamName));
     if (pool.length === 0) { setRotationMsg("Aucun agent dans cette équipe"); setTimeout(() => setRotationMsg(""), 4000); return; }
     const keyOf = k => `${teamKey}|astreinte|${k}`;
     const absent = (agentId, k) => { const l = leaves[agentId]?.[k]; return !!l && !isPresenceCode(l.code, l.label) && l.status !== "rejected"; };
@@ -3069,7 +3076,7 @@ function PlanningApp({ currentUser, onLogout }) {
         const key = `${t.key}|astreinte|${k}`;
         if (String(astreintes[key]?.agent_id) !== String(agentId)) return;
         const teamName = astreinteTeamName(t.key);
-        const pool = agents.filter(a => a.team === teamName && a.role !== "admin" && !isAstreinteExcluded(a));
+        const pool = agents.filter(a => a.team === teamName && a.role !== "admin" && !isAstreinteExcludedFor(a, teamName));
         const count = {}, lastDate = {};
         pool.forEach(a => { count[a.id] = 0; lastDate[a.id] = ""; });
         let prevFriday = null;
@@ -4221,7 +4228,7 @@ function PlanningApp({ currentUser, onLogout }) {
                           }}>
                           {isFer && !wk && (
                             <div title={feriesWeek[k]} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", opacity: 0.4 }}>
-                              <span style={{ fontSize: 12 }}>🗓</span>
+                              <FerieCal s={14} />
                             </div>
                           )}
                           {eligible && !isFer && (aAgent ? (
@@ -4452,7 +4459,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                   }}>
                                   {isFer && !wk && (
                                     <div title={feries[k]} style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", opacity: 0.35 }}>
-                                      <span style={{ fontSize: 10 }}>🗓</span>
+                                      <FerieCal s={12} />
                                     </div>
                                   )}
                                   {eligible && !isFer && (aAgent ? (
@@ -4763,7 +4770,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                           </div>
                                         );
                                       })()}
-                                      {filterMode !== "astreinte" && isFer && !wk && <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: 8, color: "var(--tfbbf24)", fontWeight: 700 }}>🗓</span></div>}
+                                      {filterMode !== "astreinte" && isFer && !wk && <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}><FerieCal s={13} /></div>}
                                       {filterMode !== "astreinte" && leave && !wk && !isFer && (
                                         isExceptional(leave, leaveTypes) ? (
                                           <div className="half-tooltip" data-tip={`🎯 ${leave.label}${leave.reason ? " · " + leave.reason.replace(/^\[.*?\]\s*/,"") : ""}`} style={{
@@ -4929,7 +4936,7 @@ function PlanningApp({ currentUser, onLogout }) {
                           <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[i]}</div>
                           <div style={{ fontSize: 20, fontWeight: 800, color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--te6ebf5)", marginTop: 2 }}>{d.getDate()}</div>
                           <div style={{ fontSize: 10, color: "#64748b" }}>{MONTHS_FR[d.getMonth()].slice(0, 3)}</div>
-                          {isFer && <div style={{ fontSize: 9, color: "var(--tfbbf24)", marginTop: 2 }} title={feriesDay[k]}>🗓 {feriesDay[k]}</div>}
+                          {isFer && <div style={{ fontSize: 9, color: "var(--tfbbf24)", marginTop: 2 }} title={feriesDay[k]}><span style={{ display: "inline-flex", alignItems: "center", gap: 3 }}><FerieCal s={10} />{feriesDay[k]}</span></div>}
                         </th>;
                       })}
                     </tr>
@@ -5005,7 +5012,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                     className={canInteract ? "cell-hover" : ""}
                                     data-tip={cellTipW || undefined}
                                     style={{ padding: "2px 2px", textAlign: "center", cursor: canInteract ? "pointer" : "default", background: wk ? tp.wk : isFer ? "rgba(245,158,11,0.10)" : inSel ? "rgba(99,102,241,0.22)" : isToday ? "rgba(99,102,241,0.08)" : rowBg, border: isToday ? "1px solid rgba(99,102,241,0.25)" : "1px solid " + tp.border + "30", height: 38, verticalAlign: "middle", transition: "all 0.3s ease", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + (i === 0 ? ", inset 3px 0 0 " + tp.border : "") + (i === 6 ? ", inset -3px 0 0 " + tp.border : "") : "none" }}>
-                                    {isFer && !wk && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center" }}><span style={{ fontSize: 9, color: "var(--tfbbf24)", fontWeight: 700 }}>🗓</span></div>}
+                                    {isFer && !wk && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center" }}><FerieCal s={13} /></div>}
                                     {leave && !wk && !isFer && (
                                       isExceptional(leave, leaveTypes) ? (
                                         <div className="half-tooltip" data-tip={`🎯 ${leave.label}${leave.reason ? " · " + leave.reason.replace(/^\[.*?\]\s*/,"") : ""}`} style={{
@@ -5512,7 +5519,7 @@ function PlanningApp({ currentUser, onLogout }) {
       {
         astreinteDropdown && (() => {
           const { aKey, teamName: aTeamName, rowType, rowId, key: aDateKey, onAgentPicked } = astreinteDropdown;
-          const aTeamAgents = rowType === "mail" ? agents.filter(isKybAgent) : agents.filter(a => a.team === astreinteTeamName(aTeamName) && a.role !== "admin" && !isAstreinteExcluded(a));
+          const aTeamAgents = rowType === "mail" ? agents.filter(isKybAgent) : agents.filter(a => a.team === astreinteTeamName(aTeamName) && a.role !== "admin" && !isAstreinteExcludedFor(a, astreinteTeamName(aTeamName)));
           const rowLabels = { "astreinte": "Astreinte vendredi", "action_serveur": "Action Serveur / Admin", "mail": "Mails KYB/KYC", "es": "ES" };
           const [ay, am, ad] = (aDateKey || "").split("-");
           const dateLabel = `${ad}/${am}`;
