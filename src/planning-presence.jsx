@@ -1358,7 +1358,7 @@ function LeaveTypeEditRow({ lt, onSave, onCancel }) {
 }
 
 
-function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpdated, onAgentDeleted, onTeamAdded, onTeamDeleted, onTeamRenamed, onTeamSlotChanged, onLeaveTypeAdded, onLeaveTypeUpdated, onLeaveTypeDeleted, showNotif, announcement, announceLevel, setAnnounceLevel, announceMsg, setAnnounceMsg, showAnnounceForm, setShowAnnounceForm, handlePostAnnouncement, handleDeleteAnnouncement, cssSubTeams, setCssSubTeams }) {
+function AdminPanel({ canEditAdmins, agents, teams, leaveTypes, token, onAgentAdded, onAgentUpdated, onAgentDeleted, onTeamAdded, onTeamDeleted, onTeamRenamed, onTeamSlotChanged, onLeaveTypeAdded, onLeaveTypeUpdated, onLeaveTypeDeleted, showNotif, announcement, announceLevel, setAnnounceLevel, announceMsg, setAnnounceMsg, showAnnounceForm, setShowAnnounceForm, handlePostAnnouncement, handleDeleteAnnouncement, cssSubTeams, setCssSubTeams }) {
   const [tab, setTab] = useState("agents");
   const [addModal, setAddModal] = useState(false); const [editModal, setEditModal] = useState(null); const [deleteModal, setDeleteModal] = useState(null); const [editLT, setEditLT] = useState(null);
   const [newAgent, setNewAgent] = useState({ first_name: "", last_name: "", email: "", password: "", role: "agent", team: "" }); const [editData, setEditData] = useState({});
@@ -1404,6 +1404,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
   async function handleAddLT() { if (!newLT.label.trim()) return; try { const data = await apiFetch("/leave-types", token, { method: "POST", body: JSON.stringify({ label: newLT.label.trim(), color: newLT.color, is_exceptional: newLT.is_exceptional }) }); if (data.id) { onLeaveTypeAdded({ ...data, bg: hexToLight(data.color), is_exceptional: data.is_exceptional || false }); setNewLT({ label: "", color: COLORS[0], is_exceptional: false }); showNotif("Type ajouté ✅"); } } catch { showNotif("Erreur", "error"); } }
   async function handleUpdateLT(lt, newLabel, newColor) { try { await apiFetch(`/leave-types/${lt.id}`, token, { method: "PATCH", body: JSON.stringify({ label: newLabel, color: newColor }) }); onLeaveTypeUpdated(lt.id, { label: newLabel, color: newColor, bg: hexToLight(newColor) }); setEditLT(null); showNotif("Modifié ✅"); } catch { showNotif("Erreur", "error"); } }
   async function handleAssignAgentTeam(agentId, teamName) {
+    if (agents.find(a => a.id === agentId)?.role === "admin" && !canEditAdmins) { showNotif("Seul un Admin peut modifier un Admin", "error"); return; }
     try {
       await apiFetch(`/agents/${agentId}`, token, { method: "PATCH", body: JSON.stringify({ team: teamName }) });
       onAgentUpdated(agentId, { team: teamName });
@@ -1585,7 +1586,9 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
                       onMouseLeave={e => { e.currentTarget.style.background = a.is_active !== false ? "var(--t222226)" : "rgba(229,188,25,0.14)"; e.currentTarget.style.color = a.is_active !== false ? "var(--t94a3b8)" : "#d97706"; e.currentTarget.style.borderColor = a.is_active !== false ? "rgba(var(--ink),0.08)" : "#fcd34d"; }}>
                       {a.is_active !== false ? "⏸" : "▶"}
                     </button>
-                    <button onClick={() => { const parts = a.name.split(" "); setEditModal(a); setEditData({ first_name: parts[0] || "", last_name: parts.slice(1).join(" ") || "", email: a.email, team: a.team, role: a.role, password: "", can_book_presence_sites: a.can_book_presence_sites || false }); }} className="btn-edit">✏️ Modifier</button>
+                    {a.role === "admin" && !canEditAdmins
+                      ? <span title="Seul un Admin peut modifier un Admin" style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "6px 12px", borderRadius: 8, border: "1px solid rgba(var(--ink),0.12)", color: "var(--t9aa6bd)", fontSize: 12, fontWeight: 600, cursor: "not-allowed" }}>🔒 Réservé aux Admin</span>
+                      : <button onClick={() => { const parts = a.name.split(" "); setEditModal(a); setEditData({ first_name: parts[0] || "", last_name: parts.slice(1).join(" ") || "", email: a.email, team: a.team, role: a.role, password: "", can_book_presence_sites: a.can_book_presence_sites || false }); }} className="btn-edit">✏️ Modifier</button>}
                     {a.role !== "admin" && <button onClick={() => setDeleteModal(a)} className="btn-delete">✕</button>}
                   </div>
                 </div>
@@ -2158,6 +2161,7 @@ function AdminPanel({ agents, teams, leaveTypes, token, onAgentAdded, onAgentUpd
           </div>
         )}
         <ModalButtons onCancel={() => setEditModal(null)} onConfirm={async () => {
+          if (editModal.role === "admin" && !canEditAdmins) { showNotif("Seul un Admin peut modifier un Admin", "error"); setEditModal(null); return; }
           try {
             await apiFetch(`/agents/${editModal.id}`, token, { method: "PATCH", body: JSON.stringify({ first_name: editData.first_name, last_name: editData.last_name, team: editData.team, role: editData.role, email: editData.email, can_book_presence_sites: editData.can_book_presence_sites, ...(editData.password ? { password: editData.password } : {}) }) });
           } catch (e) { console.error(e); }
@@ -3280,6 +3284,19 @@ function PlanningApp({ currentUser, onLogout }) {
     }).length;
   }
 
+  // Jours fériés : seuls les RTT peuvent être posés (Admin et Manager)
+  const isRttLeave = t => /rtt/i.test((t && t.code) || "") || /rtt/i.test((t && t.label) || "");
+  const isHolidayOnlyRange = (start, end) => {
+    if (!start || !end) return false;
+    const [sy, sm, sd] = start.split("-").map(Number), [ey, em, ed] = end.split("-").map(Number);
+    let hasHoliday = false;
+    for (let d = new Date(sy, sm - 1, sd), last = new Date(ey, em - 1, ed); d <= last; d.setDate(d.getDate() + 1)) {
+      if (d.getDay() === 0 || d.getDay() === 6) continue;
+      if (getFeries(d.getFullYear())[dateKey(d.getFullYear(), d.getMonth(), d.getDate())]) hasHoliday = true; else return false;
+    }
+    return hasHoliday;
+  };
+
   async function handleCellClick(agentId, day) {
     if (contextMenu) { setContextMenu(null); return; }
     if (isWeekend(year, month, day)) return;
@@ -3370,6 +3387,7 @@ function PlanningApp({ currentUser, onLogout }) {
     const modal = overrideModal || requestModal;
     if (!modal || !leaveType) return;
     const { agentId, start, end } = modal; const agent = agents.find(a => a.id === agentId);
+    if (isHolidayOnlyRange(start, end) && !isRttLeave(leaveType)) { showNotif("Sur un jour férié, seul un congé de type RTT peut être posé", "error"); return; }
     try {
       const data = await apiFetch("/leaves", token, { method: "POST", body: JSON.stringify({ leave_type_id: leaveType.id, leave_type_code: leaveType.code, start_date: start, end_date: end, reason: reason || null, agent_id: agentId }) });
       if (data.leave) {
@@ -3427,7 +3445,7 @@ function PlanningApp({ currentUser, onLogout }) {
     { id: "planning",    icon: "📆", label: "Planning" },
     { id: "validations", icon: "✅", label: "Validations", badge: validationBadge },
     { id: "stats",       icon: "📊", label: "Bilan congés" },
-    ...(isAdmin ? [{ id: "exceptional", icon: "🎯", label: "Congés except." }] : []),
+    ...(isManager ? [{ id: "exceptional", icon: "🎯", label: "Congés except." }] : []),
     ...(isManager ? [{ id: "admin", icon: "⚙️", label: "Administration" }] : []),
   ];
 
@@ -3874,7 +3892,7 @@ function PlanningApp({ currentUser, onLogout }) {
           </div>
         </div>
 
-        {view === "exceptional" && isAdmin && (
+        {view === "exceptional" && isManager && (
           <CongesExceptionnelsView
             agents={agents} leaves={leaves} leaveTypes={leaveTypes}
             requests={requests} token={token}
@@ -3886,7 +3904,7 @@ function PlanningApp({ currentUser, onLogout }) {
             }}
           />
         )}
-        {view === "admin" && isManager && <AdminPanel agents={agents} teams={teams} leaveTypes={leaveTypes} token={token} showNotif={showNotif}
+        {view === "admin" && isManager && <AdminPanel canEditAdmins={isAdmin} agents={agents} teams={teams} leaveTypes={leaveTypes} token={token} showNotif={showNotif}
           announcement={announcement} announceLevel={announceLevel} setAnnounceLevel={setAnnounceLevel}
           announceMsg={announceMsg} setAnnounceMsg={setAnnounceMsg}
           showAnnounceForm={showAnnounceForm} setShowAnnounceForm={setShowAnnounceForm}
@@ -4770,7 +4788,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                           </div>
                                         );
                                       })()}
-                                      {filterMode !== "astreinte" && isFer && !wk && <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}><FerieCal s={13} /></div>}
+                                      {filterMode !== "astreinte" && isFer && !wk && <div style={{ width: "calc(100% - 2px)", height: 20, margin: "0 1px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 3, display: "flex", alignItems: "center", justifyContent: "center" }}>{isManager ? <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.4px", color: "var(--tAccA)" }}>RTT</span> : <FerieCal s={13} />}</div>}
                                       {filterMode !== "astreinte" && leave && !wk && !isFer && (
                                         isExceptional(leave, leaveTypes) ? (
                                           <div className="half-tooltip" data-tip={`🎯 ${leave.label}${leave.reason ? " · " + leave.reason.replace(/^\[.*?\]\s*/,"") : ""}`} style={{
@@ -5012,7 +5030,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                     className={canInteract ? "cell-hover" : ""}
                                     data-tip={cellTipW || undefined}
                                     style={{ padding: "2px 2px", textAlign: "center", cursor: canInteract ? "pointer" : "default", background: wk ? tp.wk : isFer ? "rgba(245,158,11,0.10)" : inSel ? "rgba(99,102,241,0.22)" : isToday ? "rgba(99,102,241,0.08)" : rowBg, border: isToday ? "1px solid rgba(99,102,241,0.25)" : "1px solid " + tp.border + "30", height: 38, verticalAlign: "middle", transition: "all 0.3s ease", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + (i === 0 ? ", inset 3px 0 0 " + tp.border : "") + (i === 6 ? ", inset -3px 0 0 " + tp.border : "") : "none" }}>
-                                    {isFer && !wk && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center" }}><FerieCal s={13} /></div>}
+                                    {isFer && !wk && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center" }}>{isManager ? <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.4px", color: "var(--tAccA)" }}>RTT</span> : <FerieCal s={13} />}</div>}
                                     {leave && !wk && !isFer && (
                                       isExceptional(leave, leaveTypes) ? (
                                         <div className="half-tooltip" data-tip={`🎯 ${leave.label}${leave.reason ? " · " + leave.reason.replace(/^\[.*?\]\s*/,"") : ""}`} style={{
@@ -5588,8 +5606,9 @@ function PlanningApp({ currentUser, onLogout }) {
         requestModal && (() => {
           const allAvail = sortLeaveTypes(getAvailableLeaveTypesForAgent(requestModal.agentId || currentUser.id));
           // Séparer présences et congés normaux
-          const presenceTypes = allAvail.filter(t => isPresenceType(t));
-          const normalTypes = allAvail.filter(t => !isPresenceType(t));
+          const holidayOnly = isHolidayOnlyRange(requestModal.start, requestModal.end);
+          const presenceTypes = holidayOnly ? [] : allAvail.filter(t => isPresenceType(t));
+          const normalTypes = allAvail.filter(t => !isPresenceType(t) && (!holidayOnly || isRttLeave(t)));
           // Séparer les types "groupés" (CP, RTT et leurs ½) des autres
           const isCpFamily = t => /^(cp|_cp|congé payé)$/i.test((t.code || "").trim()) || /^(cp|½ cp|congé payé)$/i.test((t.label || "").trim());
           const isRttFamily = t => /^(rtt|_rtt)$/i.test((t.code || "").trim()) || /^(rtt|½ rtt)$/i.test((t.label || "").trim());
@@ -5638,6 +5657,7 @@ function PlanningApp({ currentUser, onLogout }) {
                   <div style={{ fontSize: 17, fontWeight: 800, color: "var(--tf1f5f9)", letterSpacing: "-0.3px" }}>
                     {requestModal.start === requestModal.end ? formatDate(requestModal.start) : `${formatDate(requestModal.start)} → ${formatDate(requestModal.end)}`}
                   </div>
+                  {holidayOnly && <div style={{ marginTop: 4, fontSize: 11, fontWeight: 600, color: "var(--tAccA)" }}>Jour férié : seul le RTT peut être posé</div>}
                 </div>
                 <button type="button" aria-label="Fermer" onClick={() => { setRequestModal(null); setExpandedLeaveType(null); setRequestReason(""); }}
                   style={{ width: 30, height: 30, borderRadius: 9, border: "none", background: "rgba(var(--ink),0.06)", color: "var(--t9aa6bd)", cursor: "pointer", fontSize: 14, flexShrink: 0 }}>✕</button>
@@ -5888,6 +5908,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     if (!agentId || !lt || !addLeaveForm.startDate || !addLeaveForm.endDate) return;
                     const isWE = (d) => { const day = new Date(d).getDay(); return day === 0 || day === 6; };
                     if (isWE(addLeaveForm.startDate) || isWE(addLeaveForm.endDate)) return;
+                    if (isHolidayOnlyRange(addLeaveForm.startDate, addLeaveForm.endDate) && !isRttLeave(lt)) { showNotif("Sur un jour férié, seul un congé de type RTT peut être posé", "error"); return; }
                     const period = addLeaveForm._period;
                     // Si demi-journée via période sélectionnée
                     const finalReason = (period && period !== "journee")
