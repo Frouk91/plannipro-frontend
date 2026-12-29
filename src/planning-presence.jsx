@@ -814,6 +814,204 @@ function buildAgentsList(agentsData) {
   return agentsList;
 }
 
+// ───────────────────────── Export Excel (sauvegarde du planning) ─────────────────────────
+const XL_MONTHS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+const XL_DAYS = ["D", "L", "M", "M", "J", "V", "S"];
+
+function buildPlanningWorkbook(ExcelJS, ctx) {
+  const { year, month, groups, leaves, feries, theme, astreinteTeams, astreintes, agentsById, leaveTypes, kybTeam, kybRow, teamPalette, leaveAbbr, isHalfDay, mixHex } = ctx;
+  const dark = theme !== "light";
+  const P = dark
+    ? { bg: "#18181b", rowMix: "#2a2a2e", wkMix: "#202024", head: "#242428", wkHead: "#242428", text: "#e6ebf5", muted: "#9aa6bd", line: "#3a3a42", title: "#f1f5f9", accent: "#3F76AE", amber: "#fbbf24", amberBg: "#3a2f12", teamTextMix: "#ffffff", teamTextT: 0.62 }
+    : { bg: "#d9dce2", rowMix: "#dfe2e8", wkMix: "#c3c9d4", head: "#cfd4dc", wkHead: "#b9c0cc", text: "#1f2937", muted: "#4b5563", line: "#b5bcc8", title: "#111827", accent: "#3F76AE", amber: "#92400e", amberBg: "#f6e3b4", teamTextMix: "#0b1220", teamTextT: 0.28 };
+  const argb = hex => "FF" + hex.replace("#", "").toUpperCase();
+  const fill = hex => ({ type: "pattern", pattern: "solid", fgColor: { argb: argb(hex) } });
+  const side = (hex, style = "thin") => ({ style, color: { argb: argb(hex) } });
+  const box = hex => ({ top: side(hex), left: side(hex), bottom: side(hex), right: side(hex) });
+  const pad = n => String(n).padStart(2, "0");
+  const keyOf = d => `${year}-${pad(month + 1)}-${pad(d)}`;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const now = new Date();
+  const todayDay = now.getFullYear() === year && now.getMonth() === month ? now.getDate() : null;
+  const dow = d => new Date(year, month, d).getDay();
+  const isWE = d => dow(d) === 0 || dow(d) === 6;
+  const firstName = a => ((a && a.name) || "").split(" ")[0] || "";
+
+  const wb = new ExcelJS.Workbook();
+  wb.creator = "PlanniPro"; wb.created = now;
+  const monthTitle = `${XL_MONTHS[month]} ${year}`;
+
+  // ───── Feuille 1 : Planning ─────
+  const ws = wb.addWorksheet(`Planning ${XL_MONTHS[month].slice(0, 4)} ${year}`, { views: [{ state: "frozen", xSplit: 1, ySplit: 5, showGridLines: false }], pageSetup: { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
+  const totalCols = daysInMonth + 1;
+  ws.getColumn(1).width = 30;
+  for (let d = 1; d <= daysInMonth; d++) ws.getColumn(d + 1).width = 5.3;
+  const paint = (rowNo, from, to, hex) => { for (let c = from; c <= to; c++) ws.getCell(rowNo, c).fill = fill(hex); };
+  ws.mergeCells(1, 1, 1, totalCols); ws.mergeCells(2, 1, 2, totalCols);
+  paint(1, 1, totalCols, P.bg); paint(2, 1, totalCols, P.bg); paint(3, 1, totalCols, P.bg);
+  const t1 = ws.getCell(1, 1); t1.value = `Planning — ${monthTitle}`; t1.font = { name: "Calibri", size: 18, bold: true, color: { argb: argb(P.title) } }; t1.alignment = { vertical: "middle", indent: 1 };
+  const t2 = ws.getCell(2, 1); t2.value = `Version de secours exportée le ${now.toLocaleDateString("fr-FR")} à ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`; t2.font = { name: "Calibri", size: 10, italic: true, color: { argb: argb(P.muted) } }; t2.alignment = { indent: 1 };
+  ws.getRow(1).height = 30; ws.getRow(2).height = 18; ws.getRow(3).height = 6;
+
+  // entêtes jours (ligne 4 : lettre, ligne 5 : numéro)
+  ws.mergeCells(4, 1, 5, 1);
+  const hA = ws.getCell(4, 1); hA.value = "AGENT"; hA.fill = fill(P.head); hA.border = box(P.line);
+  hA.font = { name: "Calibri", size: 10, bold: true, color: { argb: argb(P.muted) } }; hA.alignment = { vertical: "middle", indent: 1 };
+  ws.getCell(5, 1).fill = fill(P.head);
+  for (let d = 1; d <= daysInMonth; d++) {
+    const we = isWE(d), fer = !!feries[keyOf(d)], isTd = d === todayDay;
+    const bgc = isTd ? P.accent : fer ? P.amberBg : we ? P.wkHead : P.head;
+    const fc = isTd ? "#ffffff" : fer ? P.amber : we ? P.muted : P.text;
+    const c1 = ws.getCell(4, d + 1), c2 = ws.getCell(5, d + 1);
+    c1.value = XL_DAYS[dow(d)]; c2.value = d;
+    [c1, c2].forEach(c => { c.fill = fill(bgc); c.border = box(P.line); c.alignment = { horizontal: "center", vertical: "middle" }; });
+    c1.font = { name: "Calibri", size: 9, bold: true, color: { argb: argb(fc) } };
+    c2.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(fc) } };
+  }
+  ws.getRow(4).height = 16; ws.getRow(5).height = 20;
+
+  let r = 6;
+  groups.forEach(([teamName, teamAgents]) => {
+    const pal = teamPalette(teamName);
+    const base = pal.accent;
+    const rowBg = mixHex(base, P.rowMix, 0.90), wkBg = mixHex(base, P.wkMix, 0.87), headBg = mixHex(base, P.rowMix, 0.72);
+    const teamText = mixHex(base, P.teamTextMix, P.teamTextT);
+    ws.mergeCells(r, 1, r, totalCols);
+    const th = ws.getCell(r, 1);
+    th.value = `${String(teamName).toUpperCase()}  ·  ${teamAgents.length} agent${teamAgents.length > 1 ? "s" : ""}`;
+    paint(r, 1, totalCols, headBg);
+    th.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(teamText) } };
+    th.alignment = { vertical: "middle", indent: 1 };
+    th.border = { left: side(base, "thick"), top: side(P.line), bottom: side(base, "medium") };
+    ws.getRow(r).height = 22; r++;
+    teamAgents.forEach(agent => {
+      const nameCell = ws.getCell(r, 1);
+      nameCell.value = agent.name + (agent.role === "manager" ? "  ★" : "");
+      nameCell.fill = fill(rowBg); nameCell.border = box(P.line);
+      nameCell.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(P.text) } };
+      nameCell.alignment = { vertical: "middle", indent: 1 };
+      for (let d = 1; d <= daysInMonth; d++) {
+        const k = keyOf(d), c = ws.getCell(r, d + 1), we = isWE(d), fer = !!feries[k];
+        const leave = (leaves[agent.id] || {})[k], pres = (leaves[agent.id] || {})[k + "__presence"];
+        c.border = box(P.line); c.alignment = { horizontal: "center", vertical: "middle" };
+        c.fill = fill(we ? wkBg : fer ? P.amberBg : rowBg);
+        c.font = { name: "Calibri", size: 9, bold: true, color: { argb: argb(P.text) } };
+        if (we) continue;
+        if (fer) {
+          const rtt = leave && /rtt/i.test((leave.code || "") + (leave.label || ""));
+          c.value = rtt ? (isHalfDay(leave) ? "½RTT" : "RTT") : "JF";
+          c.font = { name: "Calibri", size: 9, bold: true, color: { argb: argb(P.amber) } };
+          c.border = { top: side(P.amber, "dashed"), left: side(P.amber, "dashed"), bottom: side(P.amber, "dashed"), right: side(P.amber, "dashed") };
+          continue;
+        }
+        const e = leave || pres;
+        if (e) {
+          const col = e.color || "#64748b", pending = e.status === "pending";
+          c.value = leaveAbbr(e.label || e.code);
+          if (pending) { c.fill = fill(mixHex(col, rowBg, 0.72)); c.font = { name: "Calibri", size: 9, bold: true, italic: true, color: { argb: argb(mixHex(col, P.teamTextMix, P.teamTextT)) } }; }
+          else { c.fill = fill(col); c.font = { name: "Calibri", size: 9, bold: true, color: { argb: "FFFFFFFF" } }; }
+        }
+      }
+      ws.getRow(r).height = 20; r++;
+    });
+    ws.getRow(r).height = 6; paint(r, 1, totalCols, P.bg); r++;
+  });
+  // marge basse
+  paint(r, 1, totalCols, P.bg);
+
+  // ───── Feuille 2 : Astreintes ─────
+  const wa = wb.addWorksheet(`Astreintes ${XL_MONTHS[month].slice(0, 4)} ${year}`, { views: [{ state: "frozen", xSplit: 1, ySplit: 5, showGridLines: false }], pageSetup: { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
+  wa.getColumn(1).width = 34;
+  for (let d = 1; d <= daysInMonth; d++) wa.getColumn(d + 1).width = 8.5;
+  const paintA = (rowNo, from, to, hex) => { for (let c = from; c <= to; c++) wa.getCell(rowNo, c).fill = fill(hex); };
+  wa.mergeCells(1, 1, 1, totalCols); wa.mergeCells(2, 1, 2, totalCols);
+  [1, 2, 3].forEach(n => paintA(n, 1, totalCols, P.bg));
+  const a1 = wa.getCell(1, 1); a1.value = `Astreintes — ${monthTitle}`; a1.font = t1.font; a1.alignment = t1.alignment;
+  const a2 = wa.getCell(2, 1); a2.value = t2.value; a2.font = t2.font; a2.alignment = t2.alignment;
+  wa.getRow(1).height = 30; wa.getRow(3).height = 6;
+  wa.mergeCells(4, 1, 5, 1);
+  const ahA = wa.getCell(4, 1); ahA.value = "ÉQUIPE / LIGNE"; ahA.fill = fill(P.head); ahA.border = box(P.line); ahA.font = hA.font; ahA.alignment = hA.alignment;
+  wa.getCell(5, 1).fill = fill(P.head);
+  for (let d = 1; d <= daysInMonth; d++) {
+    const we = isWE(d), fer = !!feries[keyOf(d)], fri = dow(d) === 5 && !fer;
+    const bgc = fer ? P.amberBg : we ? P.wkHead : P.head, fc = fer ? P.amber : fri ? P.amber : we ? P.muted : P.text;
+    const c1 = wa.getCell(4, d + 1), c2 = wa.getCell(5, d + 1);
+    c1.value = XL_DAYS[dow(d)]; c2.value = d;
+    [c1, c2].forEach(c => { c.fill = fill(bgc); c.border = box(P.line); c.alignment = { horizontal: "center", vertical: "middle" }; });
+    c1.font = { name: "Calibri", size: 9, bold: true, color: { argb: argb(fc) } };
+    c2.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(fc) } };
+  }
+  let ar = 6;
+  const writeRow = (label, teamName, pickDay, entryKey) => {
+    const pal = teamPalette(teamName), base = pal.accent;
+    const rowBg = mixHex(base, P.rowMix, 0.90), wkBg = mixHex(base, P.wkMix, 0.87);
+    const lc = wa.getCell(ar, 1); lc.value = label; lc.fill = fill(rowBg); lc.border = box(P.line);
+    lc.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(P.text) } }; lc.alignment = { vertical: "middle", indent: 1 };
+    for (let d = 1; d <= daysInMonth; d++) {
+      const k = keyOf(d), c = wa.getCell(ar, d + 1), we = isWE(d), fer = !!feries[k];
+      c.border = box(P.line); c.alignment = { horizontal: "center", vertical: "middle", shrinkToFit: true };
+      c.fill = fill(we ? wkBg : fer ? P.amberBg : rowBg);
+      if (we || fer || !pickDay(d)) { if (fer && !we) { c.value = "JF"; c.font = { name: "Calibri", size: 9, bold: true, color: { argb: argb(P.amber) } }; } continue; }
+      const entry = astreintes[entryKey(k)];
+      if (entry && entry.agent_id) {
+        c.value = firstName(agentsById[entry.agent_id]) || "?";
+        c.fill = fill(base);
+        c.font = { name: "Calibri", size: 9, bold: true, color: { argb: "FFFFFFFF" } };
+      }
+    }
+    wa.getRow(ar).height = 22; ar++;
+  };
+  astreinteTeams.forEach(t => {
+    const pal = teamPalette(t.name), base = pal.accent, headBg = mixHex(base, P.rowMix, 0.72), teamText = mixHex(base, P.teamTextMix, P.teamTextT);
+    wa.mergeCells(ar, 1, ar, totalCols);
+    const h = wa.getCell(ar, 1); h.value = `${String(t.name).toUpperCase()}  ·  Astreinte vendredi`;
+    paintA(ar, 1, totalCols, headBg);
+    h.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(teamText) } }; h.alignment = { vertical: "middle", indent: 1 };
+    h.border = { left: side(base, "thick"), top: side(P.line), bottom: side(base, "medium") };
+    wa.getRow(ar).height = 22; ar++;
+    writeRow("Agent d'astreinte", t.name, d => dow(d) === 5, k => `${t.key}|astreinte|${k}`);
+    if (t.name === kybTeam) {
+      wa.mergeCells(ar, 1, ar, totalCols);
+      const hk = wa.getCell(ar, 1); hk.value = `${String(t.name).toUpperCase()}  ·  Traitement des mails KYB/KYC`;
+      paintA(ar, 1, totalCols, headBg);
+      hk.font = h.font; hk.alignment = h.alignment; hk.border = h.border;
+      wa.getRow(ar).height = 22; ar++;
+      writeRow("Mails KYB/KYC (par semaine)", t.name, d => !isWE(d), k => `${kybTeam}|${kybRow}|${k}`);
+    }
+    wa.getRow(ar).height = 6; paintA(ar, 1, totalCols, P.bg); ar++;
+  });
+
+  // ───── Feuille 3 : Légende ─────
+  const wl = wb.addWorksheet("Légende", { views: [{ showGridLines: false }] });
+  wl.getColumn(1).width = 12; wl.getColumn(2).width = 34; wl.getColumn(3).width = 18;
+  wl.mergeCells(1, 1, 1, 3);
+  const l1 = wl.getCell(1, 1); l1.value = "Légende"; l1.font = { name: "Calibri", size: 16, bold: true }; wl.getRow(1).height = 28;
+  let lr = 3;
+  const legendRow = (hex, text, name, white = true) => {
+    const a = wl.getCell(lr, 1); a.value = text; a.fill = fill(hex); a.border = box("#888888");
+    a.font = { name: "Calibri", size: 10, bold: true, color: { argb: white ? "FFFFFFFF" : argb("#1f2937") } }; a.alignment = { horizontal: "center", vertical: "middle" };
+    const b = wl.getCell(lr, 2); b.value = name; b.font = { name: "Calibri", size: 11 }; b.alignment = { vertical: "middle", indent: 1 };
+    wl.getRow(lr).height = 20; lr++;
+  };
+  (leaveTypes || []).forEach(t => { if (t && t.color) legendRow(t.color, leaveAbbr(t.label || t.code), t.label || t.code); });
+  legendRow(P.amberBg, "JF", "Jour férié", false);
+  legendRow(P.wkMix, "", "Week-end", false);
+  const pendingNote = wl.getCell(lr + 1, 1); wl.mergeCells(lr + 1, 1, lr + 1, 3);
+  pendingNote.value = "Les congés en attente de validation sont affichés en couleur claire et en italique.";
+  pendingNote.font = { name: "Calibri", size: 10, italic: true }; pendingNote.alignment = { wrapText: true, vertical: "top" }; wl.getRow(lr + 1).height = 30;
+  return wb;
+}
+
+async function downloadPlanningWorkbook(wb, filename) {
+  const buf = await wb.xlsx.writeBuffer();
+  const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
 function LoginPage({ onLogin }) {
   const [email, setEmail] = useState(""); const [password, setPassword] = useState("");
   const [error, setError] = useState(""); const [loading, setLoading] = useState(false); const [showPwd, setShowPwd] = useState(false); const [showDemo, setShowDemo] = useState(false);
@@ -2623,14 +2821,14 @@ function PlanningApp({ currentUser, onLogout }) {
   }
 
   // ─── FONCTION MANQUANTE : getAgentsByTeam ───
-  function getAgentsByTeam() {
+  function getAgentsByTeam(forceAll) {
     const sorted = sortedAgents;
     let filtered;
-    if (filterTeam.startsWith("agent-")) {
+    if (!forceAll && filterTeam.startsWith("agent-")) {
       const agentId = filterTeam.replace("agent-", "");
       filtered = sorted.filter(a => a.id === agentId);
     } else {
-      filtered = (filterTeam === "Tous" ? sorted : sorted.filter(a => a.team === filterTeam))
+      filtered = (forceAll || filterTeam === "Tous" ? sorted : sorted.filter(a => a.team === filterTeam))
         .filter(a => a.role !== "admin" && a.is_active !== false);
     }
     const grouped = [];
@@ -3190,6 +3388,28 @@ function PlanningApp({ currentUser, onLogout }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [agents, allTeams, astreinteTeams]);
+  // ── Export Excel : version de secours du planning du mois affiché ──
+  const [exporting, setExporting] = useState(false);
+  async function handleExportExcel() {
+    if (exporting) return;
+    setExporting(true);
+    try {
+      let mod;
+      try { mod = await import("exceljs"); } catch { showNotif("Module « exceljs » manquant : lancez « npm install exceljs »", "error"); return; }
+      const ExcelJS = mod.default || mod;
+      const agentsById = {}; agents.forEach(a => { agentsById[a.id] = a; });
+      const wb = buildPlanningWorkbook(ExcelJS, {
+        year, month, groups: getAgentsByTeam(true), leaves, feries: getFeries(year),
+        theme: document.documentElement.dataset.theme || "dark",
+        astreinteTeams: astreinteTeams.map(t => ({ key: t.key, name: t.name })), astreintes, agentsById, leaveTypes,
+        kybTeam: KYB_TEAM, kybRow: KYB_ROW, teamPalette, leaveAbbr, isHalfDay, mixHex,
+      });
+      await downloadPlanningWorkbook(wb, `Planning_${year}-${String(month + 1).padStart(2, "0")}.xlsx`);
+      showNotif("Export Excel prêt ✅");
+    } catch (e) { console.error("Export Excel:", e); showNotif("Échec de l'export Excel", "error"); }
+    finally { setExporting(false); }
+  }
+
   const astreinteRowStyle = name => {
     const p = teamPalette(name);
     return { color: p.accent, bg: p.row, border: mixVar(p.accent, "var(--t2a2a2e)", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
@@ -3881,6 +4101,11 @@ function PlanningApp({ currentUser, onLogout }) {
           height: 56, position: "sticky", top: 0, zIndex: 30,
           boxShadow: "0 1px 0 rgba(var(--ink),0.03), 0 4px 24px rgba(0,0,0,0.25)",
         }}>
+          <button type="button" onClick={handleExportExcel} disabled={exporting} title="Exporter le planning du mois en Excel (version de secours)"
+            style={{ order: 2, marginLeft: 8, height: 36, padding: "0 14px", display: "inline-flex", alignItems: "center", gap: 7, borderRadius: 99, border: "1px solid rgba(var(--ink),0.28)", background: "rgba(var(--ink),0.05)", color: "inherit", cursor: exporting ? "wait" : "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", opacity: exporting ? 0.6 : 1 }}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16" /></svg>
+            {exporting ? "Export…" : "Excel"}
+          </button>
           <ThemeToggle />
           {/* View title + icon */}
           <div style={{ display:"flex", alignItems:"center", gap:10, flex:1 }}>
