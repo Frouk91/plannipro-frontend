@@ -814,12 +814,31 @@ function buildAgentsList(agentsData) {
   return agentsList;
 }
 
-// ───────────────────────── Export Excel (sauvegarde du planning) ─────────────────────────
+// ───────────────────────── Export Excel (sauvegarde de l'année) ─────────────────────────
 const XL_MONTHS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+const XL_MONTHS_SHORT = ["Janv", "Févr", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"];
 const XL_DAYS = ["D", "L", "M", "M", "J", "V", "S"];
 
+// Transforme la réponse de l'API (/leaves?month=…) en { agentId: { "YYYY-MM-DD": congé } } comme dans le planning
+function leavesMapFromApi(data) {
+  const list = (Array.isArray(data) ? data : ((data && data.leaves) || [])).filter(l => l.status !== "cancelled" && l.status !== "rejected");
+  const map = {};
+  list.forEach(l => {
+    if (!map[l.agent_id]) map[l.agent_id] = {};
+    const lt = leaveFromBackend(l);
+    const leaveStart = l.start_date.split("T")[0], leaveEnd = l.end_date.split("T")[0];
+    const isPresence = PRESENCE_CODES.includes((l.leave_type_code || "").toLowerCase());
+    for (let d = new Date(l.start_date); d <= new Date(l.end_date); d.setDate(d.getDate() + 1)) {
+      const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const entry = { ...lt, status: l.status, leaveId: l.id, leaveStart, leaveEnd, leaveCode: l.leave_type_code, agentId: l.agent_id, reason: l.reason };
+      map[l.agent_id][isPresence ? k + "__presence" : k] = entry;
+    }
+  });
+  return map;
+}
+
 function buildPlanningWorkbook(ExcelJS, ctx) {
-  const { year, month, groups, leaves, feries, theme, astreinteTeams, astreintes, agentsById, leaveTypes, kybTeam, kybRow, teamPalette, leaveAbbr, isHalfDay, mixHex } = ctx;
+  const { year, groups, leaves, feries, theme, astreinteTeams, astreintes, agentsById, leaveTypes, kybTeam, kybRow, teamPalette, leaveAbbr, isHalfDay, mixHex } = ctx;
   const dark = theme !== "light";
   const P = dark
     ? { bg: "#18181b", rowMix: "#2a2a2e", wkMix: "#202024", head: "#242428", wkHead: "#242428", text: "#e6ebf5", muted: "#9aa6bd", line: "#3a3a42", title: "#f1f5f9", accent: "#3F76AE", amber: "#fbbf24", amberBg: "#3a2f12", teamTextMix: "#ffffff", teamTextT: 0.62 }
@@ -829,159 +848,185 @@ function buildPlanningWorkbook(ExcelJS, ctx) {
   const side = (hex, style = "thin") => ({ style, color: { argb: argb(hex) } });
   const box = hex => ({ top: side(hex), left: side(hex), bottom: side(hex), right: side(hex) });
   const pad = n => String(n).padStart(2, "0");
-  const keyOf = d => `${year}-${pad(month + 1)}-${pad(d)}`;
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
   const now = new Date();
-  const todayDay = now.getFullYear() === year && now.getMonth() === month ? now.getDate() : null;
-  const dow = d => new Date(year, month, d).getDay();
-  const isWE = d => dow(d) === 0 || dow(d) === 6;
   const firstName = a => ((a && a.name) || "").split(" ")[0] || "";
-
+  const font = (size, bold, color, extra = {}) => ({ name: "Calibri", size, bold, color: { argb: argb(color) }, ...extra });
+  const stamp = `Version de secours exportée le ${now.toLocaleDateString("fr-FR")} à ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
   const wb = new ExcelJS.Workbook();
   wb.creator = "PlanniPro"; wb.created = now;
-  const monthTitle = `${XL_MONTHS[month]} ${year}`;
 
-  // ───── Feuille 1 : Planning ─────
-  const ws = wb.addWorksheet(`Planning ${XL_MONTHS[month].slice(0, 4)} ${year}`, { views: [{ state: "frozen", xSplit: 1, ySplit: 5, showGridLines: false }], pageSetup: { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
-  const totalCols = daysInMonth + 1;
-  ws.getColumn(1).width = 30;
-  for (let d = 1; d <= daysInMonth; d++) ws.getColumn(d + 1).width = 5.3;
-  const paint = (rowNo, from, to, hex) => { for (let c = from; c <= to; c++) ws.getCell(rowNo, c).fill = fill(hex); };
-  ws.mergeCells(1, 1, 1, totalCols); ws.mergeCells(2, 1, 2, totalCols);
-  paint(1, 1, totalCols, P.bg); paint(2, 1, totalCols, P.bg); paint(3, 1, totalCols, P.bg);
-  const t1 = ws.getCell(1, 1); t1.value = `Planning — ${monthTitle}`; t1.font = { name: "Calibri", size: 18, bold: true, color: { argb: argb(P.title) } }; t1.alignment = { vertical: "middle", indent: 1 };
-  const t2 = ws.getCell(2, 1); t2.value = `Version de secours exportée le ${now.toLocaleDateString("fr-FR")} à ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`; t2.font = { name: "Calibri", size: 10, italic: true, color: { argb: argb(P.muted) } }; t2.alignment = { indent: 1 };
-  ws.getRow(1).height = 30; ws.getRow(2).height = 18; ws.getRow(3).height = 6;
-
-  // entêtes jours (ligne 4 : lettre, ligne 5 : numéro)
-  ws.mergeCells(4, 1, 5, 1);
-  const hA = ws.getCell(4, 1); hA.value = "AGENT"; hA.fill = fill(P.head); hA.border = box(P.line);
-  hA.font = { name: "Calibri", size: 10, bold: true, color: { argb: argb(P.muted) } }; hA.alignment = { vertical: "middle", indent: 1 };
-  ws.getCell(5, 1).fill = fill(P.head);
-  for (let d = 1; d <= daysInMonth; d++) {
-    const we = isWE(d), fer = !!feries[keyOf(d)], isTd = d === todayDay;
-    const bgc = isTd ? P.accent : fer ? P.amberBg : we ? P.wkHead : P.head;
-    const fc = isTd ? "#ffffff" : fer ? P.amber : we ? P.muted : P.text;
-    const c1 = ws.getCell(4, d + 1), c2 = ws.getCell(5, d + 1);
-    c1.value = XL_DAYS[dow(d)]; c2.value = d;
-    [c1, c2].forEach(c => { c.fill = fill(bgc); c.border = box(P.line); c.alignment = { horizontal: "center", vertical: "middle" }; });
-    c1.font = { name: "Calibri", size: 9, bold: true, color: { argb: argb(fc) } };
-    c2.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(fc) } };
-  }
-  ws.getRow(4).height = 16; ws.getRow(5).height = 20;
-
-  let r = 6;
-  groups.forEach(([teamName, teamAgents]) => {
-    const pal = teamPalette(teamName);
-    const base = pal.accent;
-    const rowBg = mixHex(base, P.rowMix, 0.90), wkBg = mixHex(base, P.wkMix, 0.87), headBg = mixHex(base, P.rowMix, 0.72);
-    const teamText = mixHex(base, P.teamTextMix, P.teamTextT);
-    ws.mergeCells(r, 1, r, totalCols);
-    const th = ws.getCell(r, 1);
-    th.value = `${String(teamName).toUpperCase()}  ·  ${teamAgents.length} agent${teamAgents.length > 1 ? "s" : ""}`;
-    paint(r, 1, totalCols, headBg);
-    th.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(teamText) } };
-    th.alignment = { vertical: "middle", indent: 1 };
-    th.border = { left: side(base, "thick"), top: side(P.line), bottom: side(base, "medium") };
-    ws.getRow(r).height = 22; r++;
-    teamAgents.forEach(agent => {
-      const nameCell = ws.getCell(r, 1);
-      nameCell.value = agent.name + (agent.role === "manager" ? "  ★" : "");
-      nameCell.fill = fill(rowBg); nameCell.border = box(P.line);
-      nameCell.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(P.text) } };
-      nameCell.alignment = { vertical: "middle", indent: 1 };
-      for (let d = 1; d <= daysInMonth; d++) {
-        const k = keyOf(d), c = ws.getCell(r, d + 1), we = isWE(d), fer = !!feries[k];
-        const leave = (leaves[agent.id] || {})[k], pres = (leaves[agent.id] || {})[k + "__presence"];
-        c.border = box(P.line); c.alignment = { horizontal: "center", vertical: "middle" };
-        c.fill = fill(we ? wkBg : fer ? P.amberBg : rowBg);
-        c.font = { name: "Calibri", size: 9, bold: true, color: { argb: argb(P.text) } };
-        if (we) continue;
-        if (fer) {
-          const rtt = leave && /rtt/i.test((leave.code || "") + (leave.label || ""));
-          c.value = rtt ? (isHalfDay(leave) ? "½RTT" : "RTT") : "JF";
-          c.font = { name: "Calibri", size: 9, bold: true, color: { argb: argb(P.amber) } };
-          c.border = { top: side(P.amber, "dashed"), left: side(P.amber, "dashed"), bottom: side(P.amber, "dashed"), right: side(P.amber, "dashed") };
-          continue;
-        }
-        const e = leave || pres;
-        if (e) {
-          const col = e.color || "#64748b", pending = e.status === "pending";
-          c.value = leaveAbbr(e.label || e.code);
-          if (pending) { c.fill = fill(mixHex(col, rowBg, 0.72)); c.font = { name: "Calibri", size: 9, bold: true, italic: true, color: { argb: argb(mixHex(col, P.teamTextMix, P.teamTextT)) } }; }
-          else { c.fill = fill(col); c.font = { name: "Calibri", size: 9, bold: true, color: { argb: "FFFFFFFF" } }; }
-        }
-      }
-      ws.getRow(r).height = 20; r++;
-    });
-    ws.getRow(r).height = 6; paint(r, 1, totalCols, P.bg); r++;
-  });
-  // marge basse
-  paint(r, 1, totalCols, P.bg);
-
-  // ───── Feuille 2 : Astreintes ─────
-  const wa = wb.addWorksheet(`Astreintes ${XL_MONTHS[month].slice(0, 4)} ${year}`, { views: [{ state: "frozen", xSplit: 1, ySplit: 5, showGridLines: false }], pageSetup: { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
-  wa.getColumn(1).width = 34;
-  for (let d = 1; d <= daysInMonth; d++) wa.getColumn(d + 1).width = 8.5;
-  const paintA = (rowNo, from, to, hex) => { for (let c = from; c <= to; c++) wa.getCell(rowNo, c).fill = fill(hex); };
-  wa.mergeCells(1, 1, 1, totalCols); wa.mergeCells(2, 1, 2, totalCols);
-  [1, 2, 3].forEach(n => paintA(n, 1, totalCols, P.bg));
-  const a1 = wa.getCell(1, 1); a1.value = `Astreintes — ${monthTitle}`; a1.font = t1.font; a1.alignment = t1.alignment;
-  const a2 = wa.getCell(2, 1); a2.value = t2.value; a2.font = t2.font; a2.alignment = t2.alignment;
-  wa.getRow(1).height = 30; wa.getRow(3).height = 6;
-  wa.mergeCells(4, 1, 5, 1);
-  const ahA = wa.getCell(4, 1); ahA.value = "ÉQUIPE / LIGNE"; ahA.fill = fill(P.head); ahA.border = box(P.line); ahA.font = hA.font; ahA.alignment = hA.alignment;
-  wa.getCell(5, 1).fill = fill(P.head);
-  for (let d = 1; d <= daysInMonth; d++) {
-    const we = isWE(d), fer = !!feries[keyOf(d)], fri = dow(d) === 5 && !fer;
-    const bgc = fer ? P.amberBg : we ? P.wkHead : P.head, fc = fer ? P.amber : fri ? P.amber : we ? P.muted : P.text;
-    const c1 = wa.getCell(4, d + 1), c2 = wa.getCell(5, d + 1);
-    c1.value = XL_DAYS[dow(d)]; c2.value = d;
-    [c1, c2].forEach(c => { c.fill = fill(bgc); c.border = box(P.line); c.alignment = { horizontal: "center", vertical: "middle" }; });
-    c1.font = { name: "Calibri", size: 9, bold: true, color: { argb: argb(fc) } };
-    c2.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(fc) } };
-  }
-  let ar = 6;
-  const writeRow = (label, teamName, pickDay, entryKey) => {
-    const pal = teamPalette(teamName), base = pal.accent;
-    const rowBg = mixHex(base, P.rowMix, 0.90), wkBg = mixHex(base, P.wkMix, 0.87);
-    const lc = wa.getCell(ar, 1); lc.value = label; lc.fill = fill(rowBg); lc.border = box(P.line);
-    lc.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(P.text) } }; lc.alignment = { vertical: "middle", indent: 1 };
-    for (let d = 1; d <= daysInMonth; d++) {
-      const k = keyOf(d), c = wa.getCell(ar, d + 1), we = isWE(d), fer = !!feries[k];
-      c.border = box(P.line); c.alignment = { horizontal: "center", vertical: "middle", shrinkToFit: true };
-      c.fill = fill(we ? wkBg : fer ? P.amberBg : rowBg);
-      if (we || fer || !pickDay(d)) { if (fer && !we) { c.value = "JF"; c.font = { name: "Calibri", size: 9, bold: true, color: { argb: argb(P.amber) } }; } continue; }
-      const entry = astreintes[entryKey(k)];
-      if (entry && entry.agent_id) {
-        c.value = firstName(agentsById[entry.agent_id]) || "?";
-        c.fill = fill(base);
-        c.font = { name: "Calibri", size: 9, bold: true, color: { argb: "FFFFFFFF" } };
-      }
-    }
-    wa.getRow(ar).height = 22; ar++;
+  // Contexte d'un mois
+  const monthCtx = month => {
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const dow = d => new Date(year, month, d).getDay();
+    return { month, daysInMonth, totalCols: daysInMonth + 1, dow, isWE: d => dow(d) === 0 || dow(d) === 6, keyOf: d => `${year}-${pad(month + 1)}-${pad(d)}`,
+      todayDay: now.getFullYear() === year && now.getMonth() === month ? now.getDate() : null };
   };
-  astreinteTeams.forEach(t => {
-    const pal = teamPalette(t.name), base = pal.accent, headBg = mixHex(base, P.rowMix, 0.72), teamText = mixHex(base, P.teamTextMix, P.teamTextT);
-    wa.mergeCells(ar, 1, ar, totalCols);
-    const h = wa.getCell(ar, 1); h.value = `${String(t.name).toUpperCase()}  ·  Astreinte vendredi`;
-    paintA(ar, 1, totalCols, headBg);
-    h.font = { name: "Calibri", size: 11, bold: true, color: { argb: argb(teamText) } }; h.alignment = { vertical: "middle", indent: 1 };
-    h.border = { left: side(base, "thick"), top: side(P.line), bottom: side(base, "medium") };
-    wa.getRow(ar).height = 22; ar++;
-    writeRow("Agent d'astreinte", t.name, d => dow(d) === 5, k => `${t.key}|astreinte|${k}`);
-    if (t.name === kybTeam) {
-      wa.mergeCells(ar, 1, ar, totalCols);
-      const hk = wa.getCell(ar, 1); hk.value = `${String(t.name).toUpperCase()}  ·  Traitement des mails KYB/KYC`;
-      paintA(ar, 1, totalCols, headBg);
-      hk.font = h.font; hk.alignment = h.alignment; hk.border = h.border;
-      wa.getRow(ar).height = 22; ar++;
-      writeRow("Mails KYB/KYC (par semaine)", t.name, d => !isWE(d), k => `${kybTeam}|${kybRow}|${k}`);
+  const sheetOpts = () => ({ views: [{ state: "frozen", xSplit: 1, ySplit: 5, showGridLines: false }], pageSetup: { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
+  const header = (sh, M, title, labelA, dayWidth) => {
+    const { totalCols, daysInMonth } = M;
+    sh.getColumn(1).width = 32;
+    for (let d = 1; d <= daysInMonth; d++) sh.getColumn(d + 1).width = dayWidth;
+    const paint = (rowNo, hex) => { for (let c = 1; c <= totalCols; c++) sh.getCell(rowNo, c).fill = fill(hex); };
+    sh.mergeCells(1, 1, 1, totalCols); sh.mergeCells(2, 1, 2, totalCols);
+    [1, 2, 3].forEach(n => paint(n, P.bg));
+    const t1 = sh.getCell(1, 1); t1.value = title; t1.font = font(18, true, P.title); t1.alignment = { vertical: "middle", indent: 1 };
+    const t2 = sh.getCell(2, 1); t2.value = stamp; t2.font = font(10, false, P.muted, { italic: true }); t2.alignment = { indent: 1 };
+    sh.getRow(1).height = 30; sh.getRow(2).height = 18; sh.getRow(3).height = 6;
+    sh.mergeCells(4, 1, 5, 1);
+    const hA = sh.getCell(4, 1); hA.value = labelA; hA.fill = fill(P.head); hA.border = box(P.line); hA.font = font(10, true, P.muted); hA.alignment = { vertical: "middle", indent: 1 };
+    sh.getCell(5, 1).fill = fill(P.head);
+    for (let d = 1; d <= daysInMonth; d++) {
+      const we = M.isWE(d), fer = !!feries[M.keyOf(d)], isTd = d === M.todayDay, fri = M.dow(d) === 5 && !fer;
+      const bgc = isTd ? P.accent : fer ? P.amberBg : we ? P.wkHead : P.head;
+      const fc = isTd ? "#ffffff" : fer ? P.amber : we ? P.muted : (labelA !== "AGENT" && fri) ? P.amber : P.text;
+      const c1 = sh.getCell(4, d + 1), c2 = sh.getCell(5, d + 1);
+      c1.value = XL_DAYS[M.dow(d)]; c2.value = d;
+      [c1, c2].forEach(c => { c.fill = fill(bgc); c.border = box(P.line); c.alignment = { horizontal: "center", vertical: "middle" }; });
+      c1.font = font(9, true, fc); c2.font = font(11, true, fc);
     }
-    wa.getRow(ar).height = 6; paintA(ar, 1, totalCols, P.bg); ar++;
+    sh.getRow(4).height = 16; sh.getRow(5).height = 20;
+    return paint;
+  };
+  const teamColors = name => {
+    const base = teamPalette(name).accent;
+    return { base, rowBg: mixHex(base, P.rowMix, 0.90), wkBg: mixHex(base, P.wkMix, 0.87), headBg: mixHex(base, P.rowMix, 0.72), text: mixHex(base, P.teamTextMix, P.teamTextT) };
+  };
+  const teamBand = (sh, r, M, label, tc) => {
+    sh.mergeCells(r, 1, r, M.totalCols);
+    for (let c = 1; c <= M.totalCols; c++) sh.getCell(r, c).fill = fill(tc.headBg);
+    const th = sh.getCell(r, 1); th.value = label; th.font = font(11, true, tc.text); th.alignment = { vertical: "middle", indent: 1 };
+    th.border = { left: side(tc.base, "thick"), top: side(P.line), bottom: side(tc.base, "medium") };
+    sh.getRow(r).height = 22;
+  };
+
+  // ───── Feuilles « Planning » (une par mois) ─────
+  for (let month = 0; month < 12; month++) {
+    const M = monthCtx(month);
+    const ws = wb.addWorksheet(`Planning ${XL_MONTHS_SHORT[month]}`, { ...sheetOpts(), properties: { tabColor: { argb: argb(P.accent) } } });
+    const paint = header(ws, M, `Planning — ${XL_MONTHS[month]} ${year}`, "AGENT", 5.3);
+    let r = 6;
+    groups.forEach(([teamName, teamAgents]) => {
+      const tc = teamColors(teamName);
+      teamBand(ws, r, M, `${String(teamName).toUpperCase()}  ·  ${teamAgents.length} agent${teamAgents.length > 1 ? "s" : ""}`, tc); r++;
+      teamAgents.forEach(agent => {
+        const nameCell = ws.getCell(r, 1);
+        nameCell.value = agent.name + (agent.role === "manager" ? "  ★" : "");
+        nameCell.fill = fill(tc.rowBg); nameCell.border = box(P.line); nameCell.font = font(11, true, P.text); nameCell.alignment = { vertical: "middle", indent: 1 };
+        for (let d = 1; d <= M.daysInMonth; d++) {
+          const k = M.keyOf(d), c = ws.getCell(r, d + 1), we = M.isWE(d), fer = !!feries[k];
+          const leave = (leaves[agent.id] || {})[k], pres = (leaves[agent.id] || {})[k + "__presence"];
+          c.border = box(P.line); c.alignment = { horizontal: "center", vertical: "middle" };
+          c.fill = fill(we ? tc.wkBg : fer ? P.amberBg : tc.rowBg); c.font = font(9, true, P.text);
+          if (we) continue;
+          if (fer) {
+            const rtt = leave && /rtt/i.test((leave.code || "") + (leave.label || ""));
+            c.value = rtt ? (isHalfDay(leave) ? "½RTT" : "RTT") : "JF";
+            c.font = font(9, true, P.amber);
+            c.border = { top: side(P.amber, "dashed"), left: side(P.amber, "dashed"), bottom: side(P.amber, "dashed"), right: side(P.amber, "dashed") };
+            continue;
+          }
+          const e = leave || pres;
+          if (e) {
+            const col = e.color || "#64748b";
+            c.value = leaveAbbr(e.label || e.code);
+            if (e.status === "pending") { c.fill = fill(mixHex(col, tc.rowBg, 0.72)); c.font = font(9, true, mixHex(col, P.teamTextMix, P.teamTextT), { italic: true }); }
+            else { c.fill = fill(col); c.font = font(9, true, "#ffffff"); }
+          }
+        }
+        ws.getRow(r).height = 20; r++;
+      });
+      ws.getRow(r).height = 6; paint(r, P.bg); r++;
+    });
+    paint(r, P.bg);
+  }
+
+  // ───── Feuilles « Astreintes » (une par mois) ─────
+  for (let month = 0; month < 12; month++) {
+    const M = monthCtx(month);
+    const wa = wb.addWorksheet(`Astreintes ${XL_MONTHS_SHORT[month]}`, { ...sheetOpts(), properties: { tabColor: { argb: argb(P.amber) } } });
+    const paintA = header(wa, M, `Astreintes — ${XL_MONTHS[month]} ${year}`, "ÉQUIPE / LIGNE", 8.5);
+    let ar = 6;
+    const writeRow = (label, teamName, pickDay, entryKey) => {
+      const tc = teamColors(teamName);
+      const lc = wa.getCell(ar, 1); lc.value = label; lc.fill = fill(tc.rowBg); lc.border = box(P.line); lc.font = font(11, true, P.text); lc.alignment = { vertical: "middle", indent: 1 };
+      for (let d = 1; d <= M.daysInMonth; d++) {
+        const k = M.keyOf(d), c = wa.getCell(ar, d + 1), we = M.isWE(d), fer = !!feries[k];
+        c.border = box(P.line); c.alignment = { horizontal: "center", vertical: "middle", shrinkToFit: true };
+        c.fill = fill(we ? tc.wkBg : fer ? P.amberBg : tc.rowBg);
+        if (we) continue;
+        if (fer) { c.value = "JF"; c.font = font(9, true, P.amber); continue; }
+        if (!pickDay(d)) continue;
+        const entry = astreintes[entryKey(k)];
+        if (entry && entry.agent_id) { c.value = firstName(agentsById[entry.agent_id]) || "?"; c.fill = fill(tc.base); c.font = font(9, true, "#ffffff"); }
+      }
+      wa.getRow(ar).height = 22; ar++;
+    };
+    astreinteTeams.forEach(t => {
+      const tc = teamColors(t.name);
+      teamBand(wa, ar, M, `${String(t.name).toUpperCase()}  ·  Astreinte vendredi`, tc); ar++;
+      writeRow("Agent d'astreinte", t.name, d => M.dow(d) === 5, k => `${t.key}|astreinte|${k}`);
+      if (t.name === kybTeam) {
+        teamBand(wa, ar, M, `${String(t.name).toUpperCase()}  ·  Traitement des mails KYB/KYC`, tc); ar++;
+        writeRow("Mails KYB/KYC (par semaine)", t.name, () => true, k => `${kybTeam}|${kybRow}|${k}`);
+      }
+      wa.getRow(ar).height = 6; paintA(ar, P.bg); ar++;
+    });
+  }
+
+  // ───── Feuille « Bilan annuel » ─────
+  const FAMILIES = [
+    { name: "Congés payés", re: /(^|[^a-z])(cp|cong[ée] pay)/i, not: /veille/i, fb: "#DB6B97" },
+    { name: "RTT", re: /rtt/i, fb: "#eab308" },
+    { name: "Ponts", re: /pont/i, fb: "#8b4513" },
+    { name: "Absences", re: /abs/i, fb: "#ef4444" },
+    { name: "Veille de CP", re: /veille.*cp|veille_de_cp/i, fb: "#8b5cf6" },
+    { name: "Veille de férié", re: /veille.*f[ée]ri/i, fb: "#f97316" },
+  ];
+  const famOf = e => {
+    const txt = `${e.label || ""} ${e.code || ""}`;
+    if (FAMILIES[4].re.test(txt)) return 4;
+    if (FAMILIES[5].re.test(txt)) return 5;
+    const i = FAMILIES.findIndex((f, idx) => idx < 4 && f.re.test(txt) && !(f.not && f.not.test(txt)));
+    return i;
+  };
+  const famColor = i => { const f = FAMILIES[i]; const lt = (leaveTypes || []).find(t => t && t.color && f.re.test(`${t.label || ""} ${t.code || ""}`) && !(f.not && f.not.test(`${t.label || ""}`)) ); return (lt && lt.color) || f.fb; };
+  const wbil = wb.addWorksheet("Bilan annuel", { views: [{ state: "frozen", xSplit: 1, ySplit: 4, showGridLines: false }], properties: { tabColor: { argb: argb("#10b981") } }, pageSetup: { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
+  const ncol = FAMILIES.length + 2;
+  wbil.getColumn(1).width = 32; for (let c = 2; c <= ncol; c++) wbil.getColumn(c).width = 15;
+  wbil.mergeCells(1, 1, 1, ncol); wbil.mergeCells(2, 1, 2, ncol);
+  for (let rr = 1; rr <= 3; rr++) for (let c = 1; c <= ncol; c++) wbil.getCell(rr, c).fill = fill(P.bg);
+  const b1 = wbil.getCell(1, 1); b1.value = `Bilan des congés — ${year}`; b1.font = font(18, true, P.title); b1.alignment = { vertical: "middle", indent: 1 }; wbil.getRow(1).height = 30;
+  const b2 = wbil.getCell(2, 1); b2.value = `${stamp}  ·  jours ouvrés, demi-journées comptées 0,5`; b2.font = font(10, false, P.muted, { italic: true }); b2.alignment = { indent: 1 };
+  const bh = wbil.getCell(4, 1); bh.value = "AGENT"; bh.fill = fill(P.head); bh.border = box(P.line); bh.font = font(10, true, P.muted); bh.alignment = { vertical: "middle", indent: 1 };
+  FAMILIES.forEach((f, i) => { const c = wbil.getCell(4, i + 2); c.value = f.name; c.fill = fill(famColor(i)); c.border = box(P.line); c.font = font(10, true, "#ffffff"); c.alignment = { horizontal: "center", vertical: "middle", wrapText: true }; });
+  const tcell = wbil.getCell(4, ncol); tcell.value = "Total"; tcell.fill = fill(P.head); tcell.border = box(P.line); tcell.font = font(10, true, P.text); tcell.alignment = { horizontal: "center", vertical: "middle" };
+  wbil.getRow(4).height = 30;
+  let br = 5;
+  groups.forEach(([teamName, teamAgents]) => {
+    const tc = teamColors(teamName);
+    wbil.mergeCells(br, 1, br, ncol);
+    for (let c = 1; c <= ncol; c++) wbil.getCell(br, c).fill = fill(tc.headBg);
+    const th = wbil.getCell(br, 1); th.value = String(teamName).toUpperCase(); th.font = font(11, true, tc.text); th.alignment = { vertical: "middle", indent: 1 };
+    th.border = { left: side(tc.base, "thick"), top: side(P.line), bottom: side(tc.base, "medium") }; wbil.getRow(br).height = 22; br++;
+    teamAgents.forEach(agent => {
+      const counts = FAMILIES.map(() => 0);
+      Object.entries(leaves[agent.id] || {}).forEach(([k, e]) => {
+        if (k.indexOf("__presence") !== -1 || k.slice(0, 4) !== String(year)) return;
+        const [yy, mm, dd] = k.split("-").map(Number); const wd = new Date(yy, mm - 1, dd).getDay();
+        if (wd === 0 || wd === 6) return;
+        const i = famOf(e); if (i < 0) return;
+        counts[i] += isHalfDay(e) ? 0.5 : 1;
+      });
+      const nc = wbil.getCell(br, 1); nc.value = agent.name; nc.fill = fill(tc.rowBg); nc.border = box(P.line); nc.font = font(11, true, P.text); nc.alignment = { vertical: "middle", indent: 1 };
+      counts.forEach((v, i) => { const c = wbil.getCell(br, i + 2); c.value = v; c.numFmt = "0.0"; c.fill = fill(v > 0 ? mixHex(famColor(i), tc.rowBg, 0.78) : tc.rowBg); c.border = box(P.line); c.font = font(11, v > 0, v > 0 ? P.text : P.muted); c.alignment = { horizontal: "center", vertical: "middle" }; });
+      const tot = wbil.getCell(br, ncol); tot.value = { formula: `SUM(B${br}:${String.fromCharCode(64 + ncol - 1)}${br})`, result: counts.reduce((a, b) => a + b, 0) }; tot.numFmt = "0.0"; tot.fill = fill(P.head); tot.border = box(P.line); tot.font = font(11, true, P.text); tot.alignment = { horizontal: "center", vertical: "middle" };
+      wbil.getRow(br).height = 20; br++;
+    });
+    wbil.getRow(br).height = 6; for (let c = 1; c <= ncol; c++) wbil.getCell(br, c).fill = fill(P.bg); br++;
   });
 
-  // ───── Feuille 3 : Légende ─────
+  // ───── Feuille « Légende » ─────
   const wl = wb.addWorksheet("Légende", { views: [{ showGridLines: false }] });
   wl.getColumn(1).width = 12; wl.getColumn(2).width = 34; wl.getColumn(3).width = 18;
   wl.mergeCells(1, 1, 1, 3);
@@ -996,9 +1041,9 @@ function buildPlanningWorkbook(ExcelJS, ctx) {
   (leaveTypes || []).forEach(t => { if (t && t.color) legendRow(t.color, leaveAbbr(t.label || t.code), t.label || t.code); });
   legendRow(P.amberBg, "JF", "Jour férié", false);
   legendRow(P.wkMix, "", "Week-end", false);
-  const pendingNote = wl.getCell(lr + 1, 1); wl.mergeCells(lr + 1, 1, lr + 1, 3);
-  pendingNote.value = "Les congés en attente de validation sont affichés en couleur claire et en italique.";
-  pendingNote.font = { name: "Calibri", size: 10, italic: true }; pendingNote.alignment = { wrapText: true, vertical: "top" }; wl.getRow(lr + 1).height = 30;
+  wl.mergeCells(lr + 1, 1, lr + 1, 3);
+  const note = wl.getCell(lr + 1, 1); note.value = "Les congés en attente de validation sont affichés en couleur claire et en italique.";
+  note.font = { name: "Calibri", size: 10, italic: true }; note.alignment = { wrapText: true, vertical: "top" }; wl.getRow(lr + 1).height = 30;
   return wb;
 }
 
@@ -3388,24 +3433,31 @@ function PlanningApp({ currentUser, onLogout }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [agents, allTeams, astreinteTeams]);
-  // ── Export Excel : version de secours du planning du mois affiché ──
+  // ── Export Excel : version de secours de toute l'année (Manager et Admin uniquement) ──
   const [exporting, setExporting] = useState(false);
   async function handleExportExcel() {
-    if (exporting) return;
+    if (exporting || !isManager) return;
     setExporting(true);
     try {
       let mod;
       try { mod = await import("exceljs"); } catch { showNotif("Module « exceljs » manquant : lancez « npm install exceljs »", "error"); return; }
       const ExcelJS = mod.default || mod;
+      // Congés des 12 mois de l'année affichée
+      const months = await Promise.all(Array.from({ length: 12 }, (_, m) => apiFetch(`/leaves?month=${year}-${String(m + 1).padStart(2, "0")}`, token).catch(() => [])));
+      const yearLeaves = {};
+      months.forEach(data => {
+        const map = leavesMapFromApi(data);
+        Object.keys(map).forEach(id => { yearLeaves[id] = { ...(yearLeaves[id] || {}), ...map[id] }; });
+      });
       const agentsById = {}; agents.forEach(a => { agentsById[a.id] = a; });
       const wb = buildPlanningWorkbook(ExcelJS, {
-        year, month, groups: getAgentsByTeam(true), leaves, feries: getFeries(year),
+        year, groups: getAgentsByTeam(true), leaves: yearLeaves, feries: getFeries(year),
         theme: document.documentElement.dataset.theme || "dark",
         astreinteTeams: astreinteTeams.map(t => ({ key: t.key, name: t.name })), astreintes, agentsById, leaveTypes,
         kybTeam: KYB_TEAM, kybRow: KYB_ROW, teamPalette, leaveAbbr, isHalfDay, mixHex,
       });
-      await downloadPlanningWorkbook(wb, `Planning_${year}-${String(month + 1).padStart(2, "0")}.xlsx`);
-      showNotif("Export Excel prêt ✅");
+      await downloadPlanningWorkbook(wb, `Planning_${year}.xlsx`);
+      showNotif(`Export Excel ${year} prêt ✅`);
     } catch (e) { console.error("Export Excel:", e); showNotif("Échec de l'export Excel", "error"); }
     finally { setExporting(false); }
   }
@@ -4101,11 +4153,11 @@ function PlanningApp({ currentUser, onLogout }) {
           height: 56, position: "sticky", top: 0, zIndex: 30,
           boxShadow: "0 1px 0 rgba(var(--ink),0.03), 0 4px 24px rgba(0,0,0,0.25)",
         }}>
-          <button type="button" onClick={handleExportExcel} disabled={exporting} title="Exporter le planning du mois en Excel (version de secours)"
+          {isManager && <button type="button" onClick={handleExportExcel} disabled={exporting} title={`Exporter toute l'année ${year} en Excel (version de secours)`}
             style={{ order: 2, marginLeft: 8, height: 36, padding: "0 14px", display: "inline-flex", alignItems: "center", gap: 7, borderRadius: 99, border: "1px solid rgba(var(--ink),0.28)", background: "rgba(var(--ink),0.05)", color: "inherit", cursor: exporting ? "wait" : "pointer", fontSize: 12, fontWeight: 600, whiteSpace: "nowrap", opacity: exporting ? 0.6 : 1 }}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16" /></svg>
             {exporting ? "Export…" : "Excel"}
-          </button>
+          </button>}
           <ThemeToggle />
           {/* View title + icon */}
           <div style={{ display:"flex", alignItems:"center", gap:10, flex:1 }}>
