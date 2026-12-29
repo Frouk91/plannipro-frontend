@@ -1187,7 +1187,7 @@ function LoginPage({ onLogin }) {
             <div style={{ marginBottom: "22px" }}>
               <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "11px", fontWeight: "600", color: "rgba(165,180,252,0.8)", marginBottom: "8px", letterSpacing: "1.5px", textTransform: "uppercase", fontFamily: "'Space Grotesk', sans-serif" }}><span style={{ width: 3, height: 12, background: "linear-gradient(180deg,#6366f1,#06b6d4)", borderRadius: 2, display: "inline-block" }} />Identifiant</label>
               <div style={{ position: "relative" }}>
-                <span style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)", fontSize: "16px", zIndex: 5 }}>✉️</span>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ position: "absolute", left: "17px", top: "50%", transform: "translateY(-50%)", color: "rgba(165,180,252,0.75)", pointerEvents: "none", zIndex: 5 }}><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c.8-3.8 3.8-5.5 7.5-5.5s6.7 1.7 7.5 5.5" /></svg>
                 <input
                   id="email"
                   name="email"
@@ -1195,7 +1195,7 @@ function LoginPage({ onLogin }) {
                   value={email}
                   onChange={e => { setEmail(e.target.value); setError(""); }}
                   onKeyDown={e => e.key === "Enter" && handleLogin()}
-                  placeholder="vous@quadient.com"
+                  placeholder="Votre ID"
                   style={{ width: "100%", padding: "15px 16px 15px 48px", borderRadius: "14px", border: "1.5px solid rgba(99,102,241,0.2)", background: "rgba(15,23,42,0.6)", fontSize: "14px", color: "#f1f5f9", transition: "all 0.3s", boxSizing: "border-box", fontFamily: "'Outfit', sans-serif" }}
                   onFocus={e => { e.target.style.border = "1.5px solid #6366f1"; e.target.style.background = "rgba(30,41,59,0.8)"; e.target.style.boxShadow = "0 0 0 3px rgba(99,102,241,0.15)"; }}
                   onBlur={e => { e.target.style.border = "1.5px solid rgba(148,163,184,0.15)"; e.target.style.background = "rgba(30,41,59,0.5)"; e.target.style.boxShadow = "none"; }}
@@ -1207,7 +1207,7 @@ function LoginPage({ onLogin }) {
             <div style={{ marginBottom: "28px" }}>
               <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "11px", fontWeight: "600", color: "rgba(165,180,252,0.8)", marginBottom: "8px", letterSpacing: "1.5px", textTransform: "uppercase", fontFamily: "'Space Grotesk', sans-serif" }}><span style={{ width: 3, height: 12, background: "linear-gradient(180deg,#6366f1,#06b6d4)", borderRadius: 2, display: "inline-block" }} />Mot de passe</label>
               <div style={{ position: "relative" }}>
-                <span style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)", fontSize: "16px" }}>🔐</span>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ position: "absolute", left: "17px", top: "50%", transform: "translateY(-50%)", color: "rgba(165,180,252,0.75)", pointerEvents: "none", zIndex: 5 }}><rect x="4.5" y="10.5" width="15" height="10.5" rx="3" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /><path d="M12 14.7v2.1" /></svg>
                 <input
                   id="password"
                   name="password"
