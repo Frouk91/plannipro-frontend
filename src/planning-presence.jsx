@@ -3172,6 +3172,24 @@ function PlanningApp({ currentUser, onLogout }) {
     setRotationMsg(done ? `${done} jour${done > 1 ? "s" : ""} planifié${done > 1 ? "s" : ""}${replaced ? ` dont ${replaced} remplacement${replaced > 1 ? "s" : ""} (absence)` : ""}` : "Rien à planifier ce mois-ci");
     setTimeout(() => setRotationMsg(""), 5000);
   };
+  // À la connexion : ouverture sur l'onglet de l'équipe de l'agent (Quadient, Serensia…) ; l'Encadrement et les équipes inconnues restent sur « Tous »
+  const defaultTabApplied = useRef(false), defaultAstreinteTabApplied = useRef(false);
+  useEffect(() => {
+    const me = agents.find(a => String(a.id) === String(currentUser.id));
+    const team = me && me.team;
+    if (!team) return;
+    const noDefault = ["encadrement", "manager", "admin", "tous"].includes(nameKey(team));
+    if (!defaultTabApplied.current && allTeams.length > 1) {
+      defaultTabApplied.current = true;
+      if (!noDefault && allTeams.includes(team)) setFilterTeam(team);
+    }
+    if (!defaultAstreinteTabApplied.current && astreinteTeams.length > 0) {
+      defaultAstreinteTabApplied.current = true;
+      const t = astreinteTeams.find(x => nameKey(x.name) === nameKey(team));
+      if (!noDefault && t) setAstreinteFilter(t.key);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [agents, allTeams, astreinteTeams]);
   const astreinteRowStyle = name => {
     const p = teamPalette(name);
     return { color: p.accent, bg: p.row, border: mixVar(p.accent, "var(--t2a2a2e)", 0.35), textColor: p.text, header: p.header, headerBorder: p.accent };
