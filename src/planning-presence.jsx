@@ -3356,8 +3356,46 @@ function PlanningApp({ currentUser, onLogout }) {
   const currentLT = leaveTypes.find(t => t.id === selectedLTId) || leaveTypes[0];
   const validationBadge = isManager ? pendingRequests.length : myRequests.filter(r => r.status === "pending" || (r.status === "rejected" && !seenRejected.includes(r.id))).length;
 
+  // Onglet du navigateur : nombre de demandes en attente dans le titre et en pastille sur l'icône
   useEffect(() => {
-    document.title = validationBadge > 0 ? `🔴 Mon Planning` : "Mon Planning";
+    document.title = validationBadge > 0 ? `(${validationBadge}) Mon Planning` : "Mon Planning";
+    if (validationBadge <= 0) return;
+    let link = document.querySelector("link[rel~='icon']");
+    const created = !link;
+    if (created) { link = document.createElement("link"); link.rel = "icon"; document.head.appendChild(link); }
+    const original = link.getAttribute("href");
+    const originalType = link.getAttribute("type");
+    let cancelled = false;
+    const draw = img => {
+      if (cancelled) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 64;
+      const ctx = canvas.getContext("2d");
+      if (img) ctx.drawImage(img, 0, 0, 64, 64);
+      else { ctx.fillStyle = "#6366f1"; ctx.fillRect(4, 4, 56, 56); }
+      const label = validationBadge > 99 ? "99+" : String(validationBadge);
+      const size = label.length > 2 ? 26 : 34; // taille du texte selon le nombre de chiffres
+      ctx.font = `bold ${size}px Arial, sans-serif`;
+      const w = Math.min(64, Math.max(40, ctx.measureText(label).width + 14)), h = 40, x = 64 - w, y = 24, r = h / 2;
+      ctx.fillStyle = "#dc2626";
+      ctx.beginPath();
+      ctx.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5);
+      ctx.arc(x + w - r, y + r, r, Math.PI * 1.5, Math.PI / 2);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(label, x + w / 2, y + h / 2 + 2);
+      try { link.type = "image/png"; link.href = canvas.toDataURL("image/png"); } catch { }
+    };
+    const img = new Image();
+    img.onload = () => draw(img);
+    img.onerror = () => draw(null);
+    img.src = original || "/favicon.ico";
+    return () => {
+      cancelled = true;
+      if (created) { link.remove(); return; }
+      if (original) link.setAttribute("href", original); else link.removeAttribute("href");
+      if (originalType) link.setAttribute("type", originalType); else link.removeAttribute("type");
+    };
   }, [validationBadge]);
 
   const weekDays = getWeekDays(weekAnchor.getFullYear(), weekAnchor.getMonth(), weekAnchor.getDate());
