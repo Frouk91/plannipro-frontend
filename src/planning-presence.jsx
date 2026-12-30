@@ -677,6 +677,81 @@ if (typeof document !== "undefined") {
   document.head.appendChild(icon);
 }
 
+// ─── VUE « AUJOURD'HUI » : résumé du jour ───
+function TodayView({ today, year, onShowCurrentYear, groups, leaves, feries, astreinteTeams, astreintes, agentsById, kybTeam, kybRow, pendingCount, onOpenValidations }) {
+  const key = d => dateKey(d.getFullYear(), d.getMonth(), d.getDate());
+  const isOff = d => isWeekend(d.getFullYear(), d.getMonth(), d.getDate()) || !!feries[key(d)];
+  const k = key(today);
+  const box = { background: "rgba(var(--ink),0.03)", border: "1px solid rgba(var(--ink),0.08)", borderRadius: 14, padding: "16px 18px" };
+  const title = { fontSize: 13, fontWeight: 800, color: "var(--tf1f5f9)", marginBottom: 10 };
+  const muted = { fontSize: 12, color: "var(--t9aa6bd)" };
+  if (year !== today.getFullYear()) return (
+    <div style={{ padding: 24 }}><div style={box}>
+      <div style={muted}>Le planning affiche l’année {year}.</div>
+      <button onClick={onShowCurrentYear} style={{ marginTop: 10, cursor: "pointer" }}>Revenir à {today.getFullYear()}</button>
+    </div></div>
+  );
+  const leaveOn = (agent, dayKey) => {
+    const l = leaves[agent.id]?.[dayKey];
+    return l && !isPresenceCode(l.code, l.label) ? l : null;
+  };
+  const isRemote = l => /t[ée]l[ée]travail/i.test(`${l.code || ""} ${l.label || ""}`);
+  const isFullAbsence = l => !!l && l.status !== "pending" && !isRemote(l) && !isHalfDay(l);
+  let next = null;
+  for (let i = 1; i <= 10 && !next; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    if (!isOff(d) && d.getFullYear() === year) next = d;
+  }
+  const friday = new Date(today.getFullYear(), today.getMonth(), today.getDate() + ((5 - today.getDay() + 7) % 7));
+  const nameOf = entry => (entry && entry.agent_id && agentsById[entry.agent_id]?.name) || "Non attribué";
+  const everyone = groups.flatMap(([, list]) => list);
+  const returning = !next || isOff(today) ? [] : everyone.filter(a => isFullAbsence(leaveOn(a, k)) && !isFullAbsence(leaveOn(a, key(next))));
+  const dayText = d => d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  return (
+    <div style={{ padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ fontSize: 18, fontWeight: 800, color: "var(--tf1f5f9)" }}>{dayText(today)}</div>
+      {isOff(today) && <div style={box}><div style={muted}>Jour non travaillé ({feries[k] ? "férié" : "week-end"}).</div></div>}
+      {!isOff(today) && (
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 16 }}>
+          {groups.map(([team, list]) => {
+            const rows = list.map(a => ({ a, l: leaveOn(a, k) })).filter(x => x.l);
+            const present = list.length - rows.filter(x => isFullAbsence(x.l)).length;
+            return (
+              <div key={team} style={box}>
+                <div style={title}>{team} · {present} / {list.length} au travail</div>
+                {rows.length === 0 && <div style={muted}>Aucune absence</div>}
+                {rows.map(({ a, l }) => (
+                  <div key={a.id} style={{ display: "flex", justifyContent: "space-between", gap: 8, padding: "3px 0" }}>
+                    <span style={muted}>{a.name}</span>
+                    <span style={{ ...muted, fontWeight: 700, borderLeft: `3px solid ${l.color || "#64748b"}`, paddingLeft: 6 }}>
+                      {leaveAbbr(l.label || l.code)}{l.status === "pending" ? " (en attente)" : ""}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <div style={box}>
+        <div style={title}>Astreintes</div>
+        {friday.getFullYear() === year && !feries[key(friday)] && astreinteTeams.map(t => (
+          <div key={t.key} style={muted}>{t.name}, {dayText(friday)} : <b>{nameOf(astreintes[`${t.key}|astreinte|${key(friday)}`])}</b></div>
+        ))}
+        {!isOff(today) && <div style={muted}>Mails KYB/KYC aujourd’hui : <b>{nameOf(astreintes[`${kybTeam}|${kybRow}|${k}`])}</b></div>}
+      </div>
+      {returning.length > 0 && (
+        <div style={box}><div style={title}>De retour {dayText(next)}</div><div style={muted}>{returning.map(a => a.name).join(", ")}</div></div>
+      )}
+      {pendingCount > 0 && (
+        <button onClick={onOpenValidations} style={{ ...box, cursor: "pointer", textAlign: "left", color: "var(--tAccA)", fontWeight: 700 }}>
+          {pendingCount} demande{pendingCount > 1 ? "s" : ""} en attente de validation →
+        </button>
+      )}
+    </div>
+  );
+}
+
 // ─── LOGIN ───
 // ─── TOOLTIP GLOBAL — position:fixed, toujours au premier plan ───
 function PlanningTooltip() {
@@ -3632,6 +3707,7 @@ function PlanningApp({ currentUser, onLogout }) {
 
   const navItems = [
     { id: "planning",    icon: "📆", label: "Planning" },
+    { id: "today",       icon: "☀️", label: "Aujourd’hui" },
     { id: "validations", icon: "✅", label: "Validations", badge: validationBadge },
     { id: "stats",       icon: "📊", label: "Bilan congés" },
     ...(isManager ? [{ id: "exceptional", icon: "🎯", label: "Congés except." }] : []),
@@ -4063,7 +4139,7 @@ function PlanningApp({ currentUser, onLogout }) {
             <span style={{ display: "flex", alignItems: "center", flexShrink: 0, color: "var(--te2e8f0)" }}>{NAV_ICONS[view]}</span>
             <div>
               <h1 style={{ margin:0, fontSize:15, fontWeight:800, color:"var(--tf1f5f9)", letterSpacing:"-0.3px", fontFamily:"'Space Grotesk',sans-serif", lineHeight:1.1 }}>
-                {view === "planning" ? "Planning" : view === "validations" ? "Validations" : view === "stats" ? "Bilan congés" : view === "exceptional" ? "Congés exceptionnels" : "Administration"}
+                {view === "planning" ? "Planning" : view === "today" ? "Aujourd’hui" : view === "validations" ? "Validations" : view === "stats" ? "Bilan congés" : view === "exceptional" ? "Congés exceptionnels" : "Administration"}
               </h1>
               {view === "validations" && (
                 <div style={{ fontSize:11, color: canValidateRequests ? (pendingRequests.length > 0 ? "var(--tAccA)" : "var(--t7f8cab)") : "var(--t7f8cab)", fontWeight:500, marginTop:1 }}>
@@ -4122,6 +4198,11 @@ function PlanningApp({ currentUser, onLogout }) {
           onLeaveTypeUpdated={(id, data) => setLeaveTypes(prev => prev.map(lt => lt.id === id ? { ...lt, ...data } : lt))}
           onLeaveTypeDeleted={id => setLeaveTypes(prev => prev.filter(lt => lt.id !== id))}
         />}
+
+        {view === "today" && <TodayView today={now} year={year} onShowCurrentYear={() => setYear(now.getFullYear())}
+          groups={getAgentsByTeam(true)} leaves={leaves} feries={feries} astreinteTeams={astreinteTeams} astreintes={astreintes}
+          agentsById={Object.fromEntries(agents.map(a => [a.id, a]))} kybTeam={KYB_TEAM} kybRow={KYB_ROW}
+          pendingCount={isManager ? pendingRequests.length : 0} onOpenValidations={() => setView("validations")} />}
 
         {view === "planning" && (
           <div style={{ padding: 24, animation: "viewFadeIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)" }}>
