@@ -1,29 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
 
 
-// Custom hook pour détecter si un élément est visible au scroll
-function useInView(ref, options = {}) {
-  const [isVisible, setIsVisible] = useState(false);
-  const hasTriggered = useRef(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !hasTriggered.current) {
-        setIsVisible(true);
-        hasTriggered.current = true;
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: 0.1, ...options });
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => observer.disconnect();
-  }, [ref, options]);
-
-  return isVisible;
-}
 
 
 const API = "https://plannipro-backend.onrender.com/api";
@@ -50,8 +27,6 @@ function isExceptional(leave, leaveTypes) {
   }
   return false;
 }
-const PRESENCE_COLORS = { rueil: "#0d9488", paris: "#5B8DEF" };
-const PRESENCE_MAX_PER_WEEK = 2;
 
 const GLOBAL_STYLE = `
   .sc { background: var(--t222226); border: 1px solid rgba(var(--ink),0.09); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 18px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
@@ -559,7 +534,6 @@ function dateKey(y, m, d) { return `${y}-${String(m + 1).padStart(2, "0")}-${Str
 function isWeekend(y, m, d) { const w = new Date(y, m, d).getDay(); return w === 0 || w === 6; }
 function formatDate(s) { if (!s) return ""; const p = s.split("T")[0].split("-"); return `${p[2]}/${p[1]}/${p[0]}`; }
 function getInitials(name) { return (name || "?").split(" ").map(w => w[0] || "").join("").toUpperCase().slice(0, 2); }
-function agentHue(id) { return Math.abs((id || "").toString().split("").reduce((a, c) => a + c.charCodeAt(0), 0)) % 360; }
 function teamGradient(team) {
   const p = teamPalette(team);
   return "linear-gradient(135deg," + p.accent + "," + mixHex(p.accent, "#ffffff", 0.32) + ")";
@@ -768,7 +742,7 @@ const NAV_ICONS = {
               admin:       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>,
 };
 
-const ASTREINTE_EXCLUDED_NAMES = ["carol horlaville", "yannick loubery", "dimitric duc", "toufik mimouna"];
+const ASTREINTE_EXCLUDED_NAMES = ["yannick loubery", "dimitric duc", "toufik mimouna"];
 const nameKey = n => (n || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/\s+/).filter(Boolean).sort().join(" ");
 const ASTREINTE_EXCLUDED_KEYS = ASTREINTE_EXCLUDED_NAMES.map(nameKey);
 const ASTREINTE_EXCLUDED_BY_TEAM = {
@@ -816,7 +790,6 @@ function buildAgentsList(agentsData) {
 
 // ───────────────────────── Export Excel (sauvegarde de l'année) ─────────────────────────
 const XL_MONTHS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
-const XL_MONTHS_SHORT = ["Janv", "Févr", "Mars", "Avr", "Mai", "Juin", "Juil", "Août", "Sept", "Oct", "Nov", "Déc"];
 const XL_DAYS = ["D", "L", "M", "M", "J", "V", "S"];
 
 // Transforme la réponse de l'API (/leaves?month=…) en { agentId: { "YYYY-MM-DD": congé } } comme dans le planning
@@ -1071,7 +1044,7 @@ async function downloadPlanningWorkbook(wb, filename) {
 
 function LoginPage({ onLogin }) {
   const [email, setEmail] = useState(""); const [password, setPassword] = useState("");
-  const [error, setError] = useState(""); const [loading, setLoading] = useState(false); const [showPwd, setShowPwd] = useState(false); const [showDemo, setShowDemo] = useState(false);
+  const [error, setError] = useState(""); const [loading, setLoading] = useState(false);
   async function handleLogin() {
     setLoading(true);
     try {
@@ -1223,7 +1196,7 @@ function LoginPage({ onLogin }) {
                 <input
                   id="password"
                   name="password"
-                  type={showPwd ? "text" : "password"}
+                  type="password"
                   value={password}
                   onChange={e => { setPassword(e.target.value); setError(""); }}
                   onKeyDown={e => e.key === "Enter" && handleLogin()}
@@ -1454,21 +1427,6 @@ function ContextMenu({ x, y, leave, onDeleteDay, onDeleteAll, onClose }) {
   );
 }
 
-// ─── ADMIN ───
-function ColorPicker({ selected, onChange }) {
-  return (
-    <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
-      {COLORS.map(c => (
-        <button key={c} type="button" onClick={() => onChange(c)} style={{
-          width: 18, height: 18, borderRadius: "50%", background: c, cursor: "pointer",
-          border: selected === c ? "3px solid var(--t26262b)" : "2px solid transparent",
-          boxShadow: selected === c ? "0 0 0 2px #fff inset" : "none",
-          flexShrink: 0, transition: "transform 0.1s"
-        }} />
-      ))}
-    </div>
-  );
-}
 
 function CustomSelect({ label, value, onChange, options, placeholder = "Sélectionner..." }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -1587,35 +1545,11 @@ function CustomSelect({ label, value, onChange, options, placeholder = "Sélecti
   );
 }
 
-function LeaveTypeEditRow({ lt, onSave, onCancel }) {
-  const [label, setLabel] = useState(lt.label);
-  const [color, setColor] = useState(lt.color);
-  return (
-    <div style={{ padding: "12px 16px", background: "var(--t222226)" }}>
-      <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8 }}>
-        <div style={{ width: 10, height: 10, borderRadius: "50%", background: color, flexShrink: 0 }} />
-        <input
-          value={label}
-          onChange={e => setLabel(e.target.value)}
-          style={{ flex: 1, padding: "5px 10px", borderRadius: 6, border: "1px solid rgba(var(--ink),0.08)", fontSize: 12, outline: "none" }}
-          autoFocus
-        />
-      </div>
-      <div style={{ marginBottom: 10 }}>
-        <ColorPicker selected={color} onChange={setColor} />
-      </div>
-      <div style={{ display: "flex", gap: 6 }}>
-        <button type="button" onClick={() => onSave(label, color)} style={{ flex: 1, padding: "5px", borderRadius: 6, border: "none", background: "var(--t26262b)", color: "#fff", cursor: "pointer", fontSize: 11, fontWeight: 600 }}>Enregistrer</button>
-        <button type="button" onClick={onCancel} style={{ flex: 1, padding: "5px", borderRadius: 6, border: "1px solid rgba(var(--ink),0.08)", background: "var(--t222226)", cursor: "pointer", fontSize: 11, color: "var(--t9aa6bd)" }}>Annuler</button>
-      </div>
-    </div>
-  );
-}
 
 
 function AdminPanel({ canEditAdmins, agents, teams, leaveTypes, token, onAgentAdded, onAgentUpdated, onAgentDeleted, onTeamAdded, onTeamDeleted, onTeamRenamed, onTeamSlotChanged, onLeaveTypeAdded, onLeaveTypeUpdated, onLeaveTypeDeleted, showNotif, announcement, announceLevel, setAnnounceLevel, announceMsg, setAnnounceMsg, showAnnounceForm, setShowAnnounceForm, handlePostAnnouncement, handleDeleteAnnouncement, cssSubTeams, setCssSubTeams }) {
   const [tab, setTab] = useState("agents");
-  const [addModal, setAddModal] = useState(false); const [editModal, setEditModal] = useState(null); const [deleteModal, setDeleteModal] = useState(null); const [editLT, setEditLT] = useState(null);
+  const [addModal, setAddModal] = useState(false); const [editModal, setEditModal] = useState(null); const [deleteModal, setDeleteModal] = useState(null);
   const [newAgent, setNewAgent] = useState({ first_name: "", last_name: "", email: "", password: "", role: "agent", team: "" }); const [editData, setEditData] = useState({});
   const [newTeam, setNewTeam] = useState(""); const [newLT, setNewLT] = useState({ label: "", color: COLORS[0], is_exceptional: false }); const [showAddLTModal, setShowAddLTModal] = useState(false); const [loading, setLoading] = useState(false);
   const [teamModal, setTeamModal] = useState(false);
@@ -1657,7 +1591,7 @@ function AdminPanel({ canEditAdmins, agents, teams, leaveTypes, token, onAgentAd
     } catch { showNotif("Erreur", "error"); }
   }
   async function handleAddLT() { if (!newLT.label.trim()) return; try { const data = await apiFetch("/leave-types", token, { method: "POST", body: JSON.stringify({ label: newLT.label.trim(), color: newLT.color, is_exceptional: newLT.is_exceptional }) }); if (data.id) { onLeaveTypeAdded({ ...data, bg: hexToLight(data.color), is_exceptional: data.is_exceptional || false }); setNewLT({ label: "", color: COLORS[0], is_exceptional: false }); showNotif("Type ajouté ✅"); } } catch { showNotif("Erreur", "error"); } }
-  async function handleUpdateLT(lt, newLabel, newColor) { try { await apiFetch(`/leave-types/${lt.id}`, token, { method: "PATCH", body: JSON.stringify({ label: newLabel, color: newColor }) }); onLeaveTypeUpdated(lt.id, { label: newLabel, color: newColor, bg: hexToLight(newColor) }); setEditLT(null); showNotif("Modifié ✅"); } catch { showNotif("Erreur", "error"); } }
+  async function handleUpdateLT(lt, newLabel, newColor) { try { await apiFetch(`/leave-types/${lt.id}`, token, { method: "PATCH", body: JSON.stringify({ label: newLabel, color: newColor }) }); onLeaveTypeUpdated(lt.id, { label: newLabel, color: newColor, bg: hexToLight(newColor) }); showNotif("Modifié ✅"); } catch { showNotif("Erreur", "error"); } }
   async function handleAssignAgentTeam(agentId, teamName) {
     if (agents.find(a => a.id === agentId)?.role === "admin" && !canEditAdmins) { showNotif("Seul un Admin peut modifier un Admin", "error"); return; }
     try {
@@ -2543,9 +2477,8 @@ function PlanningApp({ currentUser, onLogout }) {
   const [dragTeamName, setDragTeamName] = useState(null);
   const [dragOverTeamName, setDragOverTeamName] = useState(null);
   const [cssSubTeams, setCssSubTeams] = useState({});
-  const [filterStatus, setFilterStatus] = useState("all");
+  const filterStatus = "all";
   const [filterMode, setFilterMode] = useState("all");
-  const [showAbsentBanner, setShowAbsentBanner] = useState(true);
   const [selectedLTId, setSelectedLTId] = useState(null);
   const [selectedAgentRow, setSelectedAgentRow] = useState(null);
   const [selectionStart, setSelectionStart] = useState(null);
@@ -2579,7 +2512,6 @@ function PlanningApp({ currentUser, onLogout }) {
   const [astreinteContextMenu, setAstreinteContextMenu] = useState(null); // { x, y, aKey, teamName, rowId, rowType, dateKey, id }
   const [presenceContextMenu, setPresenceContextMenu] = useState(null); // { x, y, agentId, dateKey, leaveId, label, color }
   const [astreintes, setAstreintes] = useState({});
-  const [loadingAstreintes, setLoadingAstreintes] = useState(false);
   // astreintes key format: "teamName|rowType|dateKey"  rowType: "astreinte"|"action_serveur"|"mail"|"es"
   const [astreinteDropdown, setAstreinteDropdown] = useState(null); // { key, teamName, rowType, x, y }
   const [astreinteFilter, setAstreinteFilter] = useState("all"); // "all" | identifiant de l'équipe
@@ -2609,7 +2541,6 @@ function PlanningApp({ currentUser, onLogout }) {
   useEffect(() => {
     const loadAstreintes = async () => {
       try {
-        setLoadingAstreintes(true);
         const response = await fetch(`${API}/astreintes`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -2633,7 +2564,6 @@ function PlanningApp({ currentUser, onLogout }) {
       } catch (err) {
         console.error('❌ Erreur chargement astreintes:', err);
       } finally {
-        setLoadingAstreintes(false);
       }
     };
 
@@ -2694,43 +2624,6 @@ function PlanningApp({ currentUser, onLogout }) {
     }
   }, [token]);
 
-  const deleteAstreinteRange = useCallback(async (teamName, rowType, startDate, endDate) => {
-    try {
-      const response = await fetch(`${API}/astreintes/range/delete`, {
-        method: 'DELETE',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          team_name: teamName,
-          row_type: rowType,
-          start_date: startDate,
-          end_date: endDate
-        })
-      });
-
-      if (response.ok) {
-        const reloadResponse = await fetch(`${API}/astreintes`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-
-        if (reloadResponse.ok) {
-          const data = await reloadResponse.json();
-          const astreinteObj = {};
-          data.forEach(a => {
-            const key = `${a.team_name}|${a.row_type}|${a.date_key}`;
-            astreinteObj[key] = a;
-          });
-          setAstreintes(astreinteObj);
-        }
-      } else {
-        console.error('❌ Erreur suppression plage:', response.status);
-      }
-    } catch (err) {
-      console.error('❌ Erreur deleteAstreinteRange:', err);
-    }
-  }, [token]);
 
   // ========== SAUVEGARDE ORDRE AGENTS EN BDD ==========
   const saveAgentOrder = useCallback(async (agentIds) => {
@@ -2778,29 +2671,6 @@ function PlanningApp({ currentUser, onLogout }) {
     });
   }
 
-  // Tri des agents - SIMPLE ET EFFICACE
-  const moveAgent = async (agentId, direction) => {
-    const current = agentsOrder.length > 0 ? agentsOrder : agents.map(a => a.id);
-    const idx = current.indexOf(agentId);
-    if (idx < 0) return;
-    if (direction === "up" && idx === 0) return;
-    if (direction === "down" && idx === current.length - 1) return;
-
-    const newOrder = [...current];
-    if (direction === "up") {
-      const temp = newOrder[idx];
-      newOrder[idx] = newOrder[idx - 1];
-      newOrder[idx - 1] = temp;
-    } else {
-      const temp = newOrder[idx];
-      newOrder[idx] = newOrder[idx + 1];
-      newOrder[idx + 1] = temp;
-    }
-    setAgentsOrder(newOrder);
-    // Sauvegarder en BDD
-    const agentIds = newOrder.map(id => id);
-    await saveAgentOrder(agentIds);
-  };
 
   const dragReorder = async (fromId, toId) => {
     if (fromId === toId) return;
@@ -3351,7 +3221,7 @@ function PlanningApp({ currentUser, onLogout }) {
         const noRepeat = cands.filter(a => !prevFriday || String(a.id) !== String(prevFriday.id));
         if (noRepeat.length) cands = noRepeat;
         const oldName = agents.find(a => a.id === agentId)?.name || "L'agent";
-        const [yy, mm, dd2] = k.split("-");
+        const [, mm, dd2] = k.split("-");
         if (!cands.length) { messages.push(`Astreinte du ${dd2}/${mm} : aucun remplaçant disponible pour ${oldName}`); return; }
         cands.sort((x, y) => (count[x.id] - count[y.id]) || (lastDate[x.id] < lastDate[y.id] ? -1 : lastDate[x.id] > lastDate[y.id] ? 1 : 0) || (pool.indexOf(x) - pool.indexOf(y)));
         const pick = cands[0];
@@ -3492,19 +3362,6 @@ function PlanningApp({ currentUser, onLogout }) {
 
   const weekDays = getWeekDays(weekAnchor.getFullYear(), weekAnchor.getMonth(), weekAnchor.getDate());
 
-  function getAllLeavesForKey(agentId, k) {
-    // Retourne toutes les entrées pour un agent+jour (peut y avoir présence + CP/RTT)
-    const agentLeaves = leaves[agentId] || {};
-    // On stocke par leaveId pour éviter les doublons de plage
-    const seen = {};
-    const result = [];
-    // L'entrée principale
-    const main = agentLeaves[k];
-    if (main) { seen[main.leaveId] = true; result.push(main); }
-    // Chercher d'autres entrées avec un leaveId différent sur la même clé
-    // (stockées avec suffix si overlap - non implémenté, donc on cherche dans leaves brut)
-    return result;
-  }
 
   function getLeaveForDay(agentId, day) {
     const k = dateKey(year, month, day);
@@ -3529,15 +3386,6 @@ function PlanningApp({ currentUser, onLogout }) {
     }
   }
 
-  function getPresenceLeaveForDay(agentId, day) {
-    // Retourne la présence (Rueil/Paris) si elle existe ce jour, indépendamment du filterMode
-    const k = dateKey(year, month, day);
-    const allForAgent = leaves[agentId] || {};
-    // Chercher dans presenceLeaves (stocké séparément)
-    const pKey = k + "__presence";
-    if (allForAgent[pKey]) return allForAgent[pKey];
-    return null;
-  }
 
   function getLeaveForKey(agentId, k) {
     if (filterMode === "presence") {
@@ -3559,15 +3407,6 @@ function PlanningApp({ currentUser, onLogout }) {
     }
   }
 
-  function getWeekPresenceCount(agentId, days) {
-    let count = 0;
-    days.forEach(d => {
-      const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      const l = leaves[agentId]?.[k];
-      if (l && isPresenceCode(l.code, l.label) && (l.status === "approved" || l.status === "pending")) count++;
-    });
-    return count;
-  }
 
   function countAbsents(k) {
     return filteredAgents.filter(a => {
@@ -4666,7 +4505,7 @@ function PlanningApp({ currentUser, onLogout }) {
                       <tr>
                         <th style={{ padding: "12px 16px", textAlign: "left", fontSize: 9, color: "var(--tfbbf24)", fontWeight: 800, borderBottom: "2px solid rgba(245,158,11,0.42)", background: "linear-gradient(135deg,rgba(245,158,11,0.12),rgba(245,158,11,0.12))", textTransform: "uppercase", letterSpacing: "1px" }}><AstreinteIcon size={12} /> ÉQUIPE / RÔLE</th>
                         {Array.from({ length: daysInMonth }, (_, i) => {
-                          const day = i + 1, k = dateKey(year, month, day), wk = isWeekend(year, month, day), isToday = todayDay === day;
+                          const day = i + 1, wk = isWeekend(year, month, day), isToday = todayDay === day;
                           const isFriday = new Date(year, month, day).getDay() === 5;
                           return <th key={i} style={{
                             padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600,
@@ -4877,7 +4716,7 @@ function PlanningApp({ currentUser, onLogout }) {
                     Object.entries(astreintes).forEach(([key, astreinteObj]) => {
                       const parts = key.split("|");
                       if (parts.length !== 3) return;
-                      const [kTeam, kRow, kDate] = parts;
+                      const [kTeam, kRow] = parts;
                       if (kTeam !== teamName) return;
                       const agentId = astreinteObj?.agent_id;
                       if (!agentId || !agentCounts[agentId]) return;
@@ -5012,11 +4851,6 @@ function PlanningApp({ currentUser, onLogout }) {
                   </thead>
                   <tbody>
                     {agentsByTeam.map(([teamName, teamAgents], teamIdx) => {
-                      let agentIndex = 0;
-                      // Calculer l'index global des agents
-                      if (teamIdx > 0) {
-                        agentIndex = agentsByTeam.slice(0, teamIdx).reduce((sum, [_, agents]) => sum + agents.length, 0);
-                      }
                       return (
                         <React.Fragment key={teamName}>
                           {(() => {
@@ -5268,10 +5102,6 @@ function PlanningApp({ currentUser, onLogout }) {
                   </thead>
                   <tbody>
                     {agentsByTeam.map(([teamName, teamAgents], teamIdx) => {
-                      let agentIndex = 0;
-                      if (teamIdx > 0) {
-                        agentIndex = agentsByTeam.slice(0, teamIdx).reduce((sum, [_, agents]) => sum + agents.length, 0);
-                      }
                       return (
                         <React.Fragment key={teamName}>
                           {(() => {
@@ -5846,8 +5676,6 @@ function PlanningApp({ currentUser, onLogout }) {
           const { aKey, teamName: aTeamName, rowType, rowId, key: aDateKey, onAgentPicked } = astreinteDropdown;
           const aTeamAgents = rowType === "mail" ? agents.filter(isKybAgent) : agents.filter(a => a.team === astreinteTeamName(aTeamName) && a.role !== "admin" && !isAstreinteExcludedFor(a, astreinteTeamName(aTeamName)));
           const rowLabels = { "astreinte": "Astreinte vendredi", "action_serveur": "Action Serveur / Admin", "mail": "Mails KYB/KYC", "es": "ES" };
-          const [ay, am, ad] = (aDateKey || "").split("-");
-          const dateLabel = `${ad}/${am}`;
           return (
             <div onClick={e => e.stopPropagation()} style={{ position: "fixed", top: Math.max(8, Math.min(astreinteDropdown.y, window.innerHeight - 360)), left: Math.max(8, Math.min(astreinteDropdown.x, window.innerWidth - 260)), ...POPUP_SURFACE, borderRadius: 14, zIndex: 99999, minWidth: 240, maxHeight: 360, overflowY: "auto", animation: "slideIn 0.18s cubic-bezier(0.34,1.56,0.64,1)" }}>
               <div style={{ padding: "11px 16px", borderBottom: "1px solid rgba(var(--ink),0.08)", fontSize: 12, color: "var(--tfbbf24)", fontWeight: 700, background: "linear-gradient(rgba(245,158,11,0.12),rgba(245,158,11,0.12)), var(--t26262a)", position: "sticky", top: 0, zIndex: 1 }}>
