@@ -5922,6 +5922,16 @@ function PlanningApp({ currentUser, onLogout }) {
             ? leaveTypes.filter(t => !isPresenceType(t))
             : leaveTypes.filter(t => AGENT_ALLOWED_CODES.includes(t.code) && !isPresenceType(t));
           const selectedAlAgent = addLeaveForm.agentId ? agents.find(a => a.id === addLeaveForm.agentId) : null;
+          // Demande en 3 étapes : dates, type et période, raison
+          const step = addLeaveForm.step || 1;
+          const goTo = n => { setAlShowStartCal(false); setAlShowEndCal(false); setAlShowAgentDrop(false); setAddLeaveForm(f => ({ ...f, step: n })); };
+          const isWeekendDate = d => [0, 6].includes(new Date(d + "T00:00:00").getDay());
+          const datesOk = !!addLeaveForm.startDate && !!addLeaveForm.endDate && (!isManager || !!addLeaveForm.agentId) && !isWeekendDate(addLeaveForm.startDate) && !isWeekendDate(addLeaveForm.endDate);
+          const chosen = availLTs.find(t => t.id === addLeaveForm.leaveTypeId);
+          const isVeille = !!chosen && /veille/i.test(`${chosen.code || ""} ${chosen.label || ""}`);
+          const typeOk = !!chosen && (!isVeille || !!addLeaveForm._period);
+          const periodLabel = { matin: "Matin", "apres-midi": "Après-midi" }[addLeaveForm._period] || "Journée";
+          const frDay = d => new Date(d + "T00:00:00").toLocaleDateString("fr-FR");
           return (
             <>
               <div onClick={() => setAddLeaveModal(false)} style={{ position: "fixed", inset: 0, background: "rgba(var(--panel,18,18,22),0.75)", zIndex: 99998, backdropFilter: "blur(6px)" }} />
@@ -5932,12 +5942,15 @@ function PlanningApp({ currentUser, onLogout }) {
                   </div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontSize: 17, fontWeight: 800, color: "var(--tf1f5f9)", letterSpacing: "-0.3px" }}>{isManager ? "Poser un congé" : "Demander un congé"}</div>
-                    <div style={{ fontSize: 12, color: "var(--t9aa6bd)", marginTop: 2 }}>Choisissez les dates et le type de congé</div>
+                    <div style={{ fontSize: 12, color: "var(--t9aa6bd)", marginTop: 2 }}>Étape {step} sur 3 : {["Choisissez les dates", "Type de congé et période", "Raison de la demande"][step - 1]}</div>
                   </div>
                   <button type="button" aria-label="Fermer" onClick={() => setAddLeaveModal(false)} style={{ width: 32, height: 32, borderRadius: 10, border: "none", background: "rgba(var(--ink),0.06)", color: "var(--t9aa6bd)", cursor: "pointer", fontSize: 14, flexShrink: 0 }}>✕</button>
                 </div>
-                <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 18, overflowY: "auto", flex: 1, minHeight: 0 }}>
-                  {isManager && (
+                <div style={{ display: "flex", gap: 6, padding: "14px 24px 0", flexShrink: 0 }}>
+                  {[1, 2, 3].map(n => <div key={n} style={{ flex: 1, height: 5, borderRadius: 99, background: n <= step ? "#3F76AE" : "rgba(var(--ink),0.1)", transition: "background 0.2s" }} />)}
+                </div>
+                <div style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 18, overflowY: "auto", flex: 1, minHeight: "min(360px, 50vh)" }}>
+                  {step === 1 && isManager && (
                     <div>
                       <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", letterSpacing: "0.3px", marginBottom: 7 }}>Agent</label>
                       <div style={{ position: "relative" }} onClick={e => e.stopPropagation()}>
@@ -5977,7 +5990,7 @@ function PlanningApp({ currentUser, onLogout }) {
                       </div>
                     </div>
                   )}
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                  {step === 1 && <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                     <div style={{ position: "relative" }} onClick={e => e.stopPropagation()}>
                       <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", letterSpacing: "0.3px", marginBottom: 7 }}>Date de début</label>
                       <button onClick={() => { setAlShowStartCal(p => !p); setAlShowEndCal(false); }}
@@ -6004,8 +6017,8 @@ function PlanningApp({ currentUser, onLogout }) {
                         </div>
                       )}
                     </div>
-                  </div>
-                  {(() => {
+                  </div>}
+                  {step === 2 && (() => {
                     const isCpType = t => /^(cp|congé payé)$/i.test((t.label || "").trim()) || (t.code === "cp");
                     const isRttType = t => /^rtt$/i.test((t.label || "").trim()) || (t.code === "rtt");
                     const isVeilleType = t => /^(veille_de_cp|veille_de_ferie)$/i.test((t.code || "").trim()) || /^(veille de cp|veille de férié)$/i.test((t.label || "").trim());
@@ -6016,15 +6029,18 @@ function PlanningApp({ currentUser, onLogout }) {
                     // Masquer ½ CP et ½ RTT de la liste principale
                     const displayLTs = sortLeaveTypes(availLTs).filter(t => !isHalfCpT(t) && !isHalfRttT(t));
                     // Quel type "parent" est ouvert pour montrer Matin/AM/Journée
-                    const openParentId = addLeaveForm.leaveTypeId &&
-                      displayLTs.find(t => t.id === addLeaveForm.leaveTypeId && (isCpType(t) || isRttType(t) || isVeilleType(t))) ? addLeaveForm.leaveTypeId : null;
+                    const parentOfSelected = displayLTs.find(t =>
+                      (t.id === addLeaveForm.leaveTypeId && (isCpType(t) || isRttType(t) || isVeilleType(t))) ||
+                      (halfCp?.id === addLeaveForm.leaveTypeId && isCpType(t)) ||
+                      (halfRtt?.id === addLeaveForm.leaveTypeId && isRttType(t)));
+                    const openParentId = parentOfSelected?.id || null;
                     return (
                       <div>
                         <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", letterSpacing: "0.3px", marginBottom: 8 }}>Type de congé</label>
                         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                           {displayLTs.map(t => {
                             const isGrouped = isCpType(t) || isRttType(t) || isVeilleType(t);
-                            const isSelected = addLeaveForm.leaveTypeId === t.id;
+                            const isSelected = addLeaveForm.leaveTypeId === t.id || openParentId === t.id;
                             return (
                               <button key={t.id} onClick={() => setAddLeaveForm(f => ({ ...f, leaveTypeId: t.id, _period: null }))}
                                 style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 13px", borderRadius: 99, border: `1.5px solid ${isSelected ? t.color : "rgba(var(--ink),0.12)"}`, background: isSelected ? t.color + "22" : "rgba(var(--ink),0.03)", boxShadow: isSelected ? `0 0 0 3px ${t.color}22` : "none", cursor: "pointer", fontSize: 12.5, fontWeight: isSelected ? 700 : 500, color: isSelected ? "var(--tf1f5f9)" : "var(--t9aa6bd)", transition: "all 0.15s" }}>
@@ -6048,7 +6064,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                   { key: "matin", label: "Matin" },
                                   { key: "apres-midi", label: "Après-midi" },
                                 ].filter(opt => isVeilleType(parentType) ? opt.key !== "journee" : true).map(opt => {
-                                  const isSelPeriod = addLeaveForm._period === opt.key;
+                                  const isSelPeriod = (addLeaveForm._period || (isVeilleType(parentType) ? null : "journee")) === opt.key;
                                   return (
                                     <button key={opt.key}
                                       onClick={() => setAddLeaveForm(f => ({ ...f, _period: opt.key, leaveTypeId: isVeilleType(parentType) ? parentType.id : (opt.key === "journee" ? parentType.id : (halfType ? halfType.id : parentType.id)) }))}
@@ -6062,12 +6078,19 @@ function PlanningApp({ currentUser, onLogout }) {
                       </div>
                     );
                   })()}
-                  <div>
+                  {step === 3 && chosen && (
+                    <div style={{ padding: "12px 14px", borderRadius: 11, background: "rgba(var(--ink),0.04)", border: "1px solid rgba(var(--ink),0.08)", fontSize: 13, color: "var(--tf1f5f9)", lineHeight: 1.7 }}>
+                      {isManager && selectedAlAgent && <div><b>{selectedAlAgent.name}</b></div>}
+                      <div>{addLeaveForm.startDate === addLeaveForm.endDate ? `Le ${frDay(addLeaveForm.startDate)}` : `Du ${frDay(addLeaveForm.startDate)} au ${frDay(addLeaveForm.endDate)}`}</div>
+                      <div>{chosen.label} · {periodLabel}</div>
+                    </div>
+                  )}
+                  {step === 3 && <div>
                     <label style={{ display: "block", fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", letterSpacing: "0.3px", marginBottom: 7 }}>Raison <span style={{ fontWeight: 400, color: "var(--t7f8cab)" }}>(optionnel)</span></label>
                     <input value={addLeaveForm.reason} onChange={e => setAddLeaveForm(f => ({ ...f, reason: e.target.value }))} placeholder="Motif du congé..."
                       style={{ width: "100%", height: 42, padding: "0 12px", borderRadius: 11, border: "1.5px solid rgba(var(--ink),0.12)", fontSize: 13, color: "var(--tf1f5f9)", background: "rgba(var(--ink),0.05)", outline: "none", boxSizing: "border-box" }}
                       onFocus={e => e.target.style.borderColor = "#3F76AE"} onBlur={e => e.target.style.borderColor = "rgba(var(--ink),0.12)"} />
-                  </div>
+                  </div>}
                 </div>
                 {(() => {
                   const isWE = (d) => { const day = new Date(d).getDay(); return day === 0 || day === 6; };
@@ -6084,8 +6107,17 @@ function PlanningApp({ currentUser, onLogout }) {
                   );
                 })()}
                 <div style={{ padding: "14px 24px 18px", display: "flex", gap: 10, borderTop: "1px solid rgba(var(--ink),0.08)", flexShrink: 0 }}>
-                  <button onClick={() => setAddLeaveModal(false)} style={{ flex: 1, height: 42, borderRadius: 11, border: "1px solid rgba(var(--ink),0.14)", background: "transparent", cursor: "pointer", fontSize: 13, color: "var(--t9aa6bd)", fontWeight: 600 }}>Annuler</button>
-                  <button onClick={async () => {
+                  <button onClick={() => step === 1 ? setAddLeaveModal(false) : goTo(step - 1)} style={{ flex: 1, height: 42, borderRadius: 11, border: "1px solid rgba(var(--ink),0.14)", background: "transparent", cursor: "pointer", fontSize: 13, color: "var(--t9aa6bd)", fontWeight: 600 }}>{step === 1 ? "Annuler" : "Retour"}</button>
+                  {step < 3 ? (
+                    <button onClick={() => {
+                      if (step === 2 && isHolidayOnlyRange(addLeaveForm.startDate, addLeaveForm.endDate) && !isRttLeave(chosen)) { showNotif("Sur un jour férié, seul un congé de type RTT peut être posé", "error"); return; }
+                      goTo(step + 1);
+                    }} disabled={step === 1 ? !datesOk : !typeOk}
+                      className="btn-primary" style={{ flex: 2, height: 42, borderRadius: 11, border: "none", background: "linear-gradient(135deg,#3F76AE,var(--t5a92c8))", color: "#fff", cursor: (step === 1 ? datesOk : typeOk) ? "pointer" : "not-allowed", opacity: (step === 1 ? datesOk : typeOk) ? 1 : 0.5, fontSize: 13, fontWeight: 700 }}>
+                      Suivant
+                    </button>
+                  ) : (
+                    <button onClick={async () => {
                     const agentId = addLeaveForm.agentId || currentUser.id;
                     const lt = availLTs.find(t => t.id === addLeaveForm.leaveTypeId) || availLTs[0];
                     if (!agentId || !lt || !addLeaveForm.startDate || !addLeaveForm.endDate) return;
@@ -6111,8 +6143,9 @@ function PlanningApp({ currentUser, onLogout }) {
                     return !addLeaveForm.startDate || !addLeaveForm.endDate || (isManager && !addLeaveForm.agentId) || isWE(addLeaveForm.startDate) || isWE(addLeaveForm.endDate);
                   })()}
                     className="btn-primary" style={{ flex: 2, height: 42, borderRadius: 11, border: "none", background: "linear-gradient(135deg,#3F76AE,var(--t5a92c8))", color: "#fff", cursor: "pointer", fontSize: 13, fontWeight: 700, boxShadow: "0 4px 14px rgba(63,118,174,0.35)", opacity: (() => { const isWE = (d) => { const day = new Date(d).getDay(); return day === 0 || day === 6; }; return (!addLeaveForm.startDate || !addLeaveForm.endDate || (isManager && !addLeaveForm.agentId) || isWE(addLeaveForm.startDate) || isWE(addLeaveForm.endDate)) ? 0.5 : 1; })() }}>
-                    Valider la demande
+                    Terminer
                   </button>
+                  )}
                 </div>
               </div>
             </>
