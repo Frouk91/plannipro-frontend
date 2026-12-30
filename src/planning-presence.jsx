@@ -667,6 +667,16 @@ async function apiFetch(path, token, options = {}) {
   return data;
 }
 
+// ─── FAVICON : calendrier blanc sur dégradé, lisible sur onglet clair comme sombre ───
+const FAVICON_SVG = "<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#6366f1'/><stop offset='1' stop-color='#0891b2'/></linearGradient></defs><rect x='2' y='2' width='60' height='60' rx='15' fill='url(#g)'/><g fill='none' stroke='#fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'><rect x='13' y='16' width='38' height='35' rx='7'/><path d='M13 27h38M23 11v9M41 11v9M23.5 39l6 6 11-11'/></g></svg>";
+if (typeof document !== "undefined") {
+  document.querySelectorAll("link[rel~='icon']").forEach(l => l.remove());
+  const icon = document.createElement("link");
+  icon.rel = "icon"; icon.type = "image/svg+xml";
+  icon.href = `data:image/svg+xml,${encodeURIComponent(FAVICON_SVG)}`;
+  document.head.appendChild(icon);
+}
+
 // ─── LOGIN ───
 // ─── TOOLTIP GLOBAL — position:fixed, toujours au premier plan ───
 function PlanningTooltip() {
