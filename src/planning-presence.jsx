@@ -657,9 +657,53 @@ function requestFromBackend(l) {
     reason: l.reason || "", status: l.status, createdAt: l.created_at
   };
 }
+// Fenêtre de conflit : un jour ne peut avoir qu'un statut. L'utilisateur choisit puis confirme.
+let conflictQueue = Promise.resolve();
+function askStatusConflict({ existing, next }) {
+  const show = () => new Promise(resolve => {
+    const el = (tag, style, text) => { const n = document.createElement(tag); n.style.cssText = style; if (text) n.textContent = text; return n; };
+    const overlay = el("div", "position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;padding:16px;");
+    const box = el("div", "width:100%;max-width:420px;border-radius:16px;padding:22px;background:var(--t222226);border:1px solid rgba(var(--ink),0.12);color:var(--tf1f5f9);box-shadow:0 24px 60px rgba(0,0,0,0.5);");
+    box.setAttribute("role", "dialog");
+    box.append(el("div", "font-size:16px;font-weight:800;margin-bottom:6px;", "Conflit de statut"),
+      el("div", "font-size:13px;color:var(--t9aa6bd);margin-bottom:14px;", "Une journée ne peut avoir qu’un seul statut. Lequel voulez-vous conserver ?"));
+    let choice = null;
+    const actions = el("div", "display:flex;gap:10px;margin-top:16px;");
+    const cancel = el("button", "flex:1;height:40px;border-radius:10px;cursor:pointer;background:none;border:1px solid rgba(var(--ink),0.15);color:var(--tf1f5f9);", "Annuler");
+    const ok = el("button", "flex:2;height:40px;border-radius:10px;border:none;background:#3F76AE;color:#fff;font-weight:700;opacity:0.5;cursor:not-allowed;", "Confirmer");
+    ok.disabled = true;
+    [["keep", "Conserver : " + existing], ["replace", "Remplacer par : " + next]].forEach(([value, text]) => {
+      const label = el("label", "display:flex;gap:10px;align-items:flex-start;padding:11px 12px;margin-bottom:8px;border-radius:10px;border:1px solid rgba(var(--ink),0.15);cursor:pointer;font-size:13px;");
+      const radio = el("input", "");
+      radio.type = "radio"; radio.name = "status-conflict";
+      radio.onchange = () => { choice = value; ok.disabled = false; ok.style.opacity = "1"; ok.style.cursor = "pointer"; };
+      label.append(radio, el("span", "", text));
+      box.append(label);
+    });
+    const close = result => { overlay.remove(); resolve(result); };
+    cancel.onclick = () => close(false);
+    ok.onclick = () => close(choice === "replace");
+    actions.append(cancel, ok);
+    box.append(actions);
+    overlay.append(box);
+    document.body.append(overlay);
+  });
+  const result = conflictQueue.then(show);
+  conflictQueue = result;
+  return result;
+}
+
 async function apiFetch(path, token, options = {}) {
   const res = await fetch(`${API}${path}`, { ...options, headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(options.headers || {}) } });
   const data = await res.json();
+  if (res.status === 409 && data?.code === "STATUS_CONFLICT") {
+    const fr = d => d.split("-").reverse().join("/");
+    const existing = data.conflicts.map(c => `${c.label} (${c.start === c.end ? fr(c.start) : `${fr(c.start)} → ${fr(c.end)}`})`).join(", ");
+    if (await askStatusConflict({ existing, next: data.new_label })) {
+      return apiFetch(path, token, { ...options, body: JSON.stringify({ ...JSON.parse(options.body), replace_conflicts: true }) });
+    }
+    throw new Error("Modification annulée : statut existant conservé");
+  }
   if (!res.ok) throw new Error(data?.error || data?.message || `Erreur ${res.status}`);
   return data;
 }
@@ -3565,10 +3609,10 @@ function PlanningApp({ currentUser, onLogout }) {
   async function handleDeleteDay() {
     if (!contextMenu) return; const { leaveId, clickedDate, leave, agentId } = contextMenu; setContextMenu(null);
     try {
-      await apiFetch(`/leaves/${leaveId}`, token, { method: "DELETE" }); setRequests(prev => prev.filter(r => r.id !== leaveId));
       const start = leave.leaveStart, end = leave.leaveEnd, code = leave.leaveCode || leave.code;
       if (compareDates(start, clickedDate) < 0) await apiFetch("/leaves", token, { method: "POST", body: JSON.stringify({ leave_type_code: code, start_date: start, end_date: addDays(clickedDate, -1), agent_id: agentId }) });
       if (compareDates(clickedDate, end) < 0) await apiFetch("/leaves", token, { method: "POST", body: JSON.stringify({ leave_type_code: code, start_date: addDays(clickedDate, 1), end_date: end, agent_id: agentId }) });
+      await apiFetch(`/leaves/${leaveId}`, token, { method: "DELETE" }); setRequests(prev => prev.filter(r => r.id !== leaveId));
       await loadLeaves(leaveTypes, token, year, month); showNotif("Jour supprimé ✅");
     } catch (e) { console.error(e); showNotif("Erreur", "error"); }
   }
@@ -3830,7 +3874,6 @@ function PlanningApp({ currentUser, onLogout }) {
               e.stopPropagation();
               setPresenceContextMenu(null);
               try {
-                await apiFetch(`/leaves/${leaveId}`, token, { method: "DELETE" });
                 // Recréer la partie avant le jour supprimé
                 if (pLeaveStart && compareDates(pLeaveStart, pDateKey) < 0) {
                   const r1 = await apiFetch("/leaves", token, { method: "POST", body: JSON.stringify({ leave_type_code: pLeaveCode, start_date: pLeaveStart, end_date: addDays(pDateKey, -1), agent_id: agentId }) });
@@ -3841,6 +3884,7 @@ function PlanningApp({ currentUser, onLogout }) {
                   const r2 = await apiFetch("/leaves", token, { method: "POST", body: JSON.stringify({ leave_type_code: pLeaveCode, start_date: addDays(pDateKey, 1), end_date: pLeaveEnd, agent_id: agentId }) });
                   if (r2.leave) await apiFetch(`/leaves/${r2.leave.id}`, token, { method: "PATCH", body: JSON.stringify({ status: "approved" }) }).catch(() => {});
                 }
+                await apiFetch(`/leaves/${leaveId}`, token, { method: "DELETE" });
                 loadLeaves(leaveTypes, token, year, month);
                 showNotif("Jour supprimé ✅");
               } catch (err) { showNotif("Erreur", "error"); }
@@ -4250,7 +4294,7 @@ function PlanningApp({ currentUser, onLogout }) {
                 <SitePainter agents={agents} leaveTypes={leaveTypes} token={token} onSaved={async ({ failed, skipped }) => {
                   await loadLeaves(leaveTypes, token, year, month);
                   if (failed.length) showNotif(`Échec pour : ${failed.join(", ")}`, "error");
-                  else showNotif(`Planning mis à jour${skipped ? ` (${skipped} jour(s) de congé ignoré(s))` : ""}`);
+                  else showNotif(`Planning mis à jour${skipped ? ` (${skipped} jour(s) au statut conservé)` : ""}`);
                 }} />
               )}
 
@@ -6393,7 +6437,7 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
 
 // ─── SITES À LA SOURIS (manager / admin) : on sélectionne des cases, puis Rueil, Paris ou Effacer ───
 // Calcule pour un agent les périodes à créer et les anciennes à supprimer (siteCode null = effacer)
-function planSites(days, siteCode, agentLeaves, feriesOfYear) {
+function planSites(days, siteCode, agentLeaves, feriesOfYear, replace) {
   const off = d => d.getDay() === 0 || d.getDay() === 6 || !!feriesOfYear(d.getFullYear())[dKey(d)];
   // Regroupe des jours en périodes continues de jours ouvrés
   const ranges = (list, code) => [...list].sort().reduce((acc, k) => {
@@ -6410,11 +6454,15 @@ function planSites(days, siteCode, agentLeaves, feriesOfYear) {
   let skipped = 0;
   chosen.forEach(k => {
     if (off(new Date(k + "T00:00:00"))) return;
-    if (agentLeaves[k]) { skipped++; return; } // congé : jamais écrasé
     const pres = agentLeaves[k + "__presence"];
-    if (siteCode && pres && (pres.leaveCode || "").toLowerCase() === siteCode.toLowerCase()) return;
-    if (pres) oldLeaves[pres.leaveId] = pres;
-    if (siteCode) toSet.push(k);
+    if (!siteCode) { // Effacer : seuls les sites sont retirés
+      if (pres) oldLeaves[pres.leaveId] = pres;
+      return;
+    }
+    const sameSite = pres && (pres.leaveCode || "").toLowerCase() === siteCode.toLowerCase();
+    const conflict = !!agentLeaves[k] || (!!pres && !sameSite);
+    if (conflict && !replace) { skipped++; return; }
+    if (conflict || !sameSite) toSet.push(k); // le serveur retire l'ancien statut
   });
   const create = ranges(toSet, siteCode);
   // Les jours non sélectionnés d'une période remplacée sont recréés à l'identique
@@ -6475,14 +6523,24 @@ function SitePainter({ agents, leaveTypes, token, onSaved }) {
       const map = leavesMapFromApi(await apiFetch("/leaves", token));
       const byAgent = {};
       cells.forEach(c => { const [id, day] = c.split("|"); (byAgent[id] = byAgent[id] || []).push(day); });
+      // Jours déjà occupés par un autre statut : demander une fois pour toute la sélection
+      let replace = false;
+      if (siteCode) {
+        const busy = cells.filter(c => {
+          const [id, day] = c.split("|");
+          const pres = map[id]?.[day + "__presence"];
+          return !!map[id]?.[day] || (!!pres && (pres.leaveCode || "").toLowerCase() !== siteCode.toLowerCase());
+        }).length;
+        if (busy) replace = await askStatusConflict({ existing: `le statut actuel (${busy} case${busy > 1 ? "s" : ""})`, next: sites.find(t => t.code === siteCode)?.label || siteCode });
+      }
       for (const [id, days] of Object.entries(byAgent)) {
         const agent = agents.find(a => String(a.id) === id);
         if (!agent) continue;
-        const plan = planSites(days, siteCode, map[agent.id] || {}, getFeries);
+        const plan = planSites(days, siteCode, map[agent.id] || {}, getFeries, replace);
         skipped += plan.skipped;
         try {
           // On crée d'abord et on supprime ensuite : une erreur ne fait perdre aucun jour
-          for (const r of plan.create) await apiFetch("/leaves", token, { method: "POST", body: JSON.stringify({ leave_type_code: r.code, start_date: r.start, end_date: r.end, agent_id: agent.id }) });
+          for (const r of plan.create) await apiFetch("/leaves", token, { method: "POST", body: JSON.stringify({ leave_type_code: r.code, start_date: r.start, end_date: r.end, agent_id: agent.id, replace_conflicts: replace }) });
           for (const leaveId of plan.remove) await apiFetch(`/leaves/${leaveId}`, token, { method: "DELETE" });
         } catch { failed.push(agent.name); }
       }
