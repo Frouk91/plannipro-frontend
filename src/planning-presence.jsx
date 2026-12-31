@@ -6473,7 +6473,7 @@ function SitePainter({ agents, leaveTypes, token, onSaved }) {
   const off = saving || cells.length === 0;
   return (
     <>
-      <button onClick={() => active ? stop() : setActive(true)} disabled={saving} style={{ padding: "6px 14px", borderRadius: 99, border: "1.5px solid #0d9488", background: active ? "#0d9488" : "rgba(20,184,166,0.14)", color: active ? "#fff" : "var(--tf1f5f9)", cursor: "pointer", fontSize: 12, fontWeight: 700 }}>🖱 Sites à la souris</button>
+      <button onClick={() => active ? stop() : setActive(true)} disabled={saving} style={{ padding: "6px 14px", borderRadius: 99, border: "1.5px solid #0d9488", background: active ? "#0d9488" : "rgba(20,184,166,0.14)", color: active ? "#fff" : "var(--tf1f5f9)", cursor: "pointer", fontSize: 12, fontWeight: 700 }}>🖱 Présences Site</button>
       {active && createPortal(
         <>
           <style>{`td[data-bulk] { cursor: crosshair !important; user-select: none; }` + cells.map(c => `td[data-bulk="${c}"]`).join(",") + (cells.length ? ` { box-shadow: inset 0 0 0 2px #0d9488, inset 0 0 0 100px rgba(13,148,136,0.35) !important; }` : "")}</style>
