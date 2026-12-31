@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { createPortal } from "react-dom";
 
 
 
@@ -6408,12 +6409,44 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
 // ─── CONGÉS EXCEPTIONNELS VIEW ───
 function DateField({ value, onChange, minDate }) {
   const [open, setOpen] = React.useState(false);
+  const [pos, setPos] = React.useState(null);
+  const fieldRef = useRef(null);
+  const popRef = useRef(null);
+  // Fenêtre flottante : 8 px sous le champ (au-dessus si la place manque), toujours dans l'écran
+  React.useLayoutEffect(() => {
+    if (!open) { setPos(null); return; }
+    const place = () => {
+      const r = fieldRef.current.getBoundingClientRect();
+      const w = popRef.current?.offsetWidth || 280, h = popRef.current?.offsetHeight || 330;
+      const below = r.bottom + 8, above = r.top - h - 8;
+      const top = below + h <= window.innerHeight - 8 || above < 8 ? Math.max(8, Math.min(below, window.innerHeight - h - 8)) : above;
+      setPos({ top, left: Math.max(8, Math.min(r.left, window.innerWidth - w - 8)) });
+    };
+    const onDown = e => { if (!popRef.current?.contains(e.target) && !fieldRef.current?.contains(e.target)) setOpen(false); };
+    const onKey = e => { if (e.key === "Escape") setOpen(false); };
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
   return (
     <div>
-      <button type="button" onClick={() => setOpen(o => !o)} style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${open ? "var(--t5a92c8)" : "rgba(var(--ink),0.08)"}`, background: "var(--t222226)", color: value ? "var(--te2e8f0)" : "var(--t7f8cab)", fontSize: 13, textAlign: "left", cursor: "pointer" }}>
+      <button ref={fieldRef} type="button" onClick={() => setOpen(o => !o)} style={{ width: "100%", padding: "9px 12px", borderRadius: 9, border: `1.5px solid ${open ? "var(--t5a92c8)" : "rgba(var(--ink),0.08)"}`, background: "var(--t222226)", color: value ? "var(--te2e8f0)" : "var(--t7f8cab)", fontSize: 13, textAlign: "left", cursor: "pointer" }}>
         📅 {value ? value.split("-").reverse().join("/") : "Choisir une date"}
       </button>
-      {open && <MiniCalendarPicker value={value} minDate={minDate} onChange={v => { onChange(v); setOpen(false); }} />}
+      {open && createPortal(
+        <div ref={popRef} style={{ position: "fixed", top: pos?.top ?? 0, left: pos?.left ?? 0, visibility: pos ? "visible" : "hidden", zIndex: 10000 }}>
+          <MiniCalendarPicker value={value} minDate={minDate} onChange={v => { onChange(v); setOpen(false); }} />
+        </div>,
+        document.body
+      )}
     </div>
   );
 }
