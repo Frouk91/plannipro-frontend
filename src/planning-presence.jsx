@@ -6282,7 +6282,7 @@ function RequestRow({ req, isManager, onApprove, onReject }) {
 }
 
 function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequests, onApprove, onReject, onClearHistory, onClearPlanningData }) {
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState(isManager || isAdmin ? "pending" : "all");
   const [showHistory, setShowHistory] = useState(true);
   const sourceList = isManager ? requests : myRequests;
   const pending = sourceList.filter(r => r.status === "pending");
@@ -6314,7 +6314,7 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
               onMouseLeave={e => { if (statusFilter !== f.id) { e.currentTarget.style.borderColor = "rgba(var(--ink),0.08)"; e.currentTarget.style.color = "var(--t7f8cab)"; e.currentTarget.style.background = "var(--t222226)"; } }}>
               <span style={{ fontSize: 13 }}>{f.icon}</span>
               {f.label}
-              {counts[f.id] > 0 && <span style={{ background: statusFilter === f.id ? f.color : "var(--t2a2a2f)", color: statusFilter === f.id ? "#fff" : "var(--t9aa6bd)", borderRadius: 99, padding: "1px 7px", fontSize: 10, fontWeight: 800, minWidth: 18, textAlign: "center", animation: f.id === "pending" && counts[f.id] > 0 ? "badgePulse 2s ease-in-out infinite" : "none" }}>{counts[f.id]}</span>}
+              {f.id === "pending" && counts.pending > 0 && <span style={{ background: statusFilter === f.id ? f.color : "var(--t2a2a2f)", color: statusFilter === f.id ? "#fff" : "var(--t9aa6bd)", borderRadius: 99, padding: "1px 7px", fontSize: 10, fontWeight: 800, minWidth: 18, textAlign: "center", animation: f.id === "pending" && counts[f.id] > 0 ? "badgePulse 2s ease-in-out infinite" : "none" }}>{counts[f.id]}</span>}
             </button>
           ))}
 
@@ -6351,8 +6351,8 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
               background: "rgba(245,158,11,0.12)", color: "var(--tfbbf24)", cursor: "pointer", fontSize: 12, fontWeight: 600,
               display: "flex", alignItems: "center", gap: 6, transition: "all 0.15s"
             }}
-              onMouseEnter={e => { e.currentTarget.style.background = "#f59e0b"; e.currentTarget.style.color = "#fff"; e.currentTarget.style.borderColor = "#f59e0b"; }}
-              onMouseLeave={e => { e.currentTarget.style.background = "rgba(245,158,11,0.12)"; e.currentTarget.style.color = "#fbbf24"; e.currentTarget.style.borderColor = "rgba(245,158,11,0.4)"; }}>
+              onMouseEnter={e => { e.currentTarget.style.background = "#f59e0b"; e.currentTarget.style.color = "#1f2937"; e.currentTarget.style.borderColor = "#f59e0b"; }}
+              onMouseLeave={e => { e.currentTarget.style.background = "rgba(245,158,11,0.12)"; e.currentTarget.style.color = "var(--tfbbf24)"; e.currentTarget.style.borderColor = "rgba(245,158,11,0.4)"; }}>
               🗑 Vider le planning
             </button>}
           </div>
