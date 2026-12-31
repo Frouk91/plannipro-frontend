@@ -2443,7 +2443,6 @@ function PlanningApp({ currentUser, onLogout }) {
   const [dragOverTeamName, setDragOverTeamName] = useState(null);
   const [cssSubTeams, setCssSubTeams] = useState({});
   const filterStatus = "all";
-  const [showBulkSite, setShowBulkSite] = useState(false);
   const [filterMode, setFilterMode] = useState("all");
   const [selectedLTId, setSelectedLTId] = useState(null);
   const [selectedAgentRow, setSelectedAgentRow] = useState(null);
@@ -4214,15 +4213,12 @@ function PlanningApp({ currentUser, onLogout }) {
                 <button onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth()); setWeekAnchor(new Date(now.getFullYear(), now.getMonth(), now.getDate())); }} style={{ padding: "2px 10px", borderRadius: 7, border: `1.5px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, background: filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)", cursor: "pointer", fontSize: 11, fontWeight: 600, color: filterMode === "presence" ? "var(--tAccP)" : filterMode === "astreinte" ? "var(--tAccA)" : "var(--tA9CCEC)", transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = c; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { const bg = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#3F76AE"; e.currentTarget.style.background = bg; e.currentTarget.style.color = c; }}>Aujourd'hui</button>
 
                 {isManager && filterMode !== "astreinte" && (
-                <button onClick={() => setShowBulkSite(true)} style={{ padding: "6px 14px", borderRadius: 99, border: "1.5px solid #0d9488", background: "rgba(20,184,166,0.14)", color: "var(--tf1f5f9)", cursor: "pointer", fontSize: 12, fontWeight: 700 }}>🏢 Affecter un site</button>
-              )}
-              {showBulkSite && <BulkSiteModal agents={agents} leaveTypes={leaveTypes} token={token} onClose={() => setShowBulkSite(false)}
-                onDone={async ({ done, skipped, failed }) => {
-                  setShowBulkSite(false);
+                <SitePainter agents={agents} leaveTypes={leaveTypes} token={token} onSaved={async ({ failed, skipped }) => {
                   await loadLeaves(leaveTypes, token, year, month);
                   if (failed.length) showNotif(`Échec pour : ${failed.join(", ")}`, "error");
-                  else showNotif(`Site affecté à ${done} agent${done > 1 ? "s" : ""}${skipped ? ` (${skipped} jour(s) déjà occupé(s) ignoré(s))` : ""}`);
-                }} />}
+                  else showNotif(`Planning mis à jour${skipped ? ` (${skipped} jour(s) de congé ignoré(s))` : ""}`);
+                }} />
+              )}
 
               {/* Filtres équipe - masqués en mode astreinte */}
                 {filterMode !== "astreinte" && filterMode === "all" && (
@@ -4939,6 +4935,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                       onContextMenu={e => !wk && handleCellRightClick(e, agent.id, day)}
                                       onMouseEnter={() => { if (selectedAgent === agent.id) setHoveredDay(day); }}
                                       onMouseLeave={() => setHoveredDay(null)}
+                                      data-bulk={wk || isFer ? undefined : `${agent.id}|${k}`}
                                       className={(isToday ? "today-cell " : "") + (canInteract ? "cell-hover" : "")}
                                       data-tip={cellTip || undefined}
                                       style={{ padding: "2px 1px", textAlign: "center", cursor: canInteract ? "pointer" : "default", background: wk ? tp.wk : isFer ? "rgba(245,158,11,0.10)" : inSel ? "rgba(99,102,241,0.22)" : isToday ? "rgba(99,102,241,0.08)" : rowBg, border: isToday ? "1px solid rgba(99,102,241,0.25)" : "1px solid " + tp.border + "30", height: 36, position: "relative", transition: "all 0.3s ease", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + (i === 0 ? ", inset 3px 0 0 " + tp.border : "") + (i === daysInMonth - 1 ? ", inset -3px 0 0 " + tp.border : "") : "none" }}>
@@ -5191,7 +5188,8 @@ function PlanningApp({ currentUser, onLogout }) {
                                     onContextMenu={e => !wk && handleWeekCellRightClick(e, agent.id, d)}
                                     onMouseEnter={() => { if (weekSelAgent === agent.id) setWeekHovered(k); }}
                                     onMouseLeave={() => setWeekHovered(null)}
-                                    className={(isToday ? "today-cell " : "") + (canInteract ? "cell-hover" : "")}
+                                    data-bulk={wk || isFer ? undefined : `${agent.id}|${k}`}
+                                      className={(isToday ? "today-cell " : "") + (canInteract ? "cell-hover" : "")}
                                     data-tip={cellTipW || undefined}
                                     style={{ padding: "2px 2px", textAlign: "center", cursor: canInteract ? "pointer" : "default", background: wk ? tp.wk : isFer ? "rgba(245,158,11,0.10)" : inSel ? "rgba(99,102,241,0.22)" : isToday ? "rgba(99,102,241,0.08)" : rowBg, border: isToday ? "1px solid rgba(99,102,241,0.25)" : "1px solid " + tp.border + "30", height: 38, verticalAlign: "middle", transition: "all 0.3s ease", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + (i === 0 ? ", inset 3px 0 0 " + tp.border : "") + (i === 6 ? ", inset -3px 0 0 " + tp.border : "") : "none" }}>
                                     {isFer && !wk && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center" }}>{leave && isRttLeave(leave) ? <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.4px", color: "var(--tAccA)" }}>{isHalfDay(leave) ? "½ RTT" : "RTT"}</span> : <FerieCal s={13} />}</div>}
@@ -6359,105 +6357,125 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
   );
 }
 
-// ─── AFFECTATION D'UN SITE À PLUSIEURS AGENTS (manager / admin) ───
-// Périodes à créer pour un agent : jours ouvrés libres (ni week-end, ni férié, ni congé, ni site déjà posé)
-function siteRanges(start, end, agentLeaves, feriesOfYear) {
-  const ranges = [];
-  let current = null, skipped = 0;
-  for (let d = new Date(start + "T00:00:00"); dKey(d) <= end; d.setDate(d.getDate() + 1)) {
-    const k = dKey(d);
-    const off = d.getDay() === 0 || d.getDay() === 6 || !!feriesOfYear(d.getFullYear())[k];
-    const busy = !off && !!(agentLeaves[k] || agentLeaves[k + "__presence"]);
-    if (busy) skipped++;
-    if (off || busy) { current = null; continue; }
-    if (current) current.end = k;
-    else ranges.push(current = { start: k, end: k });
-  }
-  return { ranges, skipped };
+// ─── SITES À LA SOURIS (manager / admin) : on sélectionne des cases, puis Rueil, Paris ou Effacer ───
+// Calcule pour un agent les périodes à créer et les anciennes à supprimer (siteCode null = effacer)
+function planSites(days, siteCode, agentLeaves, feriesOfYear) {
+  const off = d => d.getDay() === 0 || d.getDay() === 6 || !!feriesOfYear(d.getFullYear())[dKey(d)];
+  // Regroupe des jours en périodes continues de jours ouvrés
+  const ranges = (list, code) => [...list].sort().reduce((acc, k) => {
+    const last = acc[acc.length - 1];
+    const prev = new Date(k + "T00:00:00");
+    // veille ouvrée ou non : une coupure (week-end, férié) démarre une nouvelle période
+    prev.setDate(prev.getDate() - 1);
+    if (last && last.end === dKey(prev)) last.end = k;
+    else acc.push({ code, start: k, end: k });
+    return acc;
+  }, []);
+  const chosen = new Set(days);
+  const toSet = [], oldLeaves = {};
+  let skipped = 0;
+  chosen.forEach(k => {
+    if (off(new Date(k + "T00:00:00"))) return;
+    if (agentLeaves[k]) { skipped++; return; } // congé : jamais écrasé
+    const pres = agentLeaves[k + "__presence"];
+    if (siteCode && pres && (pres.leaveCode || "").toLowerCase() === siteCode.toLowerCase()) return;
+    if (pres) oldLeaves[pres.leaveId] = pres;
+    if (siteCode) toSet.push(k);
+  });
+  const create = ranges(toSet, siteCode);
+  // Les jours non sélectionnés d'une période remplacée sont recréés à l'identique
+  Object.values(oldLeaves).forEach(old => {
+    const keep = [];
+    for (let d = new Date(old.leaveStart + "T00:00:00"); dKey(d) <= old.leaveEnd; d.setDate(d.getDate() + 1)) {
+      if (!chosen.has(dKey(d)) && !off(d)) keep.push(dKey(d));
+    }
+    create.push(...ranges(keep, old.leaveCode));
+  });
+  return { create, remove: Object.values(oldLeaves).map(o => o.leaveId), skipped };
 }
 
-function BulkSiteModal({ agents, leaveTypes, token, onClose, onDone }) {
+function SitePainter({ agents, leaveTypes, token, onSaved }) {
   const sites = leaveTypes.filter(t => PRESENCE_CODES.includes((t.code || "").toLowerCase()));
-  const [siteCode, setSiteCode] = useState(sites[0]?.code || "");
-  const [from, setFrom] = useState(dKey(new Date()));
-  const [to, setTo] = useState(dKey(new Date()));
-  const [selected, setSelected] = useState([]);
-  const [progress, setProgress] = useState("");
-  const [error, setError] = useState("");
-  const list = agents.filter(a => a.role !== "admin" && a.is_active !== false);
-  const teams = [...new Set(list.map(a => a.team || "Sans équipe"))].sort((a, b) => a.localeCompare(b, "fr"));
-  const toggle = ids => setSelected(prev => ids.every(id => prev.includes(id)) ? prev.filter(id => !ids.includes(id)) : [...new Set([...prev, ...ids])]);
-  const busy = !!progress;
-  const ready = !busy && siteCode && from && to && from <= to && selected.length > 0;
+  const [active, setActive] = useState(false);
+  const [cells, setCells] = useState([]);
+  const [saving, setSaving] = useState(false);
+  const drag = useRef(null); // "add" ou "remove" pendant le glisser
+  const savingRef = useRef(false);
+  savingRef.current = saving;
+  const stop = () => { setActive(false); setCells([]); };
 
-  const apply = async () => {
-    setError("");
-    setProgress("Vérification du planning…");
-    let map;
-    try { map = leavesMapFromApi(await apiFetch("/leaves", token)); }
-    catch (e) { setProgress(""); setError(e.message || "Impossible de lire le planning."); return; }
-    let done = 0, skipped = 0;
+  useEffect(() => {
+    if (!active) return;
+    const cellOf = e => e.target.closest?.("td[data-bulk]");
+    const block = e => { e.preventDefault(); e.stopPropagation(); };
+    const paint = id => setCells(prev => drag.current === "add" ? (prev.includes(id) ? prev : [...prev, id]) : prev.filter(x => x !== id));
+    const down = e => {
+      const td = cellOf(e);
+      if (!td) return;
+      block(e);
+      if (e.button !== 0 || savingRef.current) return;
+      const id = td.getAttribute("data-bulk");
+      drag.current = td.hasAttribute("data-picked") ? "remove" : "add";
+      td.toggleAttribute("data-picked", drag.current === "add");
+      paint(id);
+    };
+    const over = e => {
+      const td = cellOf(e);
+      if (!td || !drag.current || !(e.buttons & 1)) return;
+      td.toggleAttribute("data-picked", drag.current === "add");
+      paint(td.getAttribute("data-bulk"));
+    };
+    const up = () => { drag.current = null; };
+    const swallow = e => { if (cellOf(e)) block(e); };
+    const key = e => { if (e.key === "Escape") stop(); };
+    const events = [["mousedown", down], ["mouseover", over], ["mouseup", up], ["click", swallow], ["contextmenu", swallow], ["keydown", key]];
+    events.forEach(([n, f]) => document.addEventListener(n, f, true));
+    return () => events.forEach(([n, f]) => document.removeEventListener(n, f, true));
+  }, [active]);
+
+  const apply = async siteCode => {
+    setSaving(true);
     const failed = [];
-    const chosen = list.filter(a => selected.includes(a.id));
-    for (const [i, agent] of chosen.entries()) {
-      setProgress(`Enregistrement ${i + 1} / ${chosen.length}…`);
-      const plan = siteRanges(from, to, map[agent.id] || {}, getFeries);
-      skipped += plan.skipped;
-      try {
-        for (const r of plan.ranges) {
-          await apiFetch("/leaves", token, { method: "POST", body: JSON.stringify({ leave_type_code: siteCode, start_date: r.start, end_date: r.end, agent_id: agent.id }) });
-        }
-        if (plan.ranges.length) done++;
-      } catch { failed.push(agent.name); }
-    }
-    onDone({ done, skipped, failed });
+    let skipped = 0;
+    try {
+      const map = leavesMapFromApi(await apiFetch("/leaves", token));
+      const byAgent = {};
+      cells.forEach(c => { const [id, day] = c.split("|"); (byAgent[id] = byAgent[id] || []).push(day); });
+      for (const [id, days] of Object.entries(byAgent)) {
+        const agent = agents.find(a => String(a.id) === id);
+        if (!agent) continue;
+        const plan = planSites(days, siteCode, map[agent.id] || {}, getFeries);
+        skipped += plan.skipped;
+        try {
+          // On crée d'abord et on supprime ensuite : une erreur ne fait perdre aucun jour
+          for (const r of plan.create) await apiFetch("/leaves", token, { method: "POST", body: JSON.stringify({ leave_type_code: r.code, start_date: r.start, end_date: r.end, agent_id: agent.id }) });
+          for (const leaveId of plan.remove) await apiFetch(`/leaves/${leaveId}`, token, { method: "DELETE" });
+        } catch { failed.push(agent.name); }
+      }
+    } catch { failed.push("lecture du planning"); }
+    await onSaved({ failed, skipped });
+    setSaving(false);
+    stop();
   };
 
-  const label = { fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", marginBottom: 7, display: "block" };
-  const chip = on => ({ padding: "7px 14px", borderRadius: 99, border: `1.5px solid ${on ? "#3F76AE" : "rgba(var(--ink),0.12)"}`, background: on ? "rgba(63,118,174,0.18)" : "transparent", color: "var(--tf1f5f9)", cursor: "pointer", fontSize: 12, fontWeight: on ? 700 : 500 });
-  return createPortal(
-    <div style={{ position: "fixed", inset: 0, zIndex: 9000, background: "rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
-      <div role="dialog" aria-label="Affecter un site" style={{ ...POPUP_SURFACE, borderRadius: 16, width: "100%", maxWidth: 520, maxHeight: "90vh", display: "flex", flexDirection: "column" }}>
-        <div style={{ padding: "18px 22px 0", fontSize: 17, fontWeight: 800, color: "var(--tf1f5f9)" }}>Affecter un site</div>
-        <div style={{ padding: 22, display: "flex", flexDirection: "column", gap: 16, overflowY: "auto" }}>
-          <div>
-            <span style={label}>Site</span>
-            <div style={{ display: "flex", gap: 8 }}>{sites.map(t => <button key={t.code} onClick={() => setSiteCode(t.code)} style={chip(siteCode === t.code)}>{t.label}</button>)}</div>
+  const btn = color => ({ padding: "8px 16px", borderRadius: 99, border: `1.5px solid ${color}`, background: color, color: "#fff", cursor: "pointer", fontSize: 12, fontWeight: 700 });
+  const off = saving || cells.length === 0;
+  return (
+    <>
+      <button onClick={() => active ? stop() : setActive(true)} disabled={saving} style={{ padding: "6px 14px", borderRadius: 99, border: "1.5px solid #0d9488", background: active ? "#0d9488" : "rgba(20,184,166,0.14)", color: active ? "#fff" : "var(--tf1f5f9)", cursor: "pointer", fontSize: 12, fontWeight: 700 }}>🖱 Sites à la souris</button>
+      {active && createPortal(
+        <>
+          <style>{`td[data-bulk] { cursor: crosshair !important; user-select: none; }` + cells.map(c => `td[data-bulk="${c}"]`).join(",") + (cells.length ? ` { box-shadow: inset 0 0 0 2px #0d9488, inset 0 0 0 100px rgba(13,148,136,0.35) !important; }` : "")}</style>
+          <div style={{ ...POPUP_SURFACE, position: "fixed", left: "50%", bottom: 20, transform: "translateX(-50%)", zIndex: 9000, borderRadius: 16, padding: "12px 16px", display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", justifyContent: "center", maxWidth: "95vw" }}>
+            <span style={{ fontSize: 12, color: "var(--tf1f5f9)" }}>{saving ? "Enregistrement…" : cells.length ? `${cells.length} case(s) sélectionnée(s)` : "Cliquez ou glissez sur les cases"}</span>
+            {sites.map(t => <button key={t.code} disabled={off} onClick={() => apply(t.code)} style={{ ...btn(t.color || "#0d9488"), opacity: off ? 0.5 : 1 }}>{t.label}</button>)}
+            <button disabled={off} onClick={() => apply(null)} style={{ ...btn("#dc2626"), opacity: off ? 0.5 : 1 }}>Effacer</button>
+            <button disabled={saving} onClick={stop} style={{ ...btn("#64748b") }}>Fermer</button>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-            <div><span style={label}>Du</span><DateField value={from} onChange={v => { setFrom(v); if (to < v) setTo(v); }} /></div>
-            <div><span style={label}>Au</span><DateField value={to} onChange={setTo} minDate={from} /></div>
-          </div>
-          <div>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-              <span style={{ ...label, marginBottom: 0 }}>Agents ({selected.length} sélectionné{selected.length > 1 ? "s" : ""})</span>
-              <button onClick={() => toggle(list.map(a => a.id))} style={chip(false)}>Tout cocher / décocher</button>
-            </div>
-            {teams.map(team => {
-              const members = list.filter(a => (a.team || "Sans équipe") === team);
-              return (
-                <div key={team} style={{ marginBottom: 10 }}>
-                  <button onClick={() => toggle(members.map(a => a.id))} style={{ background: "none", border: "none", padding: "4px 0", cursor: "pointer", fontSize: 12, fontWeight: 800, color: "var(--tA9CCEC)" }}>{team} (toute l’équipe)</button>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: 4 }}>
-                    {members.map(a => (
-                      <label key={a.id} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "var(--tf1f5f9)", cursor: "pointer" }}>
-                        <input type="checkbox" checked={selected.includes(a.id)} onChange={() => toggle([a.id])} />{a.name}
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          {error && <div style={{ fontSize: 12, color: "var(--tRed)" }}>{error}</div>}
-        </div>
-        <div style={{ display: "flex", gap: 10, padding: "14px 22px 18px", borderTop: "1px solid rgba(var(--ink),0.08)" }}>
-          <button onClick={onClose} disabled={busy} style={{ ...chip(false), flex: 1, borderRadius: 11 }}>Annuler</button>
-          <button onClick={apply} disabled={!ready} style={{ flex: 2, height: 42, borderRadius: 11, border: "none", background: "#3F76AE", color: "#fff", fontWeight: 700, cursor: ready ? "pointer" : "not-allowed", opacity: ready ? 1 : 0.5 }}>{progress || "Appliquer"}</button>
-        </div>
-      </div>
-    </div>,
-    document.body
+        </>,
+        document.body
+      )}
+    </>
   );
 }
 
