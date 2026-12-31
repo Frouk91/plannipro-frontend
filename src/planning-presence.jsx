@@ -2443,6 +2443,7 @@ function PlanningApp({ currentUser, onLogout }) {
   const [dragOverTeamName, setDragOverTeamName] = useState(null);
   const [cssSubTeams, setCssSubTeams] = useState({});
   const filterStatus = "all";
+  const [showBulkSite, setShowBulkSite] = useState(false);
   const [filterMode, setFilterMode] = useState("all");
   const [selectedLTId, setSelectedLTId] = useState(null);
   const [selectedAgentRow, setSelectedAgentRow] = useState(null);
@@ -4212,7 +4213,18 @@ function PlanningApp({ currentUser, onLogout }) {
                 </div>
                 <button onClick={() => { setYear(now.getFullYear()); setMonth(now.getMonth()); setWeekAnchor(new Date(now.getFullYear(), now.getMonth(), now.getDate())); }} style={{ padding: "2px 10px", borderRadius: 7, border: `1.5px solid ${filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"}`, background: filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)", cursor: "pointer", fontSize: 11, fontWeight: 600, color: filterMode === "presence" ? "var(--tAccP)" : filterMode === "astreinte" ? "var(--tAccA)" : "var(--tA9CCEC)", transition: "all 0.15s" }} onMouseEnter={e => { const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#f59e0b" : "#3F76AE"; e.currentTarget.style.background = c; e.currentTarget.style.color = "#fff"; }} onMouseLeave={e => { const bg = filterMode === "presence" ? "rgba(20,184,166,0.14)" : filterMode === "astreinte" ? "rgba(245,158,11,0.12)" : "rgba(63,118,174,0.18)"; const c = filterMode === "presence" ? "#0d9488" : filterMode === "astreinte" ? "#d97706" : "#3F76AE"; e.currentTarget.style.background = bg; e.currentTarget.style.color = c; }}>Aujourd'hui</button>
 
-                {/* Filtres équipe - masqués en mode astreinte */}
+                {isManager && filterMode !== "astreinte" && (
+                <button onClick={() => setShowBulkSite(true)} style={{ padding: "6px 14px", borderRadius: 99, border: "1.5px solid #0d9488", background: "rgba(20,184,166,0.14)", color: "var(--tf1f5f9)", cursor: "pointer", fontSize: 12, fontWeight: 700 }}>🏢 Affecter un site</button>
+              )}
+              {showBulkSite && <BulkSiteModal agents={agents} leaveTypes={leaveTypes} token={token} onClose={() => setShowBulkSite(false)}
+                onDone={async ({ done, skipped, failed }) => {
+                  setShowBulkSite(false);
+                  await loadLeaves(leaveTypes, token, year, month);
+                  if (failed.length) showNotif(`Échec pour : ${failed.join(", ")}`, "error");
+                  else showNotif(`Site affecté à ${done} agent${done > 1 ? "s" : ""}${skipped ? ` (${skipped} jour(s) déjà occupé(s) ignoré(s))` : ""}`);
+                }} />}
+
+              {/* Filtres équipe - masqués en mode astreinte */}
                 {filterMode !== "astreinte" && filterMode === "all" && (
                   <button onClick={() => {
                     const defaultAgent = isManager ? null : currentUser.id;
@@ -6344,6 +6356,108 @@ function ValidationsView({ isManager, isAdmin, requests, pendingRequests, myRequ
         </>
       )}
     </div>
+  );
+}
+
+// ─── AFFECTATION D'UN SITE À PLUSIEURS AGENTS (manager / admin) ───
+// Périodes à créer pour un agent : jours ouvrés libres (ni week-end, ni férié, ni congé, ni site déjà posé)
+function siteRanges(start, end, agentLeaves, feriesOfYear) {
+  const ranges = [];
+  let current = null, skipped = 0;
+  for (let d = new Date(start + "T00:00:00"); dKey(d) <= end; d.setDate(d.getDate() + 1)) {
+    const k = dKey(d);
+    const off = d.getDay() === 0 || d.getDay() === 6 || !!feriesOfYear(d.getFullYear())[k];
+    const busy = !off && !!(agentLeaves[k] || agentLeaves[k + "__presence"]);
+    if (busy) skipped++;
+    if (off || busy) { current = null; continue; }
+    if (current) current.end = k;
+    else ranges.push(current = { start: k, end: k });
+  }
+  return { ranges, skipped };
+}
+
+function BulkSiteModal({ agents, leaveTypes, token, onClose, onDone }) {
+  const sites = leaveTypes.filter(t => PRESENCE_CODES.includes((t.code || "").toLowerCase()));
+  const [siteCode, setSiteCode] = useState(sites[0]?.code || "");
+  const [from, setFrom] = useState(dKey(new Date()));
+  const [to, setTo] = useState(dKey(new Date()));
+  const [selected, setSelected] = useState([]);
+  const [progress, setProgress] = useState("");
+  const [error, setError] = useState("");
+  const list = agents.filter(a => a.role !== "admin" && a.is_active !== false);
+  const teams = [...new Set(list.map(a => a.team || "Sans équipe"))].sort((a, b) => a.localeCompare(b, "fr"));
+  const toggle = ids => setSelected(prev => ids.every(id => prev.includes(id)) ? prev.filter(id => !ids.includes(id)) : [...new Set([...prev, ...ids])]);
+  const busy = !!progress;
+  const ready = !busy && siteCode && from && to && from <= to && selected.length > 0;
+
+  const apply = async () => {
+    setError("");
+    setProgress("Vérification du planning…");
+    let map;
+    try { map = leavesMapFromApi(await apiFetch("/leaves", token)); }
+    catch (e) { setProgress(""); setError(e.message || "Impossible de lire le planning."); return; }
+    let done = 0, skipped = 0;
+    const failed = [];
+    const chosen = list.filter(a => selected.includes(a.id));
+    for (const [i, agent] of chosen.entries()) {
+      setProgress(`Enregistrement ${i + 1} / ${chosen.length}…`);
+      const plan = siteRanges(from, to, map[agent.id] || {}, getFeries);
+      skipped += plan.skipped;
+      try {
+        for (const r of plan.ranges) {
+          await apiFetch("/leaves", token, { method: "POST", body: JSON.stringify({ leave_type_code: siteCode, start_date: r.start, end_date: r.end, agent_id: agent.id }) });
+        }
+        if (plan.ranges.length) done++;
+      } catch { failed.push(agent.name); }
+    }
+    onDone({ done, skipped, failed });
+  };
+
+  const label = { fontSize: 11, fontWeight: 700, color: "var(--t9aa6bd)", marginBottom: 7, display: "block" };
+  const chip = on => ({ padding: "7px 14px", borderRadius: 99, border: `1.5px solid ${on ? "#3F76AE" : "rgba(var(--ink),0.12)"}`, background: on ? "rgba(63,118,174,0.18)" : "transparent", color: "var(--tf1f5f9)", cursor: "pointer", fontSize: 12, fontWeight: on ? 700 : 500 });
+  return createPortal(
+    <div style={{ position: "fixed", inset: 0, zIndex: 9000, background: "rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
+      <div role="dialog" aria-label="Affecter un site" style={{ ...POPUP_SURFACE, borderRadius: 16, width: "100%", maxWidth: 520, maxHeight: "90vh", display: "flex", flexDirection: "column" }}>
+        <div style={{ padding: "18px 22px 0", fontSize: 17, fontWeight: 800, color: "var(--tf1f5f9)" }}>Affecter un site</div>
+        <div style={{ padding: 22, display: "flex", flexDirection: "column", gap: 16, overflowY: "auto" }}>
+          <div>
+            <span style={label}>Site</span>
+            <div style={{ display: "flex", gap: 8 }}>{sites.map(t => <button key={t.code} onClick={() => setSiteCode(t.code)} style={chip(siteCode === t.code)}>{t.label}</button>)}</div>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            <div><span style={label}>Du</span><DateField value={from} onChange={v => { setFrom(v); if (to < v) setTo(v); }} /></div>
+            <div><span style={label}>Au</span><DateField value={to} onChange={setTo} minDate={from} /></div>
+          </div>
+          <div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
+              <span style={{ ...label, marginBottom: 0 }}>Agents ({selected.length} sélectionné{selected.length > 1 ? "s" : ""})</span>
+              <button onClick={() => toggle(list.map(a => a.id))} style={chip(false)}>Tout cocher / décocher</button>
+            </div>
+            {teams.map(team => {
+              const members = list.filter(a => (a.team || "Sans équipe") === team);
+              return (
+                <div key={team} style={{ marginBottom: 10 }}>
+                  <button onClick={() => toggle(members.map(a => a.id))} style={{ background: "none", border: "none", padding: "4px 0", cursor: "pointer", fontSize: 12, fontWeight: 800, color: "var(--tA9CCEC)" }}>{team} (toute l’équipe)</button>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: 4 }}>
+                    {members.map(a => (
+                      <label key={a.id} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "var(--tf1f5f9)", cursor: "pointer" }}>
+                        <input type="checkbox" checked={selected.includes(a.id)} onChange={() => toggle([a.id])} />{a.name}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          {error && <div style={{ fontSize: 12, color: "var(--tRed)" }}>{error}</div>}
+        </div>
+        <div style={{ display: "flex", gap: 10, padding: "14px 22px 18px", borderTop: "1px solid rgba(var(--ink),0.08)" }}>
+          <button onClick={onClose} disabled={busy} style={{ ...chip(false), flex: 1, borderRadius: 11 }}>Annuler</button>
+          <button onClick={apply} disabled={!ready} style={{ flex: 2, height: 42, borderRadius: 11, border: "none", background: "#3F76AE", color: "#fff", fontWeight: 700, cursor: ready ? "pointer" : "not-allowed", opacity: ready ? 1 : 0.5 }}>{progress || "Appliquer"}</button>
+        </div>
+      </div>
+    </div>,
+    document.body
   );
 }
 
