@@ -2758,6 +2758,10 @@ function PlanningApp({ currentUser, onLogout }) {
   }
 
   // ─── FONCTION MANQUANTE : getAgentsByTeam ───
+  // Profil Agent uniquement : personnes d'autres équipes affichées en plus dans l'onglet d'une équipe
+  // (affichage seul : leur équipe et leur profil ne changent pas)
+  const EXTRA_DISPLAY_BY_TEAM = { quadient: ["Farouk"], serensia: ["Yannick", "Sébastien"] };
+
   function getAgentsByTeam(forceAll) {
     const sorted = sortedAgents;
     let filtered;
@@ -2768,10 +2772,18 @@ function PlanningApp({ currentUser, onLogout }) {
       filtered = (forceAll || filterTeam === "Tous" ? sorted : sorted.filter(a => a.team === filterTeam))
         .filter(a => a.role !== "admin" && a.is_active !== false);
     }
+    const guestIds = new Set();
+    if (!forceAll && currentUser.role === "agent") {
+      const firstNames = (EXTRA_DISPLAY_BY_TEAM[nameKey(filterTeam)] || []).map(nameKey);
+      const guests = sorted.filter(a => a.team !== filterTeam && a.role !== "admin" && a.is_active !== false
+        && firstNames.includes(nameKey(a.first_name || (a.name || "").split(" ")[0])));
+      guests.forEach(a => guestIds.add(a.id));
+      filtered = [...filtered, ...guests];
+    }
     const grouped = [];
     const teamMap = {};
     filtered.forEach(agent => {
-      const rawTeam = agent.team || "Sans équipe";
+      const rawTeam = guestIds.has(agent.id) ? filterTeam : agent.team || "Sans équipe";
       // Scinder CSS Digital en sous-équipes si assigné
       let displayTeam = rawTeam;
       if (rawTeam === "CSS Digital") {
