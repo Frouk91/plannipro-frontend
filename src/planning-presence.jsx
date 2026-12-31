@@ -677,6 +677,19 @@ if (typeof document !== "undefined") {
   document.head.appendChild(icon);
 }
 
+// ─── MISE EN ÉVIDENCE DU JOUR EN COURS (thèmes sombre et clair) ───
+if (typeof document !== "undefined") {
+  const style = document.createElement("style");
+  style.textContent = `
+    :root { --today-line: #a5b4fc; --today-tint: rgba(129,140,248,0.24); }
+    :root[data-theme="light"] { --today-line: #4338ca; --today-tint: rgba(79,70,229,0.14); }
+    th.today-head { background: #4f46e5 !important; border-bottom: 3px solid var(--today-line) !important; box-shadow: 0 0 0 2px var(--today-line) inset; }
+    th.today-head, th.today-head * { color: #ffffff !important; }
+    td.today-cell { box-shadow: inset 2px 0 0 var(--today-line), inset -2px 0 0 var(--today-line), inset 0 0 0 100px var(--today-tint) !important; }
+  `;
+  document.head.appendChild(style);
+}
+
 // ─── LOGIN ───
 // ─── TOOLTIP GLOBAL — position:fixed, toujours au premier plan ───
 function PlanningTooltip() {
@@ -4442,7 +4455,7 @@ function PlanningApp({ currentUser, onLogout }) {
                             if ((astreinteSelStart && astreinteSelStart.teamName === teamName && astreinteSelStart.rowId === rowId) ||
                               (astreinteEraseStart && astreinteEraseStart.teamName === teamName && astreinteEraseStart.rowId === rowId)) { if (eligible) setAstreinteHovered(k); }
                           }}
-                          className={canClick ? "cell-hover" : ""}
+                          className={(isToday ? "today-cell " : "") + (canClick ? "cell-hover" : "")}
                           style={{
                             textAlign: "center", cursor: canClick ? "pointer" : "default",
                             background: inErase ? "rgba(239,68,68,0.14)" : inSel ? "rgba(245,158,11,0.30)" : isFer ? "var(--t242428)" : isToday ? teamPalette(astreinteTeamName(teamName)).header : wk ? "var(--t242428)" : "var(--t2a2a2e)",
@@ -4483,7 +4496,7 @@ function PlanningApp({ currentUser, onLogout }) {
                         {weekDays.map((d, i) => {
                           const k = dKey(d), wk = d.getDay() === 0 || d.getDay() === 6, isToday = k === dKey(now), isFriday = d.getDay() === 5;
                           return (
-                            <th key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(245,158,11,0.12)" : wk ? "var(--wkhead)" : "var(--thead)", color: isFriday && !wk ? "var(--tAccA)" : isToday ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--t94a3b8)", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)", minWidth: 80 }}>
+                            <th className={isToday ? "today-head" : undefined} key={i} style={{ padding: "10px 6px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(245,158,11,0.12)" : wk ? "var(--wkhead)" : "var(--thead)", color: isFriday && !wk ? "var(--tAccA)" : isToday ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--t94a3b8)", borderBottom: `2px solid ${isFriday && !wk ? "#f59e0b" : isToday ? "#fbbf24" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)", minWidth: 80 }}>
                               <div style={{ textTransform: "uppercase", letterSpacing: "0.5px" }}>{DAYS_FR[i]}</div>
                               <div style={{ fontSize: 22, fontWeight: 800, color: isFriday && !wk ? "var(--tAccA)" : isToday ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--te6ebf5)", marginTop: 2 }}>{d.getDate()}</div>
                               <div style={{ fontSize: 10, color: "#64748b" }}>{MONTHS_FR[d.getMonth()].slice(0, 3)}</div>
@@ -4567,7 +4580,7 @@ function PlanningApp({ currentUser, onLogout }) {
                         {Array.from({ length: daysInMonth }, (_, i) => {
                           const day = i + 1, wk = isWeekend(year, month, day), isToday = todayDay === day;
                           const isFriday = new Date(year, month, day).getDay() === 5;
-                          return <th key={i} style={{
+                          return <th className={isToday ? "today-head" : undefined} key={i} style={{
                             padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600,
                             background: isFriday && !wk ? "rgba(245,158,11,0.12)" : isToday ? "rgba(99,102,241,0.18)" : wk ? "var(--wkcell)" : "var(--t242428)",
                             color: isFriday && !wk ? "var(--tAccA)" : isToday ? "var(--tToday)" : wk ? "var(--wktext)" : "var(--t94a3b8)",
@@ -4671,7 +4684,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                     if ((astreinteSelStart && astreinteSelStart.teamName === teamName && astreinteSelStart.rowId === rowId) ||
                                       (astreinteEraseStart && astreinteEraseStart.teamName === teamName && astreinteEraseStart.rowId === rowId)) { if (eligible) setAstreinteHovered(k); }
                                   }}
-                                  className={canClick ? "cell-hover" : ""}
+                                  className={(dateKey(year, month, day) === dateKey(now.getFullYear(), now.getMonth(), now.getDate()) ? "today-cell " : "") + (canClick ? "cell-hover" : "")}
                                   style={{
                                     padding: "2px 1px", textAlign: "center", cursor: canClick ? "pointer" : "default",
                                     background: inErase ? "rgba(239,68,68,0.14)" : inSel ? "rgba(245,158,11,0.30)" : wk ? "var(--wkcell)" : isFer ? "var(--t242428)" : (() => { const isToday = dateKey(year, month, day) === dateKey(now.getFullYear(), now.getMonth(), now.getDate()); return isToday ? teamPalette(astreinteTeamName(teamName)).header : "var(--t2a2a2e)"; })(),
@@ -4890,7 +4903,7 @@ function PlanningApp({ currentUser, onLogout }) {
                         const absent = countAbsents(k);
                         const isFriday = new Date(year, month, day).getDay() === 5;
                         const isAstrDay = filterMode === "astreinte" && isFriday && !wk;
-                        return <th key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "rgba(245,158,11,0.12)" : isToday ? "linear-gradient(180deg,rgba(99,102,241,0.18),rgba(99,102,241,0.18))" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--wkhead)" : "var(--thead)", color: isAstrDay ? "var(--tAccA)" : isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--t94a3b8)", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
+                        return <th className={isToday ? "today-head" : undefined} key={i} style={{ padding: "4px 2px", textAlign: "center", fontSize: 9, fontWeight: 600, background: isAstrDay ? "rgba(245,158,11,0.12)" : isToday ? "linear-gradient(180deg,rgba(99,102,241,0.18),rgba(99,102,241,0.18))" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--wkhead)" : "var(--thead)", color: isAstrDay ? "var(--tAccA)" : isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--t94a3b8)", borderBottom: `2px solid ${isAstrDay ? "#f59e0b" : isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(0,0,0,0.04)", minWidth: 26 }}>
                           <div style={{ height: 18, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 2 }}>
                             {!wk && !isFer && absent > 0 && (
                               <div style={{
@@ -4972,7 +4985,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                       onContextMenu={e => !wk && handleCellRightClick(e, agent.id, day)}
                                       onMouseEnter={() => { if (selectedAgent === agent.id) setHoveredDay(day); }}
                                       onMouseLeave={() => setHoveredDay(null)}
-                                      className={canInteract ? "cell-hover" : ""}
+                                      className={(isToday ? "today-cell " : "") + (canInteract ? "cell-hover" : "")}
                                       data-tip={cellTip || undefined}
                                       style={{ padding: "2px 1px", textAlign: "center", cursor: canInteract ? "pointer" : "default", background: wk ? tp.wk : isFer ? "rgba(245,158,11,0.10)" : inSel ? "rgba(99,102,241,0.22)" : isToday ? "rgba(99,102,241,0.08)" : rowBg, border: isToday ? "1px solid rgba(99,102,241,0.25)" : "1px solid " + tp.border + "30", height: 36, position: "relative", transition: "all 0.3s ease", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + (i === 0 ? ", inset 3px 0 0 " + tp.border : "") + (i === daysInMonth - 1 ? ", inset -3px 0 0 " + tp.border : "") : "none" }}>
                                       {filterMode === "astreinte" && isFridayCell && !wk && (() => {
@@ -5141,7 +5154,7 @@ function PlanningApp({ currentUser, onLogout }) {
                         const feriesDay = getFeries(d.getFullYear());
                         const isFer = !!feriesDay[k];
                         const absent = countAbsents(k);
-                        return <th key={i} style={{ padding: "10px 4px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isToday ? "rgba(99,102,241,0.18)" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--wkhead)" : "var(--thead)", color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--t94a3b8)", borderBottom: `2px solid ${isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)" }}>
+                        return <th className={isToday ? "today-head" : undefined} key={i} style={{ padding: "10px 4px", textAlign: "center", fontSize: 10, fontWeight: 600, background: isToday ? "rgba(99,102,241,0.18)" : isFer ? "rgba(245,158,11,0.12)" : wk ? "var(--wkhead)" : "var(--thead)", color: isToday ? "var(--tToday)" : isFer ? "var(--tAccA)" : wk ? "var(--wktext)" : "var(--t94a3b8)", borderBottom: `2px solid ${isToday ? "#6366f1" : isFer ? "rgba(245,158,11,0.42)" : "rgba(var(--ink),0.09)"}`, borderLeft: "1px solid rgba(var(--ink),0.09)" }}>
                           <div style={{ height: 24, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3, marginBottom: 4 }}>
                             {!wk && !isFer && absent > 0 && (
                               <div style={{ fontSize: 10, color: "#fff", fontWeight: 800,
@@ -5224,7 +5237,7 @@ function PlanningApp({ currentUser, onLogout }) {
                                     onContextMenu={e => !wk && handleWeekCellRightClick(e, agent.id, d)}
                                     onMouseEnter={() => { if (weekSelAgent === agent.id) setWeekHovered(k); }}
                                     onMouseLeave={() => setWeekHovered(null)}
-                                    className={canInteract ? "cell-hover" : ""}
+                                    className={(isToday ? "today-cell " : "") + (canInteract ? "cell-hover" : "")}
                                     data-tip={cellTipW || undefined}
                                     style={{ padding: "2px 2px", textAlign: "center", cursor: canInteract ? "pointer" : "default", background: wk ? tp.wk : isFer ? "rgba(245,158,11,0.10)" : inSel ? "rgba(99,102,241,0.22)" : isToday ? "rgba(99,102,241,0.08)" : rowBg, border: isToday ? "1px solid rgba(99,102,241,0.25)" : "1px solid " + tp.border + "30", height: 38, verticalAlign: "middle", transition: "all 0.3s ease", boxShadow: selectedAgentRow === agent.id ? "inset 0 2px 0 " + tp.border + ", inset 0 -2px 0 " + tp.border + (i === 0 ? ", inset 3px 0 0 " + tp.border : "") + (i === 6 ? ", inset -3px 0 0 " + tp.border : "") : "none" }}>
                                     {isFer && !wk && <div style={{ width: "calc(100% - 4px)", height: 24, margin: "0 2px", background: "rgba(251,191,36,0.15)", border: "1px dashed var(--tAccA)", borderRadius: 4, display: "flex", alignItems: "center", justifyContent: "center" }}>{leave && isRttLeave(leave) ? <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: "0.4px", color: "var(--tAccA)" }}>{isHalfDay(leave) ? "½ RTT" : "RTT"}</span> : <FerieCal s={13} />}</div>}
