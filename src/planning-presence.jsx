@@ -2687,12 +2687,39 @@ function PlanningApp({ currentUser, onLogout }) {
     return agents.slice().sort((a, b) => agentsOrder.indexOf(a.id) - agentsOrder.indexOf(b.id));
   }, [agentsOrder, agents]);
 
+  // Congés payés du bilan : tous les congés de l'agent, indépendamment du filtre « Période »
+  const [cpLeaves, setCpLeaves] = useState({ agentId: null, days: {} });
+  const statsAgentId = isManager ? (selectedAgentForStats || currentUser.id) : currentUser.id;
+  useEffect(() => {
+    if (view !== "stats") return;
+    let cancelled = false;
+    apiFetch(`/leaves?agent_id=${statsAgentId}`, token)
+      .then(data => { if (!cancelled) setCpLeaves({ agentId: statsAgentId, days: leavesMapFromApi(data)[statsAgentId] || {} }); })
+      .catch(e => console.error("Erreur congés payés:", e));
+    return () => { cancelled = true; };
+  }, [view, statsAgentId, token, requests]);
+
   function getStatsCounts(filterType, agentId) {
     const stats = { cp: 0, cp_current: 0, cp_next: 0, rtt: 0, pont: 0, absence: 0, veille_cp: 0, veille_ferie: 0 };
     const agent = agents.find(a => a.id === agentId);
     if (!agent) return stats;
     // Période CP courante : juin N → mai N+1, où N = année si mois >= juin, sinon N-1
     const todayPeriodYear = (new Date().getMonth() >= 5) ? new Date().getFullYear() : new Date().getFullYear() - 1;
+    const isCpLeave = leave => {
+      const code = (leave.code || "").toLowerCase(), lbl = (leave.label || "").toLowerCase();
+      if (code === "veille_de_cp" || lbl === "veille de cp" || code === "veille_de_ferie" || lbl === "veille de férié") return false;
+      return code.includes("cp") || lbl.includes("congé payé") || lbl === "cp";
+    };
+    // Compteurs par période juin → mai : sans filtre
+    Object.entries(cpLeaves.agentId === agentId ? cpLeaves.days : {}).forEach(([dateKey, leave]) => {
+      if (dateKey.endsWith("__presence") || leave.status === "pending" || !isCpLeave(leave)) return;
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const dow = new Date(y, m - 1, d).getDay();
+      if (dow === 0 || dow === 6) return;
+      const periodYear = m >= 6 ? y : y - 1;
+      if (periodYear === todayPeriodYear) stats.cp_current += getDaysForLeaveType(leave);
+      else if (periodYear === todayPeriodYear + 1) stats.cp_next += getDaysForLeaveType(leave);
+    });
     Object.entries(leaves[agentId] || {}).forEach(([dateKey, leave]) => {
       if (!leave) return;
       const [y, m, d] = dateKey.split("-");
@@ -2711,10 +2738,6 @@ function PlanningApp({ currentUser, onLogout }) {
       else if (code === "veille_de_ferie" || lbl === "veille de férié") { stats.veille_ferie += days; }
       else if (code.includes("cp") || lbl.includes("congé payé") || lbl === "cp") {
         stats.cp += days;
-        // Période CP : juin N → mai N+1
-        const leavePeriodYear = leaveMonth >= 5 ? leaveYear : leaveYear - 1;
-        if (leavePeriodYear === todayPeriodYear) stats.cp_current += days;
-        else if (leavePeriodYear === todayPeriodYear + 1) stats.cp_next += days;
       }
       else if (code.includes("rtt") || lbl.includes("rtt")) { stats.rtt += days; }
       else if (code.includes("pont") || lbl.includes("pont")) { stats.pont += days; }
